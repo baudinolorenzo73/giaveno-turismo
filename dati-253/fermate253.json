@@ -1,0 +1,59 @@
+{
+ "_nota": "Posizioni delle fermate della linea 253 (Cavourese). Le altre fermate non hanno una posizione sicura: si segnano a mano dalla mappa dell'app. fonte: GTT = coordinate del feed GTT di una fermata vicina/omonima; OSM = OpenStreetMap (approssimata).",
+ "Giaveno (V.le Regina Elena)": {
+  "pos": [
+   45.0412,
+   7.35337
+  ],
+  "fonte": "GTT 13627"
+ },
+ "Giaveno (Via Coazze 91 - Fermata GTT)": {
+  "pos": [
+   45.04119,
+   7.34438
+  ],
+  "fonte": "GTT 13651"
+ },
+ "Giaveno (P.zza Rosaz)": {
+  "pos": [
+   45.04596,
+   7.35459
+  ],
+  "fonte": "OSM piazza Beato Edoardo Rosaz (approssimata)"
+ },
+ "Avigliana (P.zza Del Popolo)": {
+  "pos": [
+   45.07959,
+   7.40172
+  ],
+  "fonte": "GTT 13959"
+ },
+ "Avigliana (Stazione F.S.)": {
+  "pos": [
+   45.08602,
+   7.4003
+  ],
+  "fonte": "GTT 30006"
+ },
+ "Avigliana (Ist. G. Galilei)": {
+  "pos": [
+   45.08068,
+   7.40463
+  ],
+  "fonte": "OSM Istituto Galilei, via Don Balbiano (approssimata)"
+ },
+ "Ferriera (zona industriale)": {
+  "pos": [
+   45.08317,
+   7.42121
+  ],
+  "fonte": "GTT 13356 Ferriera (Teksid)"
+ },
+ "Ferriera (centro)": {
+  "pos": [
+   45.08286,
+   7.43096
+  ],
+  "fonte": "GTT 13351 Ferriera (V. della Torre)"
+ }
+}

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<script src="versione.js"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14213d">
+<title>Giaveno · Ufficio Turistico</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="logo/icon-192.png">
+<style>
+:root{--blu:#14213d;--blu2:#22365f;--arancio:#e76f2a;--avorio:#fbf6ea;--grigio:#6b7280;--linea:#e6dfcf;--ok:#1f7a4d;--err:#b42318;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.4 system-ui,Segoe UI,Roboto,sans-serif;background:var(--avorio);color:#1b1f2a}
+header{background:var(--blu);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header img{width:48px;height:48px;flex:none}
+header h1{margin:0;font-size:20px;flex:1}
+header h1 small{display:block;font-weight:400;font-size:13px;opacity:.8}
+#orologio{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;line-height:1.1}
+#orologio small{display:block;font-size:13px;font-weight:400;opacity:.85}
+nav{display:flex;background:var(--blu2);position:sticky;top:0;z-index:5}
+nav button{flex:1;padding:14px 6px;border:0;background:none;color:#cfd8ee;font:inherit;font-weight:600;cursor:pointer;border-bottom:4px solid transparent;min-height:48px}
+nav button.on{color:#fff;border-bottom-color:var(--arancio)}
+main{max-width:980px;margin:0 auto;padding:14px 14px 80px}
+h2{font-size:19px;margin:18px 0 8px}
+.card{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:12px 14px;margin:10px 0}
+.avviso{background:#fff4e5;border:1px solid #f3c88a;border-radius:var(--r);padding:10px 14px;margin:10px 0;font-size:15px}
+.avviso.err{background:#fde8e6;border-color:#f2a8a1;color:var(--err)}
+label{display:block;font-size:14px;color:var(--grigio);margin:8px 0 3px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #c9c1ad;border-radius:10px;background:#fff;min-height:46px}
+textarea{min-height:80px}
+.riga2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.riga3{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+button.b,a.b{font:inherit;font-weight:600;padding:11px 16px;border-radius:10px;border:1px solid var(--blu);background:var(--blu);color:#fff;cursor:pointer;min-height:46px}
+a.b{display:inline-flex;align-items:center;text-decoration:none}
+button.b.sec,a.b.sec{background:#fff;color:var(--blu)}
+button.b.arancio{background:var(--arancio);border-color:var(--arancio)}
+button.b.rosso{background:#fff;color:var(--err);border-color:var(--err)}
+button.b.pic{padding:6px 10px;min-height:36px;font-size:14px}
+.seg{display:flex;border:1px solid var(--blu);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;color:var(--blu);font:inherit;font-weight:600;padding:11px;cursor:pointer;min-height:46px}
+.seg button.on{background:var(--blu);color:#fff}
+ul.lista{list-style:none;margin:0;padding:0}
+.riga{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:10px 14px;margin:8px 0}
+.ora{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;min-width:78px;color:var(--blu)}
+.corpo{flex:1;min-width:0}
+.sub{font-size:14px;color:var(--grigio)}
+.dx{text-align:right;font-size:14px;color:var(--ok);font-weight:600;white-space:nowrap}
+.linea{display:inline-block;background:var(--arancio);color:#fff;font-weight:700;border-radius:8px;padding:1px 9px;margin-right:6px;font-size:15px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--grigio);color:var(--grigio);border-radius:6px;padding:0 6px;margin-left:6px}
+.dom{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--grigio);margin:14px 0 2px}
+.vuoto{color:var(--grigio);text-align:center;padding:22px 10px}
+.mese{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mese .int{text-align:center;font-size:13px;color:var(--grigio);font-weight:600}
+.mese button{min-height:54px;border:1px solid var(--linea);background:#fff;border-radius:8px;font:inherit;cursor:pointer;position:relative;padding:2px}
+.mese button.fuori{visibility:hidden}
+.mese button.oggi{border-color:var(--arancio);border-width:2px}
+.mese button.sel{background:var(--blu);color:#fff}
+.mese button .pt{display:block;font-size:11px;color:var(--arancio);font-weight:700;line-height:1}
+.mese button.sel .pt{color:#ffd2b3}
+.testa-mese{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+.testa-mese strong{font-size:19px;text-transform:capitalize}
+.ev{background:#fff;border:1px solid var(--linea);border-left:5px solid var(--arancio);border-radius:var(--r);padding:10px 14px;margin:8px 0}
+.ev h3{margin:0 0 2px;font-size:17px}
+.checks{display:flex;gap:6px;flex-wrap:wrap}
+.checks label{display:flex;align-items:center;gap:5px;margin:0;font-size:15px;color:#1b1f2a;border:1px solid #c9c1ad;border-radius:8px;padding:6px 10px;background:#fff}
+.checks input{width:auto;min-height:0}
+footer{text-align:center;color:var(--grigio);font-size:13px;padding:18px 10px 30px}
+.solo-stampa{display:none}
+.riga.apri{cursor:pointer}
+.riga.apri:hover,.riga.apri:focus-visible{border-color:var(--arancio);box-shadow:0 0 0 2px rgba(231,111,42,.25);outline:none}
+.vai{display:block;color:var(--blu2);font-weight:600;font-size:13px;margin-top:2px}
+.modale{position:fixed;inset:0;background:rgba(20,33,61,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto}
+.pagina{background:var(--avorio);border-radius:16px;max-width:1180px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.pag-testa{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-bottom:1px solid var(--linea)}
+.pag-testa .tt{flex:1;min-width:0}
+.pag-testa h2{margin:0;font-size:20px}
+.pag-corpo{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:14px;padding:14px 18px 18px}
+.fermate{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto;border:1px solid var(--linea);border-radius:12px;background:#fff}
+.fermate li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--linea);font-size:15px;cursor:pointer}
+.fermate li:last-child{border-bottom:0}
+.fermate li .o{font-weight:700;font-variant-numeric:tabular-nums;min-width:46px;color:var(--blu)}
+.fermate li .n{flex:1}
+.fermate li.loc .n{font-weight:700}
+.fermate li.fuori{color:var(--grigio)}
+.fermate li.imb{background:#e8f5ee}
+.fermate li.dest{background:#fff0e4}
+.fermate li.evid{outline:2px solid var(--arancio);outline-offset:-2px}
+.fermate li .e{font-size:12px;font-weight:700;color:var(--ok);white-space:nowrap}
+.fermate li.dest .e{color:var(--arancio)}
+.mappa{position:relative;height:560px;border:1px solid var(--linea);border-radius:12px;overflow:hidden;background:#e9e4d6;touch-action:none;cursor:grab;user-select:none}
+.mappa.scegli{cursor:crosshair}
+.mp-tiles,.mp-svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.mp-tiles img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}
+.mp-ctrl{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:6px}
+.mp-ctrl button{width:40px;height:40px;border:1px solid var(--blu);background:#fff;color:var(--blu);border-radius:8px;font:700 20px system-ui;cursor:pointer}
+.mp-attr{position:absolute;right:6px;bottom:4px;background:rgba(255,255,255,.85);font-size:11px;padding:1px 5px;border-radius:4px}
+.mp-msg{position:absolute;left:60px;right:10px;top:10px;background:rgba(255,255,255,.94);border:1px solid var(--linea);border-radius:8px;padding:6px 10px;font-size:13px;display:none}
+.mp-msg.on{display:block}
+.fermate li .pic{min-height:30px;padding:2px 8px;font-size:12px;white-space:nowrap}
+@media print{.vai{display:none!important}}
+.mp-msg.scelta{background:#fff4e5;border-color:#f3c88a;font-weight:600}
+@media (max-width:900px){.pag-corpo{grid-template-columns:1fr}.mappa{height:380px}}
+@media print{.modale{position:static;background:none;padding:0;overflow:visible}.pagina{box-shadow:none;max-width:none;background:#fff}.pag-corpo{grid-template-columns:1fr 1.2fr}.fermate{max-height:none;overflow:visible}.mp-ctrl,.mp-msg,.vai,.pag-testa .noprint{display:none!important}body.apri-dett>*:not(.modale){display:none!important}.fermate li{break-inside:avoid}}
+@media (max-width:560px){.ora{font-size:24px;min-width:66px}.riga2{grid-template-columns:1fr}}
+@media print{
+  header,nav,.noprint,footer,.avviso{display:none!important}
+  body{background:#fff;font-size:14px}
+  .solo-stampa{display:block;margin-bottom:10px}
+  .riga{break-inside:avoid;border:0;border-bottom:1px solid #999;border-radius:0;padding:5px 0;margin:0}
+  main{padding:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo/logo-96.webp" width="48" height="48" alt="Logo Oltre il Sentiero con Lollo">
+  <h1>Giaveno · Ufficio Turistico<small id="sottotitolo">Orari bus ed eventi</small></h1>
+  <div id="orologio"></div>
+</header>
+<nav id="tabs">
+  <button data-tab="oggi">Oggi</button>
+  <button data-tab="bus">Bus</button>
+  <button data-tab="eventi">Eventi</button>
+  <button data-tab="altro">Altro</button>
+</nav>
+<main id="vista"></main>
+<footer><img src="logo/logo-96.webp" width="32" height="32" alt="" style="vertical-align:middle;margin-right:6px">by Lollo ®2026 · v<span class="num-versione">dev</span> · Orari bus: GTT S.p.A. e Cavourese S.p.A. · <a href="https://www.gtt.to.it/gtt_gtfs_license.html">licenza dati</a></footer>
+
+<script src="dati.js"></script>
+<script>
+'use strict';
+/* ====== utilità ====== */
+const GIORNI=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
+const GIORNI3=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
+const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const pad=n=>String(n).padStart(2,'0');
+const hhmm=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
+const ymd=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const daIso=s=>{const [y,m,g]=s.split('-').map(Number);return new Date(y,m-1,g);};
+const wd=d=>(d.getDay()+6)%7;
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nuovoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const dataLunga=d=>GIORNI[wd(d)]+' '+d.getDate()+' '+MESI[d.getMonth()]+' '+d.getFullYear();
+const dataBreve=s=>{const d=daIso(s);return GIORNI3[wd(d)]+' '+d.getDate()+'/'+(d.getMonth()+1);};
+
+function carica(k){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[];}catch(e){return [];}}
+function salva(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){alert('Impossibile salvare i dati su questo dispositivo.');}}
+
+/* ====== dati orari ====== */
+const D=window.DATI;
+if(!D){document.getElementById('vista').innerHTML='<div class="avviso err">File dati.js mancante: esegui lo script strumenti/gtfs_a_dati.py.</div>';throw new Error('dati.js mancante');}
+const LOC=new Set(D.fermate_loc);
+const nomeF=id=>D.fermate[id]||id;
+const CORSE=D.corse.map((c,ci)=>{let a=-1,b=-1;c.f.forEach((x,i)=>{if(LOC.has(x[0])){if(a<0)a=i;b=i;}});return Object.assign({},c,{a,b,ci});});
+const FERMATE_GIAVENO=[...new Set([...LOC].map(nomeF))].sort();
+const LOCALITA=(()=>{const s=new Set();Object.values(D.fermate).forEach(n=>{const l=n.replace(/\s*[(·].*$/,'').trim();if(l&&!/^giaveno$/i.test(l)&&!/\bC\.\d+$/.test(l))s.add(l);});return [...s].sort((a,b)=>a.localeCompare(b,'it'));})();
+
+function attivo(s,d){
+  const k=ymd(d),ex=(D.eccezioni[s]||{})[k];
+  if(ex===1)return true; if(ex===2)return false;
+  const c=D.calendario[s];
+  return !!c&&k>=c.a&&k<=c.b&&c.g[wd(d)]===1;
+}
+
+/* festivi nazionali italiani (per le corse "festive" e per escludere le "feriali") */
+function pasqua(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mese=Math.floor((h+l-7*m+114)/31),gg=((h+l-7*m+114)%31)+1;return new Date(y,mese-1,gg);}
+function festivo(d){
+  const k=pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  if(['01-01','01-06','04-25','05-01','06-02','08-15','11-01','12-08','12-25','12-26'].includes(k))return true;
+  const p=pasqua(d.getFullYear());p.setDate(p.getDate()+1);
+  return p.getMonth()===d.getMonth()&&p.getDate()===d.getDate();
+}
+/* corse con giorni propri (linee non GTT, es. 253): c.g = giorni lun..dom, c.t = tipo (fer, fest, gior) */
+function corsaAttiva(c,d){
+  if(!c.g)return attivo(c.s,d);
+  if(c.da&&ymd(d)<c.da)return false;
+  if(c.t==='gior')return true;
+  if(c.t==='fest')return wd(d)===6||festivo(d);
+  return !!c.g[wd(d)]&&!festivo(d);
+}
+
+/* ricerca corse. dir 'da' = partenze da Giaveno; 'verso' = arrivi a Giaveno.
+   Restituisce righe ordinate per ora di partenza dal punto di imbarco. */
+const localitaDi=id=>norm(nomeF(id).replace(/\s*[(·].*$/,''));
+function cerca(d,daMin,q,dir,fermata){
+  const out=[],nq=norm(q),manuali=carica('gv_manuali');
+  /* se il testo è il nome di una località (es. Torino) si cerca solo lì, così «Torino» non trova «Via Torino» a Bruino;
+     altrimenti si cerca in tutto il nome della fermata (es. «Porta Susa») */
+  const perLoc=!!nq&&LOCALITA.some(l=>norm(l).includes(nq));
+  const combacia=id=>perLoc?localitaDi(id).includes(nq):norm(nomeF(id)).includes(nq);
+  for(const c of CORSE){
+    if(!corsaAttiva(c,d))continue;
+    const f=c.f;
+    if(dir==='da'){
+      let i=c.b;
+      if(fermata){i=-1;f.forEach((x,k)=>{if(LOC.has(x[0])&&nomeF(x[0])===fermata)i=k;});}
+      if(i<0||i>=f.length-1)continue;
+      if(f[i][1]<daMin)continue;
+      let j=-1;
+      if(!nq)j=f.length-1; else for(let k=i+1;k<f.length;k++){if(combacia(f[k][0])){j=k;break;}}
+      if(j<0)continue;
+      const u=f.length-1;
+      out.push({ora:f[i][1],arr:f[j][1],dest:nomeF(f[j][0]),linea:c.l,fermata:nomeF(f[i][0]),dur:f[j][1]-f[i][1],cap:j<u?{n:nomeF(f[u][0]),o:f[u][1]}:null,vett:c.vett,nota:c.nota,ci:c.ci,bi:i,di:j,g:iso(d)});
+    }else{
+      const a=c.a; if(a<=0)continue;
+      let i=-1;
+      if(!nq)i=0; else for(let k=0;k<a;k++){if(combacia(f[k][0])){i=k;break;}}
+      if(i<0||f[i][1]<daMin)continue;
+      out.push({ora:f[i][1],arr:f[a][1],dest:nomeF(f[i][0]),linea:c.l,fermata:nomeF(f[a][0]),dur:f[a][1]-f[i][1],vett:c.vett,nota:c.nota,ci:c.ci,bi:i,di:a,g:iso(d)});
+    }
+  }
+  for(const m of manuali){
+    if(m.dir!==dir||!m.giorni[wd(d)])continue;
+    if(nq&&!norm(m.luogo).includes(nq))continue;
+    for(const o of m.orari){if(o>=daMin)out.push({ora:o,arr:null,dest:m.luogo,linea:m.linea,manuale:true,nota:m.nota});}
+  }
+  return out.sort((x,y)=>x.ora-y.ora);
+}
+
+/* ====== stato ====== */
+const oggiD=()=>new Date();
+const st={tab:'oggi',fermata:'',bus:{q:'',dir:'da',data:iso(oggiD()),ora:null},mese:{y:oggiD().getFullYear(),m:oggiD().getMonth()},sel:iso(oggiD()),formE:null,formM:null,msg:''};
+const $v=document.getElementById('vista');
+
+/* ====== viste ====== */
+function bannerFeed(){
+  const k=ymd(oggiD());
+  if(k>D.feed.a)return '<div class="avviso err">Gli orari GTT sono <b>scaduti</b> (validi fino al '+fmtYmd(D.feed.a)+'). Aggiorna il file dati.</div>';
+  if(k<D.feed.da)return '<div class="avviso">Gli orari GTT valgono dal '+fmtYmd(D.feed.da)+': prima di quella data potrebbero non essere corretti.</div>';
+  return '';
+}
+const fmtYmd=s=>s.slice(6)+'/'+s.slice(4,6)+'/'+s.slice(0,4);
+
+function riga(r,tra){
+  let sub=r.manuale?('Orario inserito a mano'+(r.nota?' · '+esc(r.nota):'')):('da '+esc(r.fermata));
+  if(r.arr!=null&&!r.manuale)sub+=' · arrivo '+hhmm(r.arr)+' ('+r.dur+' min)';
+  if(r.cap)sub+=' · il bus prosegue fino a '+esc(r.cap.n.replace(' · capolinea',''))+' ('+hhmm(r.cap.o)+')';
+  if(r.nota&&!r.manuale)sub+=' · <em>'+esc(r.nota)+'</em>';
+  const ap=r.ci!=null&&!r.manuale;
+  return '<li class="riga'+(ap?' apri" tabindex="0" role="button" aria-label="Percorso e mappa della corsa delle '+hhmm(r.ora)+'" data-ci="'+r.ci+'" data-bi="'+r.bi+'" data-di="'+r.di+'" data-g="'+r.g+'">':'">')+'<div class="ora">'+hhmm(r.ora)+'</div><div class="corpo"><div><span class="linea">'+esc(r.linea)+'</span><strong>'+esc(r.dest)+'</strong>'+(r.manuale?'<span class="tag">manuale</span>':'')+(r.vett?'<span class="tag">'+esc(r.vett)+'</span>':'')+'</div><div class="sub">'+sub+'</div></div>'+((tra!=null||ap)?'<div class="dx">'+(tra!=null?(tra<=0?'ora':'tra '+tra+' min'):'')+(ap?'<span class="vai">Percorso e mappa ›</span>':'')+'</div>':'')+'</li>';
+}
+
+function vOggi(){
+  const n=oggiD(),da=n.getHours()*60+n.getMinutes();
+  let a=cerca(n,da,'','da',st.fermata).map(r=>Object.assign({g:0},r));
+  if(a.length<12){const d2=new Date(n);d2.setDate(d2.getDate()+1);a=a.concat(cerca(d2,0,'','da',st.fermata).map(r=>Object.assign({g:1},r)));}
+  a=a.slice(0,12);
+  let h=bannerFeed()+'<h2>Prossime partenze da Giaveno</h2>';
+  h+='<label for="fer">Fermata</label><select id="fer"><option value="">Tutte le fermate di Giaveno</option>'+FERMATE_GIAVENO.map(f=>'<option'+(f===st.fermata?' selected':'')+'>'+esc(f)+'</option>').join('')+'</select>';
+  if(!a.length)h+='<div class="vuoto">Nessuna partenza trovata.</div>';
+  let ult=-1;h+='<ul class="lista">';
+  a.forEach(r=>{if(r.g!==ult){ult=r.g;if(r.g===1)h+='</ul><div class="dom">Domani</div><ul class="lista">';}
+    h+=riga(r,r.g===0?r.ora-da:null);});
+  h+='</ul>';
+  const ev=eventiGiorno(iso(n));
+  h+='<h2>Eventi di oggi</h2>'+(ev.length?ev.map(htmlEvento).join(''):'<div class="vuoto">Nessun evento in calendario per oggi.</div>');
+  return h;
+}
+
+function vBus(){
+  const b=st.bus;if(!b.ora){const n=oggiD();b.ora=pad(n.getHours())+':'+pad(n.getMinutes());}
+  return bannerFeed()+'<h2>Cerca un orario</h2><div class="card noprint">'+
+   '<div class="seg"><button data-act="dir" data-v="da" class="'+(b.dir==='da'?'on':'')+'">Da Giaveno</button><button data-act="dir" data-v="verso" class="'+(b.dir==='verso'?'on':'')+'">Verso Giaveno</button></div>'+
+   '<label for="q">'+(b.dir==='da'?'Destinazione':'Provenienza')+' (es. Torino, Orbassano, Trana)</label>'+
+   '<input id="q" list="loc" autocomplete="off" value="'+esc(b.q)+'" placeholder="Scrivi il nome del luogo"><datalist id="loc">'+LOCALITA.map(l=>'<option value="'+esc(l)+'">').join('')+'</datalist>'+
+   '<div class="riga2"><div><label for="dt">Giorno</label><input type="date" id="dt" value="'+esc(b.data)+'"></div><div><label for="or">Dalle ore</label><input type="time" id="or" value="'+esc(b.ora)+'"></div></div>'+
+   '<div class="riga3"><button class="b sec" data-act="adesso">Adesso</button><button class="b sec" data-act="domani">Domani mattina</button><button class="b arancio" data-act="stampa">Stampa foglietto</button><button class="b sec" data-act="invia">✉ Invia</button></div></div>'+
+   '<div id="risultati"></div>';
+}
+function risultatiBus(){
+  const b=st.bus,d=daIso(b.data),[hh,mm]=b.ora.split(':').map(Number),da=(hh||0)*60+(mm||0);
+  const q=b.q.trim();
+  const a=cerca(d,da,q,b.dir,'');
+  const tit=(b.dir==='da'?'Da Giaveno'+(q?' a '+q:''):(q?'Da '+q+' a':'Verso')+' Giaveno');
+  let h='<div class="solo-stampa"><h2>'+esc(tit)+'</h2><div>'+dataLunga(d)+' · dalle '+esc(b.ora)+'</div><div class="sub">Orari GTT (feed '+fmtYmd(D.feed.da)+'–'+fmtYmd(D.feed.a)+'). Verificare sempre con il vettore.</div></div>';
+  h+='<h2 class="noprint">'+esc(tit)+' · '+dataBreve(b.data)+'</h2>';
+  h+=a.length?'<ul class="lista">'+a.map(r=>riga(r,null)).join('')+'</ul>':'<div class="vuoto">Nessuna corsa trovata'+(q?' per «'+esc(q)+'»':'')+' in questo giorno dopo le '+esc(b.ora)+'.<br>Prova un altro orario o giorno, oppure controlla l\'ortografia. Le linee non GTT si aggiungono in «Altro».</div>';
+  h+=cardOnline(q,b.dir);
+  document.getElementById('risultati').innerHTML=h;
+}
+/* collegamenti per controllare online (si aprono in un'altra pagina; serve internet) */
+const URL_253='http://cavourese.it/files/orari/giaveno-val-sangone/253/Orario%20linea%20253%20-%20Tratta%20Giaveno-Avigliana%20con%20diramazione%20RIVOLI-FERRIERA-In%20vigore%20dal%2029-09-2025.pdf';
+function cardOnline(q,dir){
+  const g='Giaveno, Torino, Italia';
+  const maps=q?'https://www.google.com/maps/dir/?api=1&travelmode=transit&origin='+encodeURIComponent(dir==='da'?g:q)+'&destination='+encodeURIComponent(dir==='da'?q:g):'';
+  const a=(u,t)=>'<a class="b sec" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+t+'</a>';
+  return '<div class="card noprint"><strong>Non trovi la corsa? Controlla online</strong><div class="sub">Si apre in una nuova pagina (serve internet).</div><div class="riga3">'+
+    (maps?a(maps,'Percorso in bus su Google Maps'):'<span class="sub">Scrivi un luogo per vedere il percorso su Google Maps.</span>')+
+    a('https://www.gtt.to.it','Sito GTT')+a(URL_253,'Orario linea 253 (PDF)')+a('https://www.cavourese.it','Sito Cavourese')+a('https://www.trenitalia.com/it.html','Treni (Trenitalia)')+'</div></div>';
+}
+
+/* --- eventi --- */
+const eventi=()=>carica('gv_eventi').sort((x,y)=>(x.data+(x.ora||'')).localeCompare(y.data+(y.ora||'')));
+function eventiGiorno(k){return eventi().filter(e=>e.data<=k&&(e.fine||e.data)>=k);}
+function htmlEvento(e){
+  return '<div class="ev"><h3>'+esc(e.titolo)+'</h3><div class="sub">'+dataBreve(e.data)+(e.fine&&e.fine!==e.data?' → '+dataBreve(e.fine):'')+(e.ora?' · ore '+esc(e.ora):'')+(e.luogo?' · '+esc(e.luogo):'')+'</div>'+(e.note?'<div>'+esc(e.note)+'</div>':'')+'<div class="riga3 noprint"><button class="b sec pic" data-act="modE" data-id="'+esc(e.id)+'">Modifica</button></div></div>';
+}
+function vEventi(){
+  if(st.formE)return formEvento();
+  const {y,m}=st.mese,primo=new Date(y,m,1),off=wd(primo),giorni=new Date(y,m+1,0).getDate(),tutti=eventi(),oggi=iso(oggiD());
+  let h='<div class="testa-mese"><button class="b sec" data-act="mm" data-v="-1">‹</button><strong>'+MESI[m]+' '+y+'</strong><button class="b sec" data-act="mm" data-v="1">›</button></div><div class="mese">';
+  GIORNI3.forEach(g=>h+='<div class="int">'+g+'</div>');
+  for(let i=0;i<off;i++)h+='<button class="fuori"></button>';
+  for(let g=1;g<=giorni;g++){
+    const k=y+'-'+pad(m+1)+'-'+pad(g),n=tutti.filter(e=>e.data<=k&&(e.fine||e.data)>=k).length;
+    h+='<button data-act="gg" data-v="'+k+'" class="'+(k===oggi?'oggi ':'')+(k===st.sel?'sel':'')+'">'+g+(n?'<span class="pt">'+'●'.repeat(Math.min(n,3))+'</span>':'')+'</button>';
+  }
+  h+='</div><div class="riga3"><button class="b sec" data-act="mm" data-v="0">Oggi</button><button class="b arancio" data-act="nuovoE">+ Nuovo evento</button></div>';
+  const sel=eventiGiorno(st.sel);
+  h+='<h2>'+dataLunga(daIso(st.sel))+'</h2>'+(sel.length?sel.map(htmlEvento).join(''):'<div class="vuoto">Nessun evento in questo giorno.</div>');
+  const prox=tutti.filter(e=>(e.fine||e.data)>=oggi).slice(0,8);
+  h+='<h2>Prossimi eventi</h2>'+(prox.length?prox.map(htmlEvento).join(''):'<div class="vuoto">Nessun evento in programma. Aggiungine uno con «+ Nuovo evento».</div>');
+  return h;
+}
+function formEvento(){
+  const e=st.formE;
+  return '<h2>'+(e.id?'Modifica evento':'Nuovo evento')+'</h2><div class="card">'+
+   '<label for="e_t">Titolo *</label><input id="e_t" value="'+esc(e.titolo)+'" placeholder="Es. Mercatino dell\'antiquariato">'+
+   '<div class="riga2"><div><label for="e_d">Data *</label><input type="date" id="e_d" value="'+esc(e.data)+'"></div><div><label for="e_f">Fino al (se dura più giorni)</label><input type="date" id="e_f" value="'+esc(e.fine||'')+'"></div></div>'+
+   '<div class="riga2"><div><label for="e_o">Ora</label><input type="time" id="e_o" value="'+esc(e.ora||'')+'"></div><div><label for="e_l">Luogo</label><input id="e_l" value="'+esc(e.luogo||'')+'" placeholder="Es. Piazza San Lorenzo"></div></div>'+
+   '<label for="e_n">Note</label><textarea id="e_n">'+esc(e.note||'')+'</textarea>'+
+   '<div class="riga3"><button class="b arancio" data-act="salvaE">Salva</button><button class="b sec" data-act="annE">Annulla</button>'+(e.id?'<button class="b rosso" data-act="delE">Elimina</button>':'')+'</div>'+(st.msg?'<div class="avviso err">'+esc(st.msg)+'</div>':'')+'</div>';
+}
+
+/* --- altro: orari manuali, copia, info --- */
+function vAltro(){
+  if(st.formM)return formManuale();
+  const man=carica('gv_manuali');
+  let h='<h2>Orari inseriti a mano</h2><div class="avviso">Qui aggiungi le linee che <b>non sono nel feed GTT</b> (per esempio la 253 Coazze–Giaveno–Avigliana) o le correzioni. Compaiono nella ricerca «Bus» con l\'etichetta «manuale».</div>';
+  h+=man.length?man.map(m=>'<div class="ev"><h3><span class="linea">'+esc(m.linea)+'</span>'+(m.dir==='da'?'Giaveno → ':'')+esc(m.luogo)+(m.dir==='verso'?' → Giaveno':'')+'</h3><div class="sub">'+m.giorni.map((v,i)=>v?GIORNI3[i]:'').filter(Boolean).join(' ')+' · '+m.orari.map(hhmm).join(' ')+'</div>'+(m.nota?'<div>'+esc(m.nota)+'</div>':'')+'<div class="riga3"><button class="b sec pic" data-act="modM" data-id="'+esc(m.id)+'">Modifica</button></div></div>').join(''):'<div class="vuoto">Nessun orario manuale.</div>';
+  h+='<div class="riga3"><button class="b arancio" data-act="nuovoM">+ Aggiungi linea</button></div>';
+  h+='<h2>Copia di sicurezza</h2><div class="card"><div class="sub">Eventi e orari manuali sono salvati su questo dispositivo. Esporta un file per tenerne una copia o passarli a un altro computer.</div><div class="riga3"><button class="b" data-act="esporta">Esporta file</button><button class="b sec" data-act="importa">Importa file</button><input type="file" id="fimp" accept=".json,application/json" hidden></div>'+(st.msg?'<div class="avviso">'+esc(st.msg)+'</div>':'')+'</div>';
+  h+='<h2>Aggiornamenti</h2><div class="card"><div>Orari convertiti il <b>'+fmtYmd(D.feed.generato.replace(/-/g,''))+'</b> · versione app <b>'+esc(self.VERSIONE||'dev')+'</b></div><div class="sub">Gli orari GTT si aggiornano da soli ogni giorno, se è attiva l\'automazione su GitHub. Il tasto controlla se è già uscita una versione nuova.</div><div class="riga3"><button class="b" data-act="agg">Controlla aggiornamenti</button></div><div id="aggmsg" class="sub" aria-live="polite"></div><div id="statoauto" class="sub" style="margin-top:8px">Controllo lo stato dell\'aggiornamento automatico…</div></div>';
+  h+='<h2>Informazioni</h2><div class="card"><div>Orari GTT validi dal <b>'+fmtYmd(D.feed.da)+'</b> al <b>'+fmtYmd(D.feed.a)+'</b> (versione feed '+esc(D.feed.versione)+', dati convertiti il '+esc(D.feed.generato)+').</div><div class="sub">Corse GTT che toccano Giaveno: '+D.corse.length+' · Linee: '+[...new Set(D.corse.map(c=>c.l))].join(', ')+'</div>'+Object.entries(D.extra||{}).map(([l,e])=>'<div class="sub" style="margin-top:8px">Linea '+esc(l)+' ('+esc(e.vettore)+'): '+e.corse+' corse, orario in vigore dal '+fmtYmd(e.valido_da.replace(/-/g,''))+'. '+esc(e.fonte)+'. Le sigle (es. «scolastica», «non ad agosto») sono indicate su ogni corsa: i periodi di scuola e le 4 settimane di agosto non sono nel calendario dell\'app, vanno verificati. Nei festivi nazionali si applicano le corse festive (ipotesi dell\'app, da confermare col vettore).</div>').join('')+'<div class="sub" style="margin-top:8px">Fonte GTT: '+esc(D.fonte)+'. Gli orari possono variare (scioperi, lavori, festività): verificare sempre con il vettore prima di dare indicazioni definitive. Altri vettori e treni non sono inclusi, salvo inserimento manuale.</div><div class="sub" style="margin-top:12px;display:flex;align-items:center;gap:12px"><img src="logo/logo-256.webp" width="96" height="96" alt="Logo Oltre il Sentiero con Lollo"><span>Programma libero con licenza MIT<br>by Lollo ®2026 · «Oltre il Sentiero — con Lollo»</span></div></div>';
+  return h;
+}
+function formManuale(){
+  const m=st.formM;
+  return '<h2>'+(m.id?'Modifica linea':'Nuova linea manuale')+'</h2><div class="card">'+
+   '<div class="riga2"><div><label for="m_l">Linea *</label><input id="m_l" value="'+esc(m.linea)+'" placeholder="Es. 253"></div><div><label for="m_d">Direzione</label><select id="m_d"><option value="da"'+(m.dir==='da'?' selected':'')+'>Partenze da Giaveno</option><option value="verso"'+(m.dir==='verso'?' selected':'')+'>Arrivi a Giaveno</option></select></div></div>'+
+   '<label for="m_p">Località (destinazione o provenienza) *</label><input id="m_p" value="'+esc(m.luogo)+'" placeholder="Es. Avigliana">'+
+   '<label>Giorni di servizio</label><div class="checks">'+GIORNI3.map((g,i)=>'<label><input type="checkbox" class="mg" data-i="'+i+'"'+(m.giorni[i]?' checked':'')+'>'+g+'</label>').join('')+'</div>'+
+   '<label for="m_o">Orari di partenza (separati da spazio o a capo) *</label><textarea id="m_o" placeholder="06:15 07:05 08:30">'+esc(m.testo)+'</textarea>'+
+   '<label for="m_n">Note</label><input id="m_n" value="'+esc(m.nota||'')+'" placeholder="Es. non circola ad agosto">'+
+   '<div class="riga3"><button class="b arancio" data-act="salvaM">Salva</button><button class="b sec" data-act="annM">Annulla</button>'+(m.id?'<button class="b rosso" data-act="delM">Elimina</button>':'')+'</div>'+(st.msg?'<div class="avviso err">'+esc(st.msg)+'</div>':'')+'</div>';
+}
+
+/* ====== dettaglio corsa: fermate con orari + mappa (senza librerie: tessere OpenStreetMap + SVG) ====== */
+function leggiPos(){try{const v=JSON.parse(localStorage.getItem('gv_pos'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}}
+function salvaPos(id,p){const o=leggiPos();o[id]=p;try{localStorage.setItem('gv_pos',JSON.stringify(o));}catch(e){alert('Impossibile salvare la posizione su questo dispositivo.');}}
+const posF=id=>leggiPos()[id]||(D.coord&&D.coord[id])||null;
+const manualeF=id=>!!leggiPos()[id];
+function decodificaForma(s){
+  const out=[];let i=0,la=0,lo=0;
+  while(i<s.length){
+    for(let t=0;t<2;t++){let r=0,sh=0,b;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5;}while(b>=32);const v=(r&1)?~(r>>1):(r>>1);if(t===0)la+=v;else lo+=v;}
+    out.push([la/1e5,lo/1e5]);
+  }
+  return out;
+}
+const proiez=(la,lo,z)=>{const n=256*Math.pow(2,z),s=Math.sin(la*Math.PI/180);return [(lo+180)/360*n,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n];};
+const inversa=(x,y,z)=>{const n=256*Math.pow(2,z),a=Math.PI*(1-2*y/n);return [Math.atan(Math.sinh(a))*180/Math.PI,x/n*360-180];};
+
+/* mappe offline: le tessere viste (o scaricate con «Scarica mappa») restano nella memoria del dispositivo (Cache API) */
+const CACHE_MAPPE='giaveno-mappe';
+const urlTessera=(z,x,y)=>'https://tile.openstreetmap.org/'+z+'/'+x+'/'+y+'.png';
+async function caricaTessera(z,x,y){
+  const u=urlTessera(z,x,y);
+  try{
+    const c=('caches' in window)?await caches.open(CACHE_MAPPE):null;
+    if(c){const r=await c.match(u);if(r)return URL.createObjectURL(await r.blob());}
+    const r=await fetch(u,{mode:'cors',referrerPolicy:'no-referrer'});
+    if(!r.ok)return null;
+    if(c)try{await c.put(u,r.clone());}catch(e){}
+    return URL.createObjectURL(await r.blob());
+  }catch(e){return null;}
+}
+async function scaricaMappa(){
+  if(!DET||!DET.M)return;
+  const btn=document.querySelector('[data-d="scarica"]');
+  if(!('caches' in window)){alert('Questo browser non può salvare la mappa.');return;}
+  const pts=DET.M.cfg.linea;if(pts.length<2){alert('Per questa corsa non ci sono ancora abbastanza fermate sulla mappa.');return;}
+  const la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]);
+  const mn=[Math.min(...la),Math.min(...lo)],mx=[Math.max(...la),Math.max(...lo)];
+  /* solo le tessere vicine al percorso (non l'intero rettangolo), massimo 250: uso leggero del servizio gratuito di OpenStreetMap */
+  const lista=new Set();
+  const z0=Math.max(9,DET.M.z-1);
+  for(let z=z0;z<=Math.min(15,z0+4);z++){
+    const livello=new Set();
+    for(const p of pts){const q=proiez(p[0],p[1],z);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
+      const x=Math.floor(q[0]/256)+dx,y=Math.floor(q[1]/256)+dy,n=Math.pow(2,z);if(y>=0&&y<n)livello.add(z+'/'+(((x%n)+n)%n)+'/'+y);}}
+    if(lista.size+livello.size>250)break; // un livello di zoom si prende solo se entra tutto
+    livello.forEach(k=>lista.add(k));
+  }
+  const tutte=[...lista];
+  const c=await caches.open(CACHE_MAPPE);let fatte=0,nuove=0;
+  const lavoro=async()=>{while(tutte.length){
+    const k=tutte.pop(),[z,x,y]=k.split('/').map(Number),u=urlTessera(z,x,y);
+    try{if(!(await c.match(u))){const r=await fetch(u,{mode:'cors',referrerPolicy:'no-referrer'});if(r.ok){await c.put(u,r);nuove++;}await new Promise(s=>setTimeout(s,60));}}catch(e){}
+    fatte++;if(btn)btn.textContent='Scarico… '+fatte+'/'+(fatte+tutte.length);
+  }};
+  if(btn)btn.disabled=true;
+  await Promise.all([lavoro(),lavoro(),lavoro()]);
+  if(btn){btn.disabled=false;btn.textContent='✔ Mappa salvata';}
+  if(DET&&DET.M)DET.M.messaggio('Mappa di questo percorso salvata nel dispositivo ('+fatte+' tessere): ora si vede anche senza internet.');
+}
+
+/* invio dei risultati: WhatsApp, e-mail, SMS, copia */
+function apriInvia(oggetto,testo){
+  chiudiInvia();
+  const el=document.createElement('div');el.className='modale noprint';el.id='invia';el.style.zIndex=60;
+  const q=encodeURIComponent;
+  const a=(u,t)=>'<a class="b sec" href="'+u+'" target="_blank" rel="noopener noreferrer">'+t+'</a>';
+  el.innerHTML='<div class="pagina" style="max-width:560px;margin-top:8vh" role="dialog" aria-modal="true" aria-label="Invia"><div class="pag-testa"><div class="tt"><h2>Invia al cliente</h2><div class="sub">Controlla il testo, poi scegli come mandarlo.</div></div><button type="button" class="b sec" data-i="x">✕ Chiudi</button></div><div style="padding:14px 18px 18px"><label for="numinvia">Numero del cliente (facoltativo, non viene salvato)</label><input id="numinvia" type="tel" inputmode="tel" autocomplete="off" placeholder="es. 333 1234567" style="margin-bottom:10px"><div class="sub" id="numesito" style="margin:-4px 0 8px"></div><textarea id="testoinvia" rows="12" style="width:100%;font:14px/1.45 ui-monospace,Consolas,monospace;padding:10px;border:1px solid var(--linea);border-radius:10px"></textarea><div class="riga3" id="azioniinvia" style="margin-top:10px"></div><div class="sub" id="esitoinvia" style="margin-top:8px"></div></div></div>';
+  document.body.appendChild(el);
+  const ta=el.querySelector('#testoinvia');ta.value=testo;
+  const az=el.querySelector('#azioniinvia');
+  const ni=el.querySelector('#numinvia'),ne=el.querySelector('#numesito');
+  /* pulisce il numero: toglie spazi e simboli, «+39»/«0039» → 39, aggiunge 39 se manca; valido solo se 8-15 cifre */
+  const numero=()=>{let n=ni.value.replace(/[^\d+]/g,'');if(!n)return '';n=n.replace(/^\+/,'').replace(/^00/,'');if(/^3\d{8,9}$/.test(n)||/^0\d{5,10}$/.test(n))n='39'+n;return /^\d{8,15}$/.test(n)?n:'#';};
+  const agg=()=>{const t=ta.value,n=numero();
+    ne.textContent=n===''?'Senza numero, WhatsApp e SMS ti fanno scegliere il contatto.':n==='#'?'Numero non valido: controlla le cifre.':'Invio al +'+n+(n.startsWith('39')?' (Italia)':'');
+    const nn=(n&&n!=='#')?n:'';
+    az.innerHTML=
+    a('https://wa.me/'+nn+'?text='+q(t),'WhatsApp')+a('mailto:?subject='+q(oggetto)+'&body='+q(t),'E-mail')+a(nn?'sms:+'+nn+'?&body='+q(t):'sms:?&body='+q(t),'SMS')+
+    '<button type="button" class="b arancio" data-i="copia">Copia testo</button>'+(navigator.share?'<button type="button" class="b sec" data-i="share">Altro…</button>':'');};
+  agg();ta.addEventListener('input',agg);ni.addEventListener('input',agg);
+  el.addEventListener('click',e=>{
+    if(e.target===el||e.target.closest('[data-i="x"]')){chiudiInvia();return;}
+    const b=e.target.closest('[data-i]');if(!b)return;
+    const es=el.querySelector('#esitoinvia');
+    if(b.dataset.i==='copia'){(navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>{es.textContent='Testo copiato: incollalo dove vuoi.';},()=>{ta.select();document.execCommand('copy');es.textContent='Testo copiato.';});}
+    if(b.dataset.i==='share')navigator.share({title:oggetto,text:ta.value}).catch(()=>{});
+  });
+  ta.focus();
+}
+function chiudiInvia(){const e=document.getElementById('invia');if(e)e.remove();}
+function testoRisultati(){
+  const b=st.bus,d=daIso(b.data),q=b.q.trim(),a=cerca(d,((b.ora||'0:0').split(':')[0]|0)*60+((b.ora||'0:0').split(':')[1]|0),q,b.dir,'').slice(0,10);
+  const tit=(b.dir==='da'?'Da Giaveno'+(q?' a '+q:''):(q?'Da '+q+' a':'Verso')+' Giaveno');
+  let t='Bus · '+tit+'\n'+dataLunga(d)+' · dalle '+b.ora+'\n\n';
+  t+=a.length?a.map(r=>hhmm(r.ora)+'  linea '+r.linea+' → '+r.dest.replace(' · capolinea','')+'\n      da '+r.fermata+(r.arr!=null?' · arrivo '+hhmm(r.arr):'')+(r.vett?' · '+r.vett:'')+(r.nota?'\n      ('+r.nota+')':'')).join('\n'):'Nessuna corsa trovata.';
+  return [tit,t+'\n\nOrari programmati (GTT/Cavourese): verificare con il vettore.\nUfficio turistico di Giaveno'];
+}
+function testoCorsa(){
+  const {c,bi,di,g}=DET,[Y,Mo,G]=String(g).split('-').map(Number);
+  let t='Linea '+c.l+' verso '+nomeF(c.f[c.f.length-1][0]).replace(' · capolinea','')+'\n'+G+'/'+Mo+'/'+Y+(c.vett?' · '+c.vett:'')+(c.nota?'\n('+c.nota+')':'')+'\n\n';
+  t+=c.f.slice(bi,di+1).map((x,k)=>hhmm(x[1])+'  '+nomeF(x[0])+(k===0?'  ← SALITA':'')+(k===di-bi?'  ← DISCESA':'')).join('\n');
+  return ['Linea '+c.l+' · orari',t+'\n\nOrari programmati: verificare con il vettore.\nUfficio turistico di Giaveno'];
+}
+
+function creaMappa(el,cfg){
+  /* cfg: {linea:[[la,lo]..], tratteggio:bool, punti:[{id,k,la,lo,ora,nome,ruolo}], alSelez(k), alScelta(la,lo)} */
+  const M={z:10,c:[45.05,7.4],sel:-1,scegli:false};
+  el.innerHTML='<div class="mp-tiles"></div><svg class="mp-svg" xmlns="http://www.w3.org/2000/svg"></svg><div class="mp-ctrl"><button type="button" data-m="+" aria-label="Avvicina">+</button><button type="button" data-m="-" aria-label="Allontana">−</button><button type="button" data-m="fit" aria-label="Tutto il percorso" title="Tutto il percorso">⤢</button></div><div class="mp-msg"></div><div class="mp-attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>';
+  const tl=el.querySelector('.mp-tiles'),svg=el.querySelector('svg'),msg=el.querySelector('.mp-msg');
+  const cache=new Map();
+  const dim=()=>[el.clientWidth||600,el.clientHeight||400];
+  const tutti=()=>cfg.linea.length?cfg.linea:cfg.punti.map(p=>[p.la,p.lo]);
+  M.adatta=function(){
+    const pts=tutti();if(!pts.length)return;
+    const [w,h]=dim();let z=16;
+    const la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]);
+    const mn=[Math.min(...la),Math.min(...lo)],mx=[Math.max(...la),Math.max(...lo)];
+    for(;z>6;z--){const a=proiez(mx[0],mn[1],z),b=proiez(mn[0],mx[1],z);if(Math.abs(b[0]-a[0])<=w-90&&Math.abs(b[1]-a[1])<=h-90)break;}
+    M.z=z;M.c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2];M.disegna();
+  };
+  M.disegna=function(){
+    const [w,h]=dim(),c=proiez(M.c[0],M.c[1],M.z),x0=c[0]-w/2,y0=c[1]-h/2,n=Math.pow(2,M.z);
+    const nec=new Set();
+    for(let tx=Math.floor(x0/256);tx<=Math.floor((x0+w)/256);tx++)for(let ty=Math.floor(y0/256);ty<=Math.floor((y0+h)/256);ty++){
+      if(ty<0||ty>=n)continue;
+      const key=M.z+'/'+(((tx%n)+n)%n)+'/'+ty+'/'+tx;nec.add(key);
+      let im=cache.get(key);
+      if(!im){im=new Image();im.alt='';im.draggable=false;im.style.visibility='hidden';im.onload=()=>{im.style.visibility='visible';};caricaTessera(M.z,((tx%n)+n)%n,ty).then(u=>{if(u)im.src=u;});tl.appendChild(im);cache.set(key,im);}
+      im.style.left=Math.round(tx*256-x0)+'px';im.style.top=Math.round(ty*256-y0)+'px';
+    }
+    for(const [k,im] of cache)if(!nec.has(k)){im.remove();cache.delete(k);}
+    const P=(la,lo)=>{const p=proiez(la,lo,M.z);return [p[0]-x0,p[1]-y0];};
+    let s='';
+    if(cfg.linea.length>1){
+      const d=cfg.linea.map((p,i)=>{const q=P(p[0],p[1]);return (i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}).join('');
+      s+='<path d="'+d+'" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="'+d+'" fill="none" stroke="#2b4a9b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"'+(cfg.tratteggio?' stroke-dasharray="9 7"':'')+'/>';
+    }
+    const lab=M.z>=13;
+    cfg.punti.forEach(p=>{
+      const q=P(p.la,p.lo);if(q[0]<-30||q[1]<-30||q[0]>w+30||q[1]>h+30)return;
+      const fuori=p.ruolo==='fuori',sel=p.k===M.sel;
+      const col=p.ruolo==='sali'?'#1e8e4e':p.ruolo==='scendi'?'#e76f2a':fuori?'#9aa3b5':'#fff';
+      s+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(sel?10:p.ruolo==='sali'||p.ruolo==='scendi'?8:M.z<12?3.5:6)+'" fill="'+col+'" stroke="'+(sel?'#e76f2a':'#14213d')+'" stroke-width="'+(sel?3:2)+'"/>';
+      if(lab||sel||p.ruolo==='sali'||p.ruolo==='scendi')s+='<text x="'+(q[0]+11).toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" font-size="'+(sel?14:12)+'" font-weight="700" font-family="system-ui,sans-serif" fill="#14213d" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">'+hhmm(p.ora)+(sel||lab?' '+esc(p.nome.replace(' · capolinea','')):'')+'</text>';
+    });
+    svg.innerHTML=s;
+  };
+  M.punto=(la,lo)=>{const [w,h]=dim(),c=proiez(M.c[0],M.c[1],M.z),p=proiez(la,lo,M.z);return [p[0]-c[0]+w/2,p[1]-c[1]+h/2];};
+  M.vai=function(la,lo,z){if(z)M.z=z;M.c=[la,lo];M.disegna();};
+  M.zoom=function(dz,px,py){
+    const nz=Math.max(6,Math.min(18,M.z+dz));if(nz===M.z)return;
+    const [w,h]=dim(),c=proiez(M.c[0],M.c[1],M.z);
+    if(px==null){px=w/2;py=h/2;}
+    const lat=inversa(c[0]-w/2+px,c[1]-h/2+py,M.z);M.z=nz;
+    const q=proiez(lat[0],lat[1],nz);
+    M.c=inversa(q[0]-px+w/2,q[1]-py+h/2,nz);M.disegna();
+  };
+  M.messaggio=function(t,scelta){msg.textContent=t||'';msg.classList.toggle('on',!!t);msg.classList.toggle('scelta',!!scelta);};
+  M.modoScegli=function(on,testo){M.scegli=on;el.classList.toggle('scegli',on);M.messaggio(on?testo:'',on);};
+  /* trascinamento, clic, rotella */
+  let g=null;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.mp-ctrl,.mp-attr a'))return;g={x:e.clientX,y:e.clientY,c:proiez(M.c[0],M.c[1],M.z),m:false};try{el.setPointerCapture(e.pointerId);}catch(x){}});
+  el.addEventListener('pointermove',e=>{
+    if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
+    if(!g.m&&Math.hypot(dx,dy)<5)return;g.m=true;
+    M.c=inversa(g.c[0]-dx,g.c[1]-dy,M.z);M.disegna();
+  });
+  el.addEventListener('pointerup',e=>{
+    if(!g)return;const mosso=g.m;g=null;if(mosso)return;
+    const r=el.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+    if(M.scegli){const [w,h]=dim(),c=proiez(M.c[0],M.c[1],M.z),ll=inversa(c[0]-w/2+px,c[1]-h/2+py,M.z);cfg.alScelta(+ll[0].toFixed(5),+ll[1].toFixed(5));return;}
+    let best=null,bd=16;
+    cfg.punti.forEach(p=>{const q=M.punto(p.la,p.lo),d=Math.hypot(q[0]-px,q[1]-py);if(d<bd){bd=d;best=p;}});
+    if(best)cfg.alSelez(best.k,false);
+  });
+  el.addEventListener('pointercancel',()=>{g=null;});
+  el.addEventListener('wheel',e=>{e.preventDefault();const r=el.getBoundingClientRect();M.zoom(e.deltaY<0?1:-1,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+  el.addEventListener('dblclick',e=>{const r=el.getBoundingClientRect();M.zoom(1,e.clientX-r.left,e.clientY-r.top);});
+  el.querySelector('.mp-ctrl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m==='+')M.zoom(1);else if(b.dataset.m==='-')M.zoom(-1);else M.adatta();});
+  M.cfg=cfg;
+  return M;
+}
+
+let DET=null; // dettaglio aperto
+function apriDettaglio(ci,bi,di,g){
+  const c=CORSE[ci];if(!c)return;
+  DET={c,ci,bi:Math.min(bi,di),di:Math.max(bi,di),g,sel:-1,M:null,scegliK:-1,ritorno:document.activeElement};
+  const el=document.createElement('div');el.className='modale noprint-bg';el.id='modale';
+  document.body.appendChild(el);document.body.classList.add('apri-dett');document.body.style.overflow='hidden';
+  disegnaDettaglio();
+  const cb=el.querySelector('[data-d="x"]');if(cb)cb.focus();
+}
+function chiudiDettaglio(){
+  const el=document.getElementById('modale');if(el)el.remove();
+  document.body.classList.remove('apri-dett');document.body.style.overflow='';
+  const r=DET&&DET.ritorno;DET=null;if(r&&r.focus)try{r.focus();}catch(e){}
+}
+function dettaglioPunti(){
+  const {c,bi,di}=DET;
+  return c.f.map((x,k)=>{const p=posF(x[0]);return p?{id:x[0],k,la:p[0],lo:p[1],ora:x[1],nome:nomeF(x[0]),ruolo:k===bi?'sali':k===di?'scendi':(k<bi||k>di)?'fuori':'sosta'}:null;}).filter(Boolean);
+}
+function disegnaDettaglio(){
+  const {c,bi,di,g}=DET,el=document.getElementById('modale');if(!el)return;
+  const f=c.f,[Y,Mo,G]=String(g).split('-').map(Number),dt=new Date(Y,Mo-1,G);
+  const capol=nomeF(f[f.length-1][0]).replace(' · capolinea','');
+  const senza=f.filter(x=>!posF(x[0])).length;
+  const elenco=f.map((x,k)=>{
+    const id=x[0],ruolo=k===bi?'imb':k===di?'dest':'',fuori=(k<bi||k>di);
+    const ha=!!posF(id);
+    const bott=!ha?'<button type="button" class="b sec pic" data-d="segna" data-k="'+k+'">📍 Segna sulla mappa</button>':(manualeF(id)?'<button type="button" class="b sec pic" data-d="segna" data-k="'+k+'" title="Sposta la fermata">📍 Sposta</button>':'');
+    return '<li data-k="'+k+'" class="'+(LOC.has(id)?'loc ':'')+(fuori?'fuori ':'')+ruolo+(k===DET.sel?' evid':'')+'"><span class="o">'+hhmm(x[1])+'</span><span class="n">'+esc(nomeF(id))+(ha?'':' <small>(posizione non nota)</small>')+'</span>'+(k===bi?'<span class="e">SALI QUI</span>':k===di?'<span class="e">SCENDI QUI</span>':'')+bott+'</li>';
+  }).join('');
+  el.innerHTML='<div class="pagina" role="dialog" aria-modal="true" aria-label="Percorso della corsa"><div class="pag-testa"><div class="tt"><h2><span class="linea">'+esc(c.l)+'</span> verso '+esc(capol)+'</h2><div class="sub">'+GIORNI[wd(dt)]+' '+G+' '+MESI[Mo-1]+' '+Y+' · parte alle '+hhmm(f[0][1])+' da '+esc(nomeF(f[0][0]))+' · arriva alle '+hhmm(f[f.length-1][1])+(c.vett?' · '+esc(c.vett):'')+(c.nota?' · <em>'+esc(c.nota)+'</em>':'')+'</div></div><button type="button" class="b sec noprint" data-d="invia">✉ Invia</button><button type="button" class="b sec noprint" data-d="scarica" title="Salva la mappa di questo percorso per vederla anche senza internet">⬇ Scarica mappa</button><button type="button" class="b sec noprint" data-d="stampa">🖨 Stampa</button><button type="button" class="b sec noprint" data-d="x" aria-label="Chiudi">✕ Chiudi</button></div><div class="pag-corpo"><ul class="fermate" id="elfermate">'+elenco+'</ul><div class="mappa" id="mappa"></div></div>'+(senza?'<div class="avviso noprint" style="margin:0 18px 16px">Per '+senza+' fermate non c’è una posizione ufficiale: sulla mappa mancano. Con «Segna sulla mappa» le indichi una volta sola e l’app se le ricorda (salvate nel dispositivo; finiscono anche nella copia di sicurezza della scheda Altro).</div>':'')+'<div class="sub" style="padding:0 18px 14px">Mappa © OpenStreetMap. Orari e tracciato: GTT (feed open data) e Cavourese. Gli orari sono quelli programmati, non in tempo reale.</div></div>';
+  const linea=(c.sh&&D.forme&&D.forme[c.sh])?decodificaForma(D.forme[c.sh]):null;
+  const punti=dettaglioPunti();
+  const M=creaMappa(el.querySelector('#mappa'),{
+    linea:linea||punti.map(p=>[p.la,p.lo]),tratteggio:!linea,punti,
+    alSelez:(k,centra)=>selezionaFermata(k,centra),
+    alScelta:(la,lo)=>{const k=DET.scegliK,id=DET.c.f[k][0];salvaPos(id,[la,lo]);DET.scegliK=-1;DET.sel=k;disegnaDettaglio();}
+  });
+  DET.M=M;
+  M.adatta();
+  if(!punti.length)M.messaggio('Nessuna posizione nota per questa corsa: usa «Segna sulla mappa» nell’elenco.');
+  else if(!linea&&punti.length<2)M.messaggio('Di questa corsa è nota una sola fermata: segna le altre con «Segna sulla mappa» per vedere il percorso.');
+  else if(!linea)M.messaggio('Tracciato approssimato: linee rette tra le fermate.');
+  if(DET.scegliK>=0)avviaScelta(DET.scegliK);
+}
+function selezionaFermata(k,centra){
+  if(!DET)return;DET.sel=k;
+  const el=document.getElementById('elfermate');
+  if(el){el.querySelectorAll('li').forEach(li=>li.classList.toggle('evid',Number(li.dataset.k)===k));const li=el.querySelector('li[data-k="'+k+'"]');if(li)li.scrollIntoView({block:'nearest'});}
+  const id=DET.c.f[k][0],p=posF(id);
+  if(DET.M){
+    if(p&&centra)DET.M.vai(p[0],p[1],Math.max(DET.M.z,14));else DET.M.disegna();
+    DET.M.messaggio(hhmm(DET.c.f[k][1])+' · '+nomeF(id)+(p?'':' (posizione non nota)'));
+  }
+}
+function avviaScelta(k){
+  DET.scegliK=k;
+  if(DET.M)DET.M.modoScegli(true,'Tocca sulla mappa il punto dove si trova «'+nomeF(DET.c.f[k][0])+'» (Esc per annullare).');
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.getElementById('invia')){chiudiInvia();return;}
+  if(e.key!=='Escape'||!DET)return;
+  if(DET.scegliK>=0){DET.scegliK=-1;if(DET.M)DET.M.modoScegli(false);return;}
+  chiudiDettaglio();
+});
+document.addEventListener('click',e=>{
+  if(!DET)return;
+  const modale=document.getElementById('modale');if(!modale||!modale.contains(e.target))return;
+  if(e.target===modale){chiudiDettaglio();return;}
+  const b=e.target.closest('[data-d]');
+  if(b){
+    const a=b.dataset.d;
+    if(a==='x')chiudiDettaglio();
+    else if(a==='stampa')window.print();
+    else if(a==='invia'){const [o,t]=testoCorsa();apriInvia(o,t);}
+    else if(a==='scarica')scaricaMappa();
+    else if(a==='segna'){avviaScelta(Number(b.dataset.k));const m=document.getElementById('mappa');if(m)m.scrollIntoView({block:'nearest'});}
+    return;
+  }
+  const li=e.target.closest('#elfermate li');
+  if(li)selezionaFermata(Number(li.dataset.k),true);
+});
+
+/* ====== disegno e azioni ====== */
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===st.tab));
+  $v.innerHTML=({oggi:vOggi,bus:vBus,eventi:vEventi,altro:vAltro})[st.tab]();
+  if(st.tab==='oggi'||st.tab==='bus')$v.insertAdjacentHTML('afterbegin','<div id="avvisoauto" class="noprint"></div>');
+  if(st.tab==='bus')risultatiBus();
+  mostraStatoAuto();
+}
+function orologio(){
+  const n=oggiD();
+  document.getElementById('orologio').innerHTML=pad(n.getHours())+':'+pad(n.getMinutes())+'<small>'+GIORNI3[wd(n)]+' '+n.getDate()+' '+MESI[n.getMonth()]+'</small>';
+}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.tab=b.dataset.tab;st.formE=st.formM=null;st.msg='';render();window.scrollTo(0,0);});
+
+$v.addEventListener('input',e=>{
+  if(e.target.id==='q'){st.bus.q=e.target.value;risultatiBus();}
+  if(e.target.id==='dt'&&e.target.value){st.bus.data=e.target.value;risultatiBus();}
+  if(e.target.id==='or'&&e.target.value){st.bus.ora=e.target.value;risultatiBus();}
+});
+$v.addEventListener('change',e=>{
+  if(e.target.id==='fer'){st.fermata=e.target.value;render();}
+  if(e.target.id==='fimp'&&e.target.files[0])importa(e.target.files[0]);
+});
+$v.addEventListener('click',e=>{
+  const rg=e.target.closest('.riga[data-ci]');
+  if(rg&&!e.target.closest('a,button')){apriDettaglio(Number(rg.dataset.ci),Number(rg.dataset.bi),Number(rg.dataset.di),rg.dataset.g);return;}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,v=b.dataset.v,id=b.dataset.id;
+  switch(a){
+    case 'dir':st.bus.dir=v;render();break;
+    case 'adesso':{const n=oggiD();st.bus.data=iso(n);st.bus.ora=pad(n.getHours())+':'+pad(n.getMinutes());render();break;}
+    case 'domani':{const n=oggiD();n.setDate(n.getDate()+1);st.bus.data=iso(n);st.bus.ora='05:00';render();break;}
+    case 'stampa':window.print();break;
+    case 'invia':{const [o,t]=testoRisultati();apriInvia(o,t);break;}
+    case 'mm':{if(v==='0'){const n=oggiD();st.mese={y:n.getFullYear(),m:n.getMonth()};st.sel=iso(n);}else{let m=st.mese.m+Number(v),y=st.mese.y;if(m<0){m=11;y--;}if(m>11){m=0;y++;}st.mese={y,m};}render();break;}
+    case 'gg':st.sel=v;render();break;
+    case 'nuovoE':st.msg='';st.formE={titolo:'',data:st.sel,fine:'',ora:'',luogo:'',note:''};render();break;
+    case 'modE':st.msg='';st.formE=Object.assign({},eventi().find(x=>x.id===id));render();break;
+    case 'annE':st.formE=null;st.msg='';render();break;
+    case 'salvaE':salvaEvento();break;
+    case 'delE':if(confirm('Eliminare questo evento?')){salva('gv_eventi',eventi().filter(x=>x.id!==st.formE.id));st.formE=null;render();}break;
+    case 'nuovoM':st.msg='';st.formM={linea:'',dir:'da',luogo:'',giorni:[1,1,1,1,1,0,0],testo:'',nota:''};render();break;
+    case 'modM':{st.msg='';const m=carica('gv_manuali').find(x=>x.id===id);st.formM=Object.assign({},m,{testo:m.orari.map(hhmm).join(' ')});render();break;}
+    case 'annM':st.formM=null;st.msg='';render();break;
+    case 'salvaM':salvaManuale();break;
+    case 'delM':if(confirm('Eliminare questa linea?')){salva('gv_manuali',carica('gv_manuali').filter(x=>x.id!==st.formM.id));st.formM=null;render();}break;
+    case 'esporta':esporta();break;
+    case 'agg':controllaAggiornamenti();break;
+    case 'importa':document.getElementById('fimp').click();break;
+  }
+});
+
+function salvaEvento(){
+  const g=i=>document.getElementById(i).value.trim();
+  const e=st.formE,n={id:e.id||nuovoId(),titolo:g('e_t'),data:g('e_d'),fine:g('e_f'),ora:g('e_o'),luogo:g('e_l'),note:g('e_n')};
+  if(!n.titolo||!n.data){st.formE=Object.assign({},e,n);st.msg='Servono almeno il titolo e la data.';render();return;}
+  if(n.fine&&n.fine<n.data){st.formE=Object.assign({},e,n);st.msg='La data finale è prima di quella iniziale.';render();return;}
+  const l=eventi().filter(x=>x.id!==n.id);l.push(n);salva('gv_eventi',l);
+  st.sel=n.data;const d=daIso(n.data);st.mese={y:d.getFullYear(),m:d.getMonth()};st.formE=null;st.msg='';render();
+}
+function salvaManuale(){
+  const g=i=>document.getElementById(i).value.trim();
+  const orari=[...g('m_o').matchAll(/(\d{1,2})[:.](\d{2})/g)].map(x=>Number(x[1])*60+Number(x[2])).filter(x=>x<48*60);
+  const giorni=[0,0,0,0,0,0,0];document.querySelectorAll('.mg').forEach(c=>{giorni[Number(c.dataset.i)]=c.checked?1:0;});
+  const m=st.formM,n={id:m.id||nuovoId(),linea:g('m_l'),dir:g('m_d'),luogo:g('m_p'),giorni,orari:[...new Set(orari)].sort((a,b)=>a-b),nota:g('m_n')};
+  const err=!n.linea||!n.luogo?'Servono linea e località.':!giorni.some(Boolean)?'Scegli almeno un giorno.':!n.orari.length?'Nessun orario riconosciuto: scrivili come 06:15 07:05.':'';
+  if(err){st.formM=Object.assign({},m,n,{testo:g('m_o')});st.msg=err;render();return;}
+  const l=carica('gv_manuali').filter(x=>x.id!==n.id);l.push(n);salva('gv_manuali',l);st.formM=null;st.msg='';render();
+}
+function esporta(){
+  const dati={app:'giaveno-turismo',versione:1,eventi:carica('gv_eventi'),manuali:carica('gv_manuali'),posizioni:leggiPos()};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dati,null,1)],{type:'application/json'}));
+  a.download='giaveno-copia-'+iso(oggiD())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function importa(file){
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);if(d.app!=='giaveno-turismo')throw new Error('x');
+      const unisci=(k,nuovi)=>{const m=new Map(carica(k).map(x=>[x.id,x]));(nuovi||[]).forEach(x=>{if(x&&x.id)m.set(x.id,x);});salva(k,[...m.values()]);};
+      unisci('gv_eventi',d.eventi);unisci('gv_manuali',d.manuali);
+      if(d.posizioni&&typeof d.posizioni==='object'){try{localStorage.setItem('gv_pos',JSON.stringify(Object.assign(leggiPos(),d.posizioni)));}catch(e){}}
+      st.msg='Importati '+(d.eventi||[]).length+' eventi e '+(d.manuali||[]).length+' linee manuali.';
+    }catch(e){st.msg='File non valido: usa un file esportato da questa app.';}
+    render();
+  };
+  r.readAsText(file);
+}
+
+/* stato dell'aggiornamento automatico degli orari (GitHub Actions), letto dall'interfaccia pubblica di GitHub.
+   Funziona solo dal sito pubblicato (https://<utente>.github.io/<repository>/): in locale non fa nulla. */
+let REPO=(()=>{const h=location.hostname;if(!/\.github\.io$/.test(h))return null;const r=location.pathname.split('/')[1]||'';return r?{o:h.split('.')[0],r}:null;})();
+const PAGINA_AUTO=()=>REPO?'https://github.com/'+REPO.o+'/'+REPO.r+'/actions/workflows/aggiorna-orari.yml':'';
+async function statoAuto(){
+  if(!REPO)return null;
+  try{const c=JSON.parse(localStorage.getItem('gv_stato_auto')||'null');if(c&&Date.now()-c.t<30*60*1000)return c.d;}catch(e){}
+  try{
+    const u='https://api.github.com/repos/'+REPO.o+'/'+REPO.r+'/actions/workflows/aggiorna-orari.yml/runs?per_page=10&status=completed';
+    const j=await (await fetch(u,{headers:{Accept:'application/vnd.github+json'}})).json();
+    const runs=j.workflow_runs||[];
+    const d={ultima:runs[0]?{esito:runs[0].conclusion,quando:runs[0].updated_at}:null,riuscita:(runs.find(r=>r.conclusion==='success')||{}).updated_at||null};
+    try{localStorage.setItem('gv_stato_auto',JSON.stringify({t:Date.now(),d}));}catch(e){}
+    return d;
+  }catch(e){return null;}
+}
+async function mostraStatoAuto(){
+  const av=document.getElementById('avvisoauto'),det=document.getElementById('statoauto');
+  if(!av&&!det)return;
+  const s=await statoAuto();
+  if(!s||!s.ultima){if(det)det.textContent=REPO?'Stato dell\'aggiornamento automatico non disponibile (offline o ancora nessun controllo eseguito).':'Stato automatico disponibile solo dal sito pubblicato.';return;}
+  const fa=iso=>{const d=new Date(iso);return d.getDate()+'/'+(d.getMonth()+1)+' alle '+pad(d.getHours())+':'+pad(d.getMinutes());};
+  const giorni=s.riuscita?Math.floor((Date.now()-new Date(s.riuscita).getTime())/864e5):null;
+  const link='<a class="b sec pic" style="margin-left:8px" href="'+esc(PAGINA_AUTO())+'" target="_blank" rel="noopener noreferrer">Riprova ora su GitHub</a>';
+  let problema='';
+  if(s.ultima.esito==='failure')problema='L\'ultimo controllo automatico degli orari ('+fa(s.ultima.quando)+') <b>non è riuscito</b>: gli orari mostrati sono quelli dell\'ultimo aggiornamento riuscito. Riproverà da solo domani.';
+  else if(giorni!==null&&giorni>4)problema='Non risulta un controllo automatico riuscito da <b>'+giorni+' giorni</b>: l\'aggiornamento automatico potrebbe essersi fermato.';
+  if(av&&problema)av.innerHTML='<div class="avviso">'+problema+' '+link+'<div class="sub">Su GitHub premi «Run workflow»; se vedi «Enable workflow», premi quello.</div></div>';
+  if(det)det.innerHTML=(s.ultima.esito==='success'?'Ultimo controllo automatico: '+fa(s.ultima.quando)+' · <b>riuscito</b>.':'Ultimo controllo automatico: '+fa(s.ultima.quando)+' · <b>'+(s.ultima.esito==='failure'?'non riuscito':esc(s.ultima.esito))+'</b>.')+(s.riuscita?' Ultimo riuscito: '+fa(s.riuscita)+'.':'')+' <a class="b sec pic" style="margin-left:8px" href="'+esc(PAGINA_AUTO())+'" target="_blank" rel="noopener noreferrer">Aggiorna orari ora (apre GitHub)</a>';
+}
+
+/* controlla se su internet c'è una versione dell'app (e quindi degli orari) più nuova */
+async function controllaAggiornamenti(){
+  const msg=t=>{const e=document.getElementById('aggmsg');if(e)e.textContent=t;};
+  if(location.protocol==='file:'){msg('Funziona solo dall\'app pubblicata su internet, non da un file aperto sul computer.');return;}
+  msg('Controllo in corso…');
+  try{
+    const j=await (await fetch('versione.json?_='+Date.now(),{cache:'no-store'})).json();
+    const mia=self.VERSIONE||'?';
+    const reg=('serviceWorker' in navigator)?await navigator.serviceWorker.getRegistration():null;
+    if(reg)await reg.update();
+    if(j.versione!==mia)msg('È disponibile la versione '+j.versione+' (tu hai la '+mia+'). Tocca «Aggiorna» nel riquadro in basso.');
+    else if(reg&&reg.waiting)msg('Aggiornamento pronto: tocca «Aggiorna» nel riquadro in basso.');
+    else msg('Hai già gli orari più recenti (versione '+mia+').');
+  }catch(e){msg('Impossibile controllare: sei connesso a internet?');}
+}
+
+/* ====== avvio ====== */
+document.getElementById('sottotitolo').textContent='Orari bus ed eventi · dati del '+fmtYmd(D.feed.generato.replace(/-/g,''));
+orologio();render();
+setInterval(()=>{orologio();const a=document.activeElement;if(st.tab==='oggi'&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render();},30000);
+/* installazione, aggiornamenti e service worker li gestisce pwa.js (aggiunto da strumenti/crea_pwa_zip.py) */
+</script>
+<script src="pwa.js"></script>
+</body>
+</html>
