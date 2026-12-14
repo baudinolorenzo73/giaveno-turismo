@@ -367,14 +367,16 @@ const proiez=(la,lo,z)=>{const n=256*Math.pow(2,z),s=Math.sin(la*Math.PI/180);re
 const inversa=(x,y,z)=>{const n=256*Math.pow(2,z),a=Math.PI*(1-2*y/n);return [Math.atan(Math.sinh(a))*180/Math.PI,x/n*360-180];};
 
 /* mappe offline: le tessere viste (o scaricate con «Scarica mappa») restano nella memoria del dispositivo (Cache API) */
-const CACHE_MAPPE='giaveno-mappe';
+const CACHE_MAPPE='giaveno-mappe-2';
+/* la vecchia cache conteneva tessere rifiutate da OpenStreetMap (mancava l'indirizzo del sito nella richiesta): si cancella */
+if('caches' in window)caches.delete('giaveno-mappe').catch(()=>{});
 const urlTessera=(z,x,y)=>'https://tile.openstreetmap.org/'+z+'/'+x+'/'+y+'.png';
 async function caricaTessera(z,x,y){
   const u=urlTessera(z,x,y);
   try{
     const c=('caches' in window)?await caches.open(CACHE_MAPPE):null;
     if(c){const r=await c.match(u);if(r)return URL.createObjectURL(await r.blob());}
-    const r=await fetch(u,{mode:'cors',referrerPolicy:'no-referrer'});
+    const r=await fetch(u,{mode:'cors'});
     if(!r.ok)return null;
     if(c)try{await c.put(u,r.clone());}catch(e){}
     return URL.createObjectURL(await r.blob());
@@ -401,7 +403,7 @@ async function scaricaMappa(){
   const c=await caches.open(CACHE_MAPPE);let fatte=0,nuove=0;
   const lavoro=async()=>{while(tutte.length){
     const k=tutte.pop(),[z,x,y]=k.split('/').map(Number),u=urlTessera(z,x,y);
-    try{if(!(await c.match(u))){const r=await fetch(u,{mode:'cors',referrerPolicy:'no-referrer'});if(r.ok){await c.put(u,r);nuove++;}await new Promise(s=>setTimeout(s,60));}}catch(e){}
+    try{if(!(await c.match(u))){const r=await fetch(u,{mode:'cors'});if(r.ok){await c.put(u,r);nuove++;}await new Promise(s=>setTimeout(s,60));}}catch(e){}
     fatte++;if(btn)btn.textContent='Scarico… '+fatte+'/'+(fatte+tutte.length);
   }};
   if(btn)btn.disabled=true;
