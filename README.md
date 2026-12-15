@@ -48,11 +48,13 @@ La cartella pulita contiene `index.html`, `dati.js`, `logo/`, `strumenti/`, `REA
 - **Cavourese**: linea 253 Coazze–Giaveno–Avigliana–Ferriera/Rivoli, orario in vigore dal 29/09/2025 (47 corse).
 - Sulle corse 253 compare la sigla di frequenza del PDF (es. «scolastica», «non ad agosto»). I periodi di scuola e le 4 settimane di agosto **non** sono nel calendario dell'app. Nei festivi nazionali si applicano le corse «festive» (ipotesi da confermare col vettore).
 - **Percorso e mappa**: cliccando una corsa si apre l'elenco completo delle fermate con gli orari e la mappa (OpenStreetMap, serve internet per le tessere della mappa; l'elenco funziona anche offline). Per le corse GTT il tracciato è quello ufficiale del feed. Per la 253 il feed non c'è: le fermate con posizione certa sono in `dati-253/fermate253.json`, le altre si segnano a mano dalla mappa («Segna sulla mappa»: salvate nel dispositivo e incluse nella copia di sicurezza).
-- **Scarica mappa**: nella finestra del percorso salva nel dispositivo le tessere della mappa lungo quel tragitto (circa 100, zoom 9–13), così si vedono anche senza internet. Le tessere guardate vengono ricordate da sole. Uso leggero del servizio gratuito di OpenStreetMap: non scaricare intere regioni.
+- **Scarica mappa**: nella finestra del percorso salva nel dispositivo le tessere della mappa lungo quel tragitto (circa 100, zoom 9–13), così si vedono anche senza internet. Le tessere guardate vengono ricordate da sole. Uso leggero del servizio gratuito di OpenStreetMap: non scaricare intere regioni. Dal sito pubblicato la mappa è quella di OpenStreetMap; se si apre il file `index.html` direttamente dal computer (file://) OpenStreetMap la blocca perché manca l'indirizzo del sito, e l'app usa in automatico le tessere Esri World Street Map (CARTO ora richiede una chiave).
 - **Invia**: dai risultati Bus e dal percorso di una corsa si prepara un testo (modificabile) da mandare con WhatsApp, e-mail, SMS o copiare. Si può scrivere il numero del cliente (non viene salvato): WhatsApp e SMS partono direttamente verso quel numero.
 - **Non** coperti: treni e altri vettori; inseriscili a mano da «Altro».
 - Gli orari possono cambiare (scioperi, lavori, festività): verifica sempre con il vettore.
 
 ## Licenza e dati
 Codice: licenza MIT (vedi `LICENSE`). Dati orari: © GTT S.p.A., usati secondo la [licenza GTT](https://www.gtt.to.it/gtt_gtfs_license.html): citare la fonte, niente uso commerciale senza autorizzazione.
+
+
 

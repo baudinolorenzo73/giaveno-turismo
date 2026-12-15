@@ -367,17 +367,21 @@ const proiez=(la,lo,z)=>{const n=256*Math.pow(2,z),s=Math.sin(la*Math.PI/180);re
 const inversa=(x,y,z)=>{const n=256*Math.pow(2,z),a=Math.PI*(1-2*y/n);return [Math.atan(Math.sinh(a))*180/Math.PI,x/n*360-180];};
 
 /* mappe offline: le tessere viste (o scaricate con «Scarica mappa») restano nella memoria del dispositivo (Cache API) */
-const CACHE_MAPPE='giaveno-mappe-2';
+/* OpenStreetMap esige l'indirizzo del sito nella richiesta (Referer): da file aperto sul computer (file://) non esiste e
+   OpenStreetMap risponde con un'immagine «Access blocked» (con codice 200, quindi non si riconosce dall'errore).
+   Da file si usa quindi un altro fornitore di tessere (Esri World Street Map; CARTO ora richiede una chiave), dal sito pubblicato OpenStreetMap. */
+const DA_FILE=location.protocol==='file:';
+const CACHE_MAPPE=DA_FILE?'giaveno-mappe-esri':'giaveno-mappe-3';
 /* la vecchia cache conteneva tessere rifiutate da OpenStreetMap (mancava l'indirizzo del sito nella richiesta): si cancella */
-if('caches' in window)caches.delete('giaveno-mappe').catch(()=>{});
-const urlTessera=(z,x,y)=>'https://tile.openstreetmap.org/'+z+'/'+x+'/'+y+'.png';
+if('caches' in window){caches.delete('giaveno-mappe').catch(()=>{});caches.delete('giaveno-mappe-2').catch(()=>{});}
+const urlTessera=(z,x,y)=>DA_FILE?'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/'+z+'/'+y+'/'+x:'https://tile.openstreetmap.org/'+z+'/'+x+'/'+y+'.png';
 async function caricaTessera(z,x,y){
   const u=urlTessera(z,x,y);
   try{
     const c=('caches' in window)?await caches.open(CACHE_MAPPE):null;
     if(c){const r=await c.match(u);if(r)return URL.createObjectURL(await r.blob());}
     const r=await fetch(u,{mode:'cors'});
-    if(!r.ok)return null;
+    if(!r.ok||!/image\//.test(r.headers.get('content-type')||''))return null;
     if(c)try{await c.put(u,r.clone());}catch(e){}
     return URL.createObjectURL(await r.blob());
   }catch(e){return null;}
@@ -459,7 +463,7 @@ function testoCorsa(){
 function creaMappa(el,cfg){
   /* cfg: {linea:[[la,lo]..], tratteggio:bool, punti:[{id,k,la,lo,ora,nome,ruolo}], alSelez(k), alScelta(la,lo)} */
   const M={z:10,c:[45.05,7.4],sel:-1,scegli:false};
-  el.innerHTML='<div class="mp-tiles"></div><svg class="mp-svg" xmlns="http://www.w3.org/2000/svg"></svg><div class="mp-ctrl"><button type="button" data-m="+" aria-label="Avvicina">+</button><button type="button" data-m="-" aria-label="Allontana">−</button><button type="button" data-m="fit" aria-label="Tutto il percorso" title="Tutto il percorso">⤢</button></div><div class="mp-msg"></div><div class="mp-attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>';
+  el.innerHTML='<div class="mp-tiles"></div><svg class="mp-svg" xmlns="http://www.w3.org/2000/svg"></svg><div class="mp-ctrl"><button type="button" data-m="+" aria-label="Avvicina">+</button><button type="button" data-m="-" aria-label="Allontana">−</button><button type="button" data-m="fit" aria-label="Tutto il percorso" title="Tutto il percorso">⤢</button></div><div class="mp-msg"></div><div class="mp-attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'+(DA_FILE?' · Esri, HERE, Garmin':'')+'</div>';
   const tl=el.querySelector('.mp-tiles'),svg=el.querySelector('svg'),msg=el.querySelector('.mp-msg');
   const cache=new Map();
   const dim=()=>[el.clientWidth||600,el.clientHeight||400];
