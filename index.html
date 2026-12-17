@@ -18,7 +18,7 @@
 body{margin:0;font:17px/1.4 system-ui,Segoe UI,Roboto,sans-serif;background:var(--avorio);color:#1b1f2a}
 header{background:var(--blu);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header img{width:48px;height:48px;flex:none}
-header h1{margin:0;font-size:20px;flex:1}
+header h1{margin:0;font-size:20px;flex:1;min-width:0;overflow-wrap:anywhere}
 header h1 small{display:block;font-weight:400;font-size:13px;opacity:.8}
 #orologio{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;line-height:1.1}
 #orologio small{display:block;font-size:13px;font-weight:400;opacity:.85}
@@ -31,9 +31,10 @@ h2{font-size:19px;margin:18px 0 8px}
 .avviso{background:#fff4e5;border:1px solid #f3c88a;border-radius:var(--r);padding:10px 14px;margin:10px 0;font-size:15px}
 .avviso.err{background:#fde8e6;border-color:#f2a8a1;color:var(--err)}
 label{display:block;font-size:14px;color:var(--grigio);margin:8px 0 3px}
-input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #c9c1ad;border-radius:10px;background:#fff;min-height:46px}
+input,select,textarea{width:100%;min-width:0;max-width:100%;font:inherit;padding:11px 12px;border:1px solid #c9c1ad;border-radius:10px;background:#fff;min-height:46px}
 textarea{min-height:80px}
-.riga2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.riga2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.riga2>*{min-width:0}
 .riga3{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 button.b,a.b{font:inherit;font-weight:600;padding:11px 16px;border-radius:10px;border:1px solid var(--blu);background:var(--blu);color:#fff;cursor:pointer;min-height:46px}
 a.b{display:inline-flex;align-items:center;text-decoration:none}
@@ -47,7 +48,7 @@ button.b.pic{padding:6px 10px;min-height:36px;font-size:14px}
 ul.lista{list-style:none;margin:0;padding:0}
 .riga{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:10px 14px;margin:8px 0}
 .ora{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;min-width:78px;color:var(--blu)}
-.corpo{flex:1;min-width:0}
+.corpo{flex:1;min-width:0;overflow-wrap:anywhere}
 .sub{font-size:14px;color:var(--grigio)}
 .dx{text-align:right;font-size:14px;color:var(--ok);font-weight:600;white-space:nowrap}
 .linea{display:inline-block;background:var(--arancio);color:#fff;font-weight:700;border-radius:8px;padding:1px 9px;margin-right:6px;font-size:15px}
@@ -84,7 +85,7 @@ footer{text-align:center;color:var(--grigio);font-size:13px;padding:18px 10px 30
 .fermate li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--linea);font-size:15px;cursor:pointer}
 .fermate li:last-child{border-bottom:0}
 .fermate li .o{font-weight:700;font-variant-numeric:tabular-nums;min-width:46px;color:var(--blu)}
-.fermate li .n{flex:1}
+.fermate li .n{flex:1;min-width:0;overflow-wrap:anywhere}
 .fermate li.loc .n{font-weight:700}
 .fermate li.fuori{color:var(--grigio)}
 .fermate li.imb{background:#e8f5ee}
@@ -106,7 +107,19 @@ footer{text-align:center;color:var(--grigio);font-size:13px;padding:18px 10px 30
 .mp-msg.scelta{background:#fff4e5;border-color:#f3c88a;font-weight:600}
 @media (max-width:900px){.pag-corpo{grid-template-columns:1fr}.mappa{height:380px}}
 @media print{.modale{position:static;background:none;padding:0;overflow:visible}.pagina{box-shadow:none;max-width:none;background:#fff}.pag-corpo{grid-template-columns:1fr 1.2fr}.fermate{max-height:none;overflow:visible}.mp-ctrl,.mp-msg,.vai,.pag-testa .noprint{display:none!important}body.apri-dett>*:not(.modale){display:none!important}.fermate li{break-inside:avoid}}
-@media (max-width:560px){.ora{font-size:24px;min-width:66px}.riga2{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .ora{font-size:24px;min-width:66px}
+  .riga2{grid-template-columns:minmax(0,1fr)}
+  .riga{display:grid;grid-template-columns:66px minmax(0,1fr);gap:6px 10px;align-items:start}
+  .riga .dx{grid-column:2;min-width:0;white-space:normal;text-align:left}
+  .pag-testa{flex-wrap:wrap}
+  .pag-testa .tt{flex-basis:100%;overflow-wrap:anywhere}
+  .pag-testa button.b{padding:8px;font-size:14px}
+  .pag-corpo{grid-template-columns:minmax(0,1fr);padding:12px}
+  .fermate li{flex-wrap:wrap}
+  .fermate li .n{flex-basis:calc(100% - 60px)}
+  .fermate li .e,.fermate li button{margin-left:56px;white-space:normal}
+}
 @media print{
   header,nav,.noprint,footer,.avviso{display:none!important}
   body{background:#fff;font-size:14px}
@@ -134,6 +147,10 @@ footer{text-align:center;color:var(--grigio);font-size:13px;padding:18px 10px 30
 <script src="dati.js"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="notizie-sportello.js"></script>
+<script src="materiali-sportello.js"></script>
+<script src="mappa-253.js"></script>
+<script src="percorso-253.js"></script>
+<script src="catalogo.js"></script>
 <script src="sportello.js"></script>
 <script>
 'use strict';
@@ -269,15 +286,15 @@ function riga(r,tra){
 
 function vOggi(){
   const n=oggiD(),da=n.getHours()*60+n.getMinutes();
-  let a=cerca(n,da,'','da',st.fermata).map(r=>Object.assign({g:0},r));
-  if(a.length<12){const d2=new Date(n);d2.setDate(d2.getDate()+1);a=a.concat(cerca(d2,0,'','da',st.fermata).map(r=>Object.assign({g:1},r)));}
+  let a=cerca(n,da,'','da',st.fermata).map(r=>Object.assign({},r,{giorno:0}));
+  if(a.length<12){const d2=new Date(n);d2.setDate(d2.getDate()+1);a=a.concat(cerca(d2,0,'','da',st.fermata).map(r=>Object.assign({},r,{giorno:1})));}
   a=a.slice(0,12);
   let h=gvSportello()+bannerFeed()+'<h2>Prossime partenze da Giaveno</h2>';
   h+='<label for="fer">Fermata</label><select id="fer"><option value="">Tutte le fermate di Giaveno</option>'+FERMATE_GIAVENO.map(f=>'<option'+(f===st.fermata?' selected':'')+'>'+esc(f)+'</option>').join('')+'</select>';
   if(!a.length)h+='<div class="vuoto">Nessuna partenza trovata.</div>';
   let ult=-1;h+='<ul class="lista">';
-  a.forEach(r=>{if(r.g!==ult){ult=r.g;if(r.g===1)h+='</ul><div class="dom">Domani</div><ul class="lista">';}
-    h+=riga(r,r.g===0?r.ora-da:null);});
+  a.forEach(r=>{if(r.giorno!==ult){ult=r.giorno;if(r.giorno===1)h+='</ul><div class="dom">Domani</div><ul class="lista">';}
+    h+=riga(r,r.giorno===0?r.ora-da:null);});
   h+='</ul>';
   const ev=eventiGiorno(iso(n));
   h+='<h2>Eventi di oggi</h2>'+(ev.length?ev.map(htmlEvento).join(''):'<div class="vuoto">Nessun evento in calendario per oggi.</div>');
@@ -320,7 +337,7 @@ function cardOnline(q,dir){
 const eventi=()=>carica('gv_eventi').sort((x,y)=>(x.data+(x.ora||'')).localeCompare(y.data+(y.ora||'')));
 function eventiGiorno(k){return eventi().filter(e=>e.data<=k&&(e.fine||e.data)>=k);}
 function htmlEvento(e){
-  return '<div class="ev"><h3>'+esc(e.titolo)+'</h3><div class="sub">'+dataBreve(e.data)+(e.fine&&e.fine!==e.data?' → '+dataBreve(e.fine):'')+(e.ora?' · ore '+esc(e.ora):'')+(e.luogo?' · '+esc(e.luogo):'')+'</div>'+(e.note?'<div>'+esc(e.note)+'</div>':'')+'<div class="riga3 noprint"><button class="b sec pic" data-act="modE" data-id="'+esc(e.id)+'">Modifica</button></div></div>';
+  return '<div class="ev"><h3>'+esc(e.titolo)+'</h3><div class="sub">'+dataBreve(e.data)+(e.fine&&e.fine!==e.data?' → '+dataBreve(e.fine):'')+(e.ora?' · ore '+esc(e.ora):'')+(e.luogo?' · '+esc(e.luogo):'')+'</div>'+(e.note?'<div>'+esc(e.note)+'</div>':'')+'<div class="riga3 noprint"><button class="b sec pic" data-act="modE" data-id="'+esc(e.id)+'">Modifica</button><button class="b sec pic" data-act="inviaE" data-id="'+esc(e.id)+'">Invia</button></div></div>';
 }
 function vEventi(){
   if(st.formE)return formEvento();
@@ -337,7 +354,7 @@ function vEventi(){
   h+='<h2>'+dataLunga(daIso(st.sel))+'</h2>'+(sel.length?sel.map(htmlEvento).join(''):'<div class="vuoto">Nessun evento in questo giorno.</div>');
   const prox=tutti.filter(e=>(e.fine||e.data)>=oggi).slice(0,8);
   h+='<h2>Prossimi eventi</h2>'+(prox.length?prox.map(htmlEvento).join(''):'<div class="vuoto">Nessun evento in programma. Aggiungine uno con «+ Nuovo evento».</div>');
-  return h;
+  return h+gvEventiPubblici();
 }
 function formEvento(){
   const e=st.formE;
@@ -356,7 +373,7 @@ function vAltro(){
   let h='<h2>Orari inseriti a mano</h2><div class="avviso">Qui aggiungi le linee che <b>non sono nel feed GTT</b> (per esempio la 253 Coazze–Giaveno–Avigliana) o le correzioni. Compaiono nella ricerca «Bus» con l\'etichetta «manuale».</div>';
   h+=man.length?man.map(m=>'<div class="ev"><h3><span class="linea">'+esc(m.linea)+'</span>'+(m.dir==='da'?'Giaveno → ':'')+esc(m.luogo)+(m.dir==='verso'?' → Giaveno':'')+'</h3><div class="sub">'+m.giorni.map((v,i)=>v?GIORNI3[i]:'').filter(Boolean).join(' ')+' · '+m.orari.map(hhmm).join(' ')+'</div>'+(m.nota?'<div>'+esc(m.nota)+'</div>':'')+'<div class="riga3"><button class="b sec pic" data-act="modM" data-id="'+esc(m.id)+'">Modifica</button></div></div>').join(''):'<div class="vuoto">Nessun orario manuale.</div>';
   h+='<div class="riga3"><button class="b arancio" data-act="nuovoM">+ Aggiungi linea</button></div>';
-  h+='<h2>Copia di sicurezza</h2><div class="card"><div class="sub">Eventi e orari manuali sono salvati su questo dispositivo. Esporta un file per tenerne una copia o passarli a un altro computer.</div><div class="riga3"><button class="b" data-act="esporta">Esporta file</button><button class="b sec" data-act="importa">Importa file</button><input type="file" id="fimp" accept=".json,application/json" hidden></div>'+(st.msg?'<div class="avviso">'+esc(st.msg)+'</div>':'')+'</div>';
+  h+='<h2>Copia di sicurezza</h2><div class="card"><div class="sub">Eventi, orari manuali, posizioni delle fermate e repertorio dello sportello sono salvati su questo dispositivo. Esporta un file per tenerne una copia o passarli a un altro computer. L’importazione aggiunge le voci mancanti: gli ID e le posizioni già presenti restano invariati.</div><div class="riga3"><button class="b" data-act="esporta">Esporta file</button><button class="b sec" data-act="importa">Importa file</button><input type="file" id="fimp" accept=".json,application/json" hidden></div>'+(st.msg?'<div class="avviso" role="status">'+esc(st.msg)+'</div>':'')+'</div>';
   h+='<h2>Aggiornamenti</h2><div class="card"><div>Orari convertiti il <b>'+fmtYmd(D.feed.generato.replace(/-/g,''))+'</b> · versione app <b>'+esc(self.VERSIONE||'dev')+'</b></div><div class="sub">Gli orari GTT si aggiornano da soli ogni giorno, se è attiva l\'automazione su GitHub. Il tasto controlla se è già uscita una versione nuova.</div><div class="riga3"><button class="b" data-act="agg">Controlla aggiornamenti</button></div><div id="aggmsg" class="sub" aria-live="polite"></div><div id="statoauto" class="sub" style="margin-top:8px">Controllo lo stato dell\'aggiornamento automatico…</div></div>';
   h+='<h2>Informazioni</h2><div class="card"><div>Orari GTT validi dal <b>'+fmtYmd(D.feed.da)+'</b> al <b>'+fmtYmd(D.feed.a)+'</b> (versione feed '+esc(D.feed.versione)+', dati convertiti il '+esc(D.feed.generato)+').</div><div class="sub">Corse GTT che toccano Giaveno: '+D.corse.length+' · Linee: '+[...new Set(D.corse.map(c=>c.l))].join(', ')+'</div>'+Object.entries(D.extra||{}).map(([l,e])=>'<div class="sub" style="margin-top:8px">Linea '+esc(l)+' ('+esc(e.vettore)+'): '+e.corse+' corse, orario in vigore dal '+fmtYmd(e.valido_da.replace(/-/g,''))+'. '+esc(e.fonte)+'. Le sigle (es. «scolastica», «non ad agosto») sono indicate su ogni corsa: il calendario scolastico 2026–27 è incluso; verifica le variazioni operative e gli orari di agosto. Nei festivi nazionali si applicano le corse festive (ipotesi dell\'app, da confermare col vettore).</div>').join('')+'<div class="sub" style="margin-top:8px">Fonte GTT: '+esc(D.fonte)+'. Gli orari possono variare (scioperi, lavori, festività): verificare sempre con il vettore prima di dare indicazioni definitive. Altri vettori e treni non sono inclusi, salvo inserimento manuale.</div><div class="sub" style="margin-top:12px;display:flex;align-items:center;gap:12px"><img src="logo/logo-256.webp" width="96" height="96" alt="Logo Oltre il Sentiero con Lollo"><span>Programma libero con licenza MIT<br>by Lollo ®2026 · «Oltre il Sentiero — con Lollo»</span></div></div>';
   return h;
@@ -653,6 +670,7 @@ $v.addEventListener('click',e=>{
     case 'annE':st.formE=null;st.msg='';render();break;
     case 'salvaE':salvaEvento();break;
     case 'delE':if(confirm('Eliminare questo evento?')){salva('gv_eventi',eventi().filter(x=>x.id!==st.formE.id));st.formE=null;render();}break;
+    case 'inviaE':{const ev=eventi().find(x=>x.id===id);if(ev)apriInvia(ev.titolo,ev.titolo+'\n'+ev.data+(ev.fine?' – '+ev.fine:'')+(ev.ora?' · ore '+ev.ora:'')+(ev.luogo?'\n'+ev.luogo:'')+(ev.note?'\n'+ev.note:''));break;}
     case 'nuovoM':st.msg='';st.formM={linea:'',dir:'da',luogo:'',giorni:[1,1,1,1,1,0,0],testo:'',nota:''};render();break;
     case 'modM':{st.msg='';const m=carica('gv_manuali').find(x=>x.id===id);st.formM=Object.assign({},m,{testo:m.orari.map(hhmm).join(' ')});render();break;}
     case 'annM':st.formM=null;st.msg='';render();break;
@@ -682,22 +700,79 @@ function salvaManuale(){
   const l=carica('gv_manuali').filter(x=>x.id!==n.id);l.push(n);salva('gv_manuali',l);st.formM=null;st.msg='';render();
 }
 function esporta(){
-  const dati={app:'giaveno-turismo',versione:1,eventi:carica('gv_eventi'),manuali:carica('gv_manuali'),posizioni:leggiPos()};
+  let dati;
+  try{dati={app:'giaveno-turismo',versione:1,eventi:carica('gv_eventi'),manuali:carica('gv_manuali'),posizioni:leggiPos(),luoghi:GV_CATALOGO.leggi()};}
+  catch(e){alert('Impossibile esportare: archivio luoghi non leggibile.');return;}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dati,null,1)],{type:'application/json'}));
   a.download='giaveno-copia-'+iso(oggiD())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function verificaBackup(d){
+  const oggetto=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+  const testo=x=>typeof x==='string';
+  const data=x=>testo(x)&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&iso(daIso(x))===x;
+  const campi=(x,nomi)=>nomi.every(k=>x[k]===undefined||testo(x[k]));
+  const voce=x=>oggetto(x)&&testo(x.id)&&x.id.trim();
+  if(!oggetto(d)||d.app!=='giaveno-turismo'||(d.versione!==undefined&&d.versione!==1))throw new Error('Formato non supportato');
+  if(!['eventi','manuali','posizioni','luoghi'].some(k=>Object.hasOwn(d,k)))throw new Error('Archivio assente');
+  for(const k of ['eventi','manuali'])if(d[k]!==undefined&&!Array.isArray(d[k]))throw new Error('Elenco non valido');
+  for(const e of d.eventi||[]){
+    if(!voce(e)||!testo(e.titolo)||!e.titolo.trim()||!data(e.data)||
+      !campi(e,['fine','ora','luogo','note'])||(e.fine&&(!data(e.fine)||e.fine<e.data))||
+      (e.ora&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.ora)))throw new Error('Evento non valido');
+  }
+  for(const m of d.manuali||[]){
+    if(!voce(m)||!testo(m.linea)||!m.linea.trim()||!testo(m.luogo)||!m.luogo.trim()||
+      !['da','verso'].includes(m.dir)||!campi(m,['nota'])||
+      !Array.isArray(m.giorni)||m.giorni.length!==7||!m.giorni.every(n=>n===0||n===1)||!m.giorni.some(Boolean)||
+      !Array.isArray(m.orari)||!m.orari.length||!m.orari.every(n=>Number.isInteger(n)&&n>=0&&n<1440))throw new Error('Orario manuale non valido');
+  }
+  if(d.posizioni!==undefined){
+    if(!oggetto(d.posizioni))throw new Error('Posizioni non valide');
+    for(const [id,p] of Object.entries(d.posizioni)){
+      if(!id||['__proto__','constructor','prototype'].includes(id)||!Array.isArray(p)||p.length!==2||
+        !p.every(Number.isFinite)||Math.abs(p[0])>90||Math.abs(p[1])>180)throw new Error('Coordinate non valide');
+    }
+  }
+  if(d.luoghi!==undefined)GV_CATALOGO.valida(d.luoghi);
+}
+function ripristinaBackup(d){
+  verificaBackup(d); // Valida tutto prima della prima scrittura.
+  const chiavi=['gv_eventi','gv_manuali','gv_pos','gv_luoghi'];
+  const prima=chiavi.map(k=>localStorage.getItem(k));
+  const leggi=(v,vuoto)=>v===null?vuoto:JSON.parse(v);
+  const eventiLocali=leggi(prima[0],[]),manualiLocali=leggi(prima[1],[]),posLocali=leggi(prima[2],{}),luoghiLocali=leggi(prima[3],[]);
+  if(!Array.isArray(eventiLocali)||!Array.isArray(manualiLocali)||!posLocali||typeof posLocali!=='object'||Array.isArray(posLocali))throw new Error('Archivio locale non valido');
+  GV_CATALOGO.valida(luoghiLocali);
+  let presenti=0;
+  const unisci=(locali,nuovi)=>{
+    const ids=new Set(locali.filter(x=>x&&x.id).map(x=>x.id)),voci=[...locali];let aggiunti=0;
+    for(const x of nuovi||[]){if(ids.has(x.id)){presenti++;continue;}ids.add(x.id);voci.push(x);aggiunti++;}
+    return {voci,aggiunti};
+  };
+  const ev=unisci(eventiLocali,d.eventi),man=unisci(manualiLocali,d.manuali),luoghi=unisci(luoghiLocali,d.luoghi);
+  const pos={...posLocali};let nPos=0;
+  for(const [id,p] of Object.entries(d.posizioni||{})){
+    if(Object.hasOwn(pos,id)){presenti++;continue;}pos[id]=p;nPos++;
+  }
+  const dopo=[JSON.stringify(ev.voci),JSON.stringify(man.voci),JSON.stringify(pos),JSON.stringify(luoghi.voci)];
+  const scritte=[];
+  try{
+    chiavi.forEach((k,i)=>{if((i===0?ev.aggiunti:i===1?man.aggiunti:i===2?nPos:luoghi.aggiunti)>0){localStorage.setItem(k,dopo[i]);scritte.push(i);}});
+  }catch(e){
+    let recuperato=true;
+    for(const i of scritte.reverse())try{if(prima[i]===null)localStorage.removeItem(chiavi[i]);else localStorage.setItem(chiavi[i],prima[i]);}catch(x){recuperato=false;}
+    throw new Error(recuperato?'Salvataggio non riuscito: archivio precedente ripristinato.':'Salvataggio interrotto: controlla l’archivio ed esportalo prima di riprovare.');
+  }
+  return 'Importati '+ev.aggiunti+' eventi, '+man.aggiunti+' linee manuali, '+nPos+' posizioni e '+luoghi.aggiunti+' schede del repertorio. '+presenti+' voci già presenti saltate; dati locali conservati.';
 }
 function importa(file){
   const r=new FileReader();
   r.onload=()=>{
-    try{
-      const d=JSON.parse(r.result);if(d.app!=='giaveno-turismo')throw new Error('x');
-      const unisci=(k,nuovi)=>{const m=new Map(carica(k).map(x=>[x.id,x]));(nuovi||[]).forEach(x=>{if(x&&x.id)m.set(x.id,x);});salva(k,[...m.values()]);};
-      unisci('gv_eventi',d.eventi);unisci('gv_manuali',d.manuali);
-      if(d.posizioni&&typeof d.posizioni==='object'){try{localStorage.setItem('gv_pos',JSON.stringify(Object.assign(leggiPos(),d.posizioni)));}catch(e){}}
-      st.msg='Importati '+(d.eventi||[]).length+' eventi e '+(d.manuali||[]).length+' linee manuali.';
-    }catch(e){st.msg='File non valido: usa un file esportato da questa app.';}
+    try{st.msg=ripristinaBackup(JSON.parse(r.result));}
+    catch(e){st.msg='Importazione non completata. '+(e instanceof SyntaxError?'File JSON non valido.':e.message);}
     render();
   };
+  r.onerror=()=>{st.msg='Impossibile leggere il file. Nessun dato modificato.';render();};
   r.readAsText(file);
 }
 

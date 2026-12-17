@@ -1,0 +1,868 @@
+{
+  "versione": 1,
+  "linea": "253",
+  "fonte": "Muoversi in Piemonte · 5T",
+  "url": "https://www.muoversinpiemonte.it/",
+  "api_fonte": "https://www.muoversinpiemonte.it/api/plan",
+  "verificato_il": "2026-12-17",
+  "geometria": "collegamenti_schematici",
+  "copertura_completa": false,
+  "nota": "Fermate delle tratte 253 restituite dal pianificatore nelle ricerche campione. Nomi e posizioni della fonte, distinti quando diversi per senso di marcia. Copertura parziale, nessun orario aggiunto. I collegamenti non rappresentano le strade.",
+  "fermate": [
+    {
+      "id": "m253-6789b1ee2fbd",
+      "nome": "Avigliana C.so Laghi Santuario",
+      "pos": [
+        45.06998,
+        7.3921
+      ]
+    },
+    {
+      "id": "m253-147e27b9c12b",
+      "nome": "Avigliana C.so Laghi Uff Turismo",
+      "pos": [
+        45.06527,
+        7.39322
+      ]
+    },
+    {
+      "id": "m253-b41baac0ef56",
+      "nome": "Avigliana C.so Laghi n.180",
+      "pos": [
+        45.07687,
+        7.39776
+      ]
+    },
+    {
+      "id": "m253-ed60018f28a1",
+      "nome": "Avigliana C.so Laghi n.221",
+      "pos": [
+        45.07694,
+        7.39741
+      ]
+    },
+    {
+      "id": "m253-82307bf030d0",
+      "nome": "Avigliana C.so Laghi n.240",
+      "pos": [
+        45.07363,
+        7.39422
+      ]
+    },
+    {
+      "id": "m253-c5379b306a2a",
+      "nome": "Avigliana C.so Laghi n.296",
+      "pos": [
+        45.06495,
+        7.39327
+      ]
+    },
+    {
+      "id": "m253-9c737c0a566f",
+      "nome": "Avigliana C.so Laghi n.297",
+      "pos": [
+        45.07388,
+        7.3944
+      ]
+    },
+    {
+      "id": "m253-7af15e28e3e9",
+      "nome": "Avigliana C.so Laghi n.355",
+      "pos": [
+        45.06975,
+        7.39206
+      ]
+    },
+    {
+      "id": "m253-f8ba0ba371a5",
+      "nome": "Avigliana Fraz Benna Bianca",
+      "pos": [
+        45.05045,
+        7.37457
+      ]
+    },
+    {
+      "id": "m253-31b122c55506",
+      "nome": "Avigliana Fraz Benna Bianca",
+      "pos": [
+        45.05089,
+        7.37466
+      ]
+    },
+    {
+      "id": "m253-2b5db20a7d95",
+      "nome": "Avigliana Ist. Galilei",
+      "pos": [
+        45.0812,
+        7.40502
+      ]
+    },
+    {
+      "id": "m253-3339c42a0808",
+      "nome": "Avigliana P.zza del Popolo",
+      "pos": [
+        45.07942,
+        7.40178
+      ]
+    },
+    {
+      "id": "m253-2426f68ea33e",
+      "nome": "Avigliana P.zza del Popolo",
+      "pos": [
+        45.07956,
+        7.40158
+      ]
+    },
+    {
+      "id": "m253-d537e4b892d8",
+      "nome": "Avigliana Via Falcone n.95",
+      "pos": [
+        45.08448,
+        7.40712
+      ]
+    },
+    {
+      "id": "m253-2c493ecc3e05",
+      "nome": "Avigliana Via Giaveno n.1",
+      "pos": [
+        45.05841,
+        7.37352
+      ]
+    },
+    {
+      "id": "m253-703ef2cb0e04",
+      "nome": "Avigliana Via Giaveno n.3",
+      "pos": [
+        45.06138,
+        7.39084
+      ]
+    },
+    {
+      "id": "m253-3c162b88bc03",
+      "nome": "Avigliana Via Giaveno n.4",
+      "pos": [
+        45.06126,
+        7.39087
+      ]
+    },
+    {
+      "id": "m253-a833d0329fd5",
+      "nome": "Avigliana Via Negarville",
+      "pos": [
+        45.08472,
+        7.40001
+      ]
+    },
+    {
+      "id": "m253-0752bfc61c1f",
+      "nome": "Avigliana Via S- Agostino n.1",
+      "pos": [
+        45.0758,
+        7.40235
+      ]
+    },
+    {
+      "id": "m253-fc4b0e36f30f",
+      "nome": "Avigliana Viale Roma n.5",
+      "pos": [
+        45.08404,
+        7.39992
+      ]
+    },
+    {
+      "id": "m253-a5575de0ebde",
+      "nome": "Avigliana fraz Girba",
+      "pos": [
+        45.05712,
+        7.3726
+      ]
+    },
+    {
+      "id": "m253-aec8dbee56d6",
+      "nome": "Buttigliera Alta B.ta Nicola",
+      "pos": [
+        45.06854,
+        7.42722
+      ]
+    },
+    {
+      "id": "m253-81b4ba13bca2",
+      "nome": "Buttigliera Alta C.so Superga ang. St. Abay",
+      "pos": [
+        45.06669,
+        7.44211
+      ]
+    },
+    {
+      "id": "m253-9e3f21c50c0e",
+      "nome": "Buttigliera Alta C.so Superga ang. Via ragazzi del 99",
+      "pos": [
+        45.06735,
+        7.45002
+      ]
+    },
+    {
+      "id": "m253-c003eb62cc94",
+      "nome": "Buttigliera Alta C.so Superga n.7",
+      "pos": [
+        45.06641,
+        7.43729
+      ]
+    },
+    {
+      "id": "m253-5d239afb90cb",
+      "nome": "Buttigliera Alta Loc. Le Fronde",
+      "pos": [
+        45.07023,
+        7.42093
+      ]
+    },
+    {
+      "id": "m253-a47a7bda36c9",
+      "nome": "Coazze B.ta Comba Calda",
+      "pos": [
+        45.04753,
+        7.30405
+      ]
+    },
+    {
+      "id": "m253-1ce9b0785e98",
+      "nome": "Coazze Borg. Galleana",
+      "pos": [
+        45.0546,
+        7.31058
+      ]
+    },
+    {
+      "id": "m253-86376b2ceaee",
+      "nome": "Coazze Fabbbriche",
+      "pos": [
+        45.04668,
+        7.30788
+      ]
+    },
+    {
+      "id": "m253-2af37c1a14e2",
+      "nome": "Coazze P.zza della Vittoria",
+      "pos": [
+        45.05148,
+        7.30346
+      ]
+    },
+    {
+      "id": "m253-e77ed460e108",
+      "nome": "Coazze P.zza della Vittoria",
+      "pos": [
+        45.05149,
+        7.30332
+      ]
+    },
+    {
+      "id": "m253-31233050cd43",
+      "nome": "Coazze Via Selvaggio fronte n.66",
+      "pos": [
+        45.05454,
+        7.31049
+      ]
+    },
+    {
+      "id": "m253-04df1fe34d49",
+      "nome": "Ferriera C.so Susa n.5",
+      "pos": [
+        45.08322,
+        7.42598
+      ]
+    },
+    {
+      "id": "m253-788faa544716",
+      "nome": "Ferriera C.so Torino n.64",
+      "pos": [
+        45.08343,
+        7.43206
+      ]
+    },
+    {
+      "id": "m253-0add8821f800",
+      "nome": "Ferriera Stab. Teksid",
+      "pos": [
+        45.0831,
+        7.42125
+      ]
+    },
+    {
+      "id": "m253-ef8c257f0493",
+      "nome": "Giaveno Borg. Bergeretti",
+      "pos": [
+        45.05063,
+        7.32902
+      ]
+    },
+    {
+      "id": "m253-1e3591eff8c7",
+      "nome": "Giaveno Borg. Bergeretti",
+      "pos": [
+        45.05069,
+        7.32913
+      ]
+    },
+    {
+      "id": "m253-b6efbd249ba5",
+      "nome": "Giaveno P.zza Papa Giovanni XXIII",
+      "pos": [
+        45.04454,
+        7.35305
+      ]
+    },
+    {
+      "id": "m253-e7fd8abc69f8",
+      "nome": "Giaveno Piazzale Operatori della Pace Interscambio",
+      "pos": [
+        45.04132,
+        7.36207
+      ]
+    },
+    {
+      "id": "m253-01a68c5fd2d0",
+      "nome": "Giaveno Piazzale Rosaz",
+      "pos": [
+        45.04599,
+        7.35412
+      ]
+    },
+    {
+      "id": "m253-f3850ee2c5fb",
+      "nome": "Giaveno Via Avigliana fronte n.35",
+      "pos": [
+        45.04913,
+        7.35927
+      ]
+    },
+    {
+      "id": "m253-30e0de1883ce",
+      "nome": "Giaveno Via Avigliana n.35",
+      "pos": [
+        45.04909,
+        7.35932
+      ]
+    },
+    {
+      "id": "m253-b40365a0b4be",
+      "nome": "Giaveno Via Coazze ang. Via Viassa",
+      "pos": [
+        45.04132,
+        7.32839
+      ]
+    },
+    {
+      "id": "m253-8d0706ef6d0f",
+      "nome": "Giaveno Via Coazze fronte n.23",
+      "pos": [
+        45.04141,
+        7.34931
+      ]
+    },
+    {
+      "id": "m253-a80e95ddf383",
+      "nome": "Giaveno Via Coazze n.154",
+      "pos": [
+        45.04126,
+        7.33793
+      ]
+    },
+    {
+      "id": "m253-0968f74fa9ba",
+      "nome": "Giaveno Via Coazze n.244",
+      "pos": [
+        45.04188,
+        7.32139
+      ]
+    },
+    {
+      "id": "m253-f7b6bcd5802a",
+      "nome": "Giaveno Via Coazze n.78",
+      "pos": [
+        45.04119,
+        7.34437
+      ]
+    },
+    {
+      "id": "m253-a5d1f756d0b0",
+      "nome": "Giaveno Via Marchini n.5",
+      "pos": [
+        45.04499,
+        7.35306
+      ]
+    },
+    {
+      "id": "m253-8b82680ca1a9",
+      "nome": "Giaveno Via Pacchiotti n.51",
+      "pos": [
+        45.04644,
+        7.35433
+      ]
+    },
+    {
+      "id": "m253-abc88193fd86",
+      "nome": "Giaveno Via Selvaggio Borg. Gaudi",
+      "pos": [
+        45.05195,
+        7.32225
+      ]
+    },
+    {
+      "id": "m253-24672d927a7c",
+      "nome": "Giaveno Via Selvaggio Santuario",
+      "pos": [
+        45.05507,
+        7.31763
+      ]
+    },
+    {
+      "id": "m253-adfa960ede8c",
+      "nome": "Giaveno Via Selvaggio ang Via Aosta",
+      "pos": [
+        45.04746,
+        7.34251
+      ]
+    },
+    {
+      "id": "m253-60c6206e75e9",
+      "nome": "Giaveno Via Selvaggio ang Via Trento",
+      "pos": [
+        45.05501,
+        7.31791
+      ]
+    },
+    {
+      "id": "m253-35ac07a602a7",
+      "nome": "Giaveno Via Selvaggio n.160",
+      "pos": [
+        45.05184,
+        7.32276
+      ]
+    },
+    {
+      "id": "m253-f4964c25c3d1",
+      "nome": "Giaveno Via Selvaggio n.56",
+      "pos": [
+        45.04746,
+        7.34276
+      ]
+    },
+    {
+      "id": "m253-99e136befa27",
+      "nome": "Giaveno Via Selvaggio n.90",
+      "pos": [
+        45.04921,
+        7.33853
+      ]
+    },
+    {
+      "id": "m253-27f22f1921b6",
+      "nome": "Giaveno Via Torino n.81",
+      "pos": [
+        45.04202,
+        7.36693
+      ]
+    },
+    {
+      "id": "m253-3799eb9c2a04",
+      "nome": "Giaveno Via Villanova n.53",
+      "pos": [
+        45.04922,
+        7.33824
+      ]
+    },
+    {
+      "id": "m253-9361498ddd7b",
+      "nome": "Giaveno Viale Regina Elena",
+      "pos": [
+        45.04068,
+        7.3545
+      ]
+    },
+    {
+      "id": "m253-166ee5f5537c",
+      "nome": "Giaveno Viale Regina Elena",
+      "pos": [
+        45.04073,
+        7.35439
+      ]
+    },
+    {
+      "id": "m253-a4033e10a622",
+      "nome": "Rivoli C.so De Gasperi ang. Via Tripoli",
+      "pos": [
+        45.07392,
+        7.50453
+      ]
+    },
+    {
+      "id": "m253-6eb398807a99",
+      "nome": "Rivoli C.so De Gasperi n.171",
+      "pos": [
+        45.0798,
+        7.50783
+      ]
+    },
+    {
+      "id": "m253-19923a7f2f06",
+      "nome": "Rivoli C.so De Gasperi n.69",
+      "pos": [
+        45.07518,
+        7.50529
+      ]
+    },
+    {
+      "id": "m253-0e0c3e4b09ca",
+      "nome": "Rivoli C.so Francia n.1",
+      "pos": [
+        45.07049,
+        7.52073
+      ]
+    },
+    {
+      "id": "m253-4f9745fa8f5e",
+      "nome": "Rivoli C.so Susa fronte n.153",
+      "pos": [
+        45.07814,
+        7.5136
+      ]
+    },
+    {
+      "id": "m253-b30caf4e13c1",
+      "nome": "Rivoli C.so Susa n.145",
+      "pos": [
+        45.07817,
+        7.51319
+      ]
+    },
+    {
+      "id": "m253-d64af9885709",
+      "nome": "Rivoli C.so Susa n.31",
+      "pos": [
+        45.07338,
+        7.51998
+      ]
+    },
+    {
+      "id": "m253-e8e9ed9720d6",
+      "nome": "Rivoli C.so Susa n.50",
+      "pos": [
+        45.07371,
+        7.51972
+      ]
+    },
+    {
+      "id": "m253-823c36ae4ad6",
+      "nome": "Rivoli P.zza Martiri",
+      "pos": [
+        45.0704,
+        7.52074
+      ]
+    },
+    {
+      "id": "m253-1f1a46fbc040",
+      "nome": "Rivoli Via Rosta ang. Via Ravensburg",
+      "pos": [
+        45.07192,
+        7.49731
+      ]
+    },
+    {
+      "id": "m253-2be78e6e1f1b",
+      "nome": "Rivoli Via Rosta n.14",
+      "pos": [
+        45.07108,
+        7.50063
+      ]
+    },
+    {
+      "id": "m253-253185203850",
+      "nome": "Rosta P.zza Caduti di Nassiriya",
+      "pos": [
+        45.0707,
+        7.46292
+      ]
+    },
+    {
+      "id": "m253-84e6d924f521",
+      "nome": "Rosta P.zza IV Novembre",
+      "pos": [
+        45.07112,
+        7.46573
+      ]
+    },
+    {
+      "id": "m253-93fb178166ad",
+      "nome": "Rosta Via Buttigliera Alta ang. Via Margrot",
+      "pos": [
+        45.06947,
+        7.45798
+      ]
+    },
+    {
+      "id": "m253-b2e3b35dbc57",
+      "nome": "Rosta Via Rivoli ang Via Sabbionera",
+      "pos": [
+        45.07041,
+        7.47623
+      ]
+    },
+    {
+      "id": "m253-dc76f4f98790",
+      "nome": "Rosta Via Rivoli ang. Via Marconi",
+      "pos": [
+        45.07035,
+        7.47077
+      ]
+    },
+    {
+      "id": "m253-04617cf66c8e",
+      "nome": "Rosta Via Rivoli ang. Via Ugie",
+      "pos": [
+        45.0729,
+        7.48104
+      ]
+    }
+  ],
+  "tratti": [
+    {
+      "id": "t253-1d738fedcbd5",
+      "fermate": [
+        "m253-2af37c1a14e2",
+        "m253-1ce9b0785e98",
+        "m253-24672d927a7c",
+        "m253-abc88193fd86",
+        "m253-ef8c257f0493",
+        "m253-3799eb9c2a04",
+        "m253-adfa960ede8c",
+        "m253-b6efbd249ba5",
+        "m253-9361498ddd7b",
+        "m253-e7fd8abc69f8",
+        "m253-27f22f1921b6",
+        "m253-f3850ee2c5fb",
+        "m253-31b122c55506",
+        "m253-a5575de0ebde",
+        "m253-703ef2cb0e04",
+        "m253-147e27b9c12b",
+        "m253-7af15e28e3e9",
+        "m253-9c737c0a566f",
+        "m253-ed60018f28a1",
+        "m253-2426f68ea33e",
+        "m253-a833d0329fd5"
+      ]
+    },
+    {
+      "id": "t253-2ddf70bbe173",
+      "fermate": [
+        "m253-9361498ddd7b",
+        "m253-01a68c5fd2d0",
+        "m253-f3850ee2c5fb",
+        "m253-31b122c55506",
+        "m253-a5575de0ebde",
+        "m253-703ef2cb0e04",
+        "m253-147e27b9c12b",
+        "m253-9c737c0a566f",
+        "m253-ed60018f28a1",
+        "m253-2426f68ea33e"
+      ]
+    },
+    {
+      "id": "t253-72c2528bd0e8",
+      "fermate": [
+        "m253-166ee5f5537c",
+        "m253-8d0706ef6d0f",
+        "m253-f7b6bcd5802a",
+        "m253-a80e95ddf383",
+        "m253-b40365a0b4be",
+        "m253-0968f74fa9ba",
+        "m253-86376b2ceaee",
+        "m253-a47a7bda36c9",
+        "m253-e77ed460e108"
+      ]
+    },
+    {
+      "id": "t253-937b3e4b94fb",
+      "fermate": [
+        "m253-fc4b0e36f30f",
+        "m253-3339c42a0808",
+        "m253-b41baac0ef56",
+        "m253-82307bf030d0",
+        "m253-6789b1ee2fbd",
+        "m253-c5379b306a2a",
+        "m253-3c162b88bc03",
+        "m253-2c493ecc3e05",
+        "m253-f8ba0ba371a5",
+        "m253-30e0de1883ce",
+        "m253-8b82680ca1a9",
+        "m253-b6efbd249ba5",
+        "m253-166ee5f5537c"
+      ]
+    },
+    {
+      "id": "t253-a6a936dd0a36",
+      "fermate": [
+        "m253-166ee5f5537c",
+        "m253-a5d1f756d0b0",
+        "m253-f4964c25c3d1",
+        "m253-99e136befa27",
+        "m253-1e3591eff8c7",
+        "m253-35ac07a602a7",
+        "m253-60c6206e75e9",
+        "m253-31233050cd43",
+        "m253-e77ed460e108"
+      ]
+    },
+    {
+      "id": "t253-a796ca32e8c3",
+      "fermate": [
+        "m253-8b82680ca1a9",
+        "m253-8d0706ef6d0f",
+        "m253-f7b6bcd5802a"
+      ]
+    },
+    {
+      "id": "t253-a804d5808eeb",
+      "fermate": [
+        "m253-9361498ddd7b",
+        "m253-e7fd8abc69f8",
+        "m253-27f22f1921b6",
+        "m253-f3850ee2c5fb",
+        "m253-31b122c55506",
+        "m253-a5575de0ebde",
+        "m253-703ef2cb0e04",
+        "m253-147e27b9c12b",
+        "m253-7af15e28e3e9",
+        "m253-9c737c0a566f",
+        "m253-ed60018f28a1",
+        "m253-2426f68ea33e",
+        "m253-a833d0329fd5"
+      ]
+    },
+    {
+      "id": "t253-ac79428ff148",
+      "fermate": [
+        "m253-0e0c3e4b09ca",
+        "m253-e8e9ed9720d6",
+        "m253-4f9745fa8f5e",
+        "m253-6eb398807a99",
+        "m253-19923a7f2f06",
+        "m253-a4033e10a622",
+        "m253-2be78e6e1f1b",
+        "m253-1f1a46fbc040",
+        "m253-04617cf66c8e",
+        "m253-b2e3b35dbc57",
+        "m253-dc76f4f98790",
+        "m253-84e6d924f521",
+        "m253-253185203850",
+        "m253-93fb178166ad",
+        "m253-9e3f21c50c0e",
+        "m253-81b4ba13bca2",
+        "m253-c003eb62cc94",
+        "m253-aec8dbee56d6",
+        "m253-5d239afb90cb",
+        "m253-0752bfc61c1f",
+        "m253-b41baac0ef56",
+        "m253-82307bf030d0",
+        "m253-6789b1ee2fbd",
+        "m253-c5379b306a2a",
+        "m253-3c162b88bc03",
+        "m253-2c493ecc3e05",
+        "m253-f8ba0ba371a5",
+        "m253-30e0de1883ce"
+      ]
+    },
+    {
+      "id": "t253-c5393b4e89bb",
+      "fermate": [
+        "m253-30e0de1883ce",
+        "m253-8b82680ca1a9",
+        "m253-b6efbd249ba5",
+        "m253-166ee5f5537c"
+      ]
+    },
+    {
+      "id": "t253-d0765df157ab",
+      "fermate": [
+        "m253-9361498ddd7b",
+        "m253-01a68c5fd2d0",
+        "m253-f3850ee2c5fb",
+        "m253-31b122c55506",
+        "m253-a5575de0ebde",
+        "m253-703ef2cb0e04",
+        "m253-147e27b9c12b",
+        "m253-9c737c0a566f",
+        "m253-ed60018f28a1",
+        "m253-2426f68ea33e",
+        "m253-a833d0329fd5"
+      ]
+    },
+    {
+      "id": "t253-d7c65b2860d5",
+      "fermate": [
+        "m253-166ee5f5537c",
+        "m253-8d0706ef6d0f",
+        "m253-f7b6bcd5802a"
+      ]
+    },
+    {
+      "id": "t253-d7fcd37c5763",
+      "fermate": [
+        "m253-01a68c5fd2d0",
+        "m253-f3850ee2c5fb",
+        "m253-31b122c55506",
+        "m253-a5575de0ebde",
+        "m253-703ef2cb0e04",
+        "m253-147e27b9c12b",
+        "m253-7af15e28e3e9",
+        "m253-9c737c0a566f",
+        "m253-ed60018f28a1",
+        "m253-2426f68ea33e",
+        "m253-2b5db20a7d95",
+        "m253-d537e4b892d8",
+        "m253-0add8821f800",
+        "m253-04df1fe34d49",
+        "m253-788faa544716",
+        "m253-b30caf4e13c1",
+        "m253-d64af9885709",
+        "m253-823c36ae4ad6"
+      ]
+    },
+    {
+      "id": "t253-d859676ab30e",
+      "fermate": [
+        "m253-0e0c3e4b09ca",
+        "m253-e8e9ed9720d6",
+        "m253-4f9745fa8f5e",
+        "m253-6eb398807a99",
+        "m253-19923a7f2f06",
+        "m253-a4033e10a622",
+        "m253-2be78e6e1f1b",
+        "m253-1f1a46fbc040",
+        "m253-04617cf66c8e",
+        "m253-b2e3b35dbc57",
+        "m253-dc76f4f98790",
+        "m253-84e6d924f521",
+        "m253-253185203850",
+        "m253-93fb178166ad",
+        "m253-9e3f21c50c0e",
+        "m253-81b4ba13bca2",
+        "m253-c003eb62cc94",
+        "m253-aec8dbee56d6",
+        "m253-5d239afb90cb",
+        "m253-0752bfc61c1f",
+        "m253-b41baac0ef56",
+        "m253-82307bf030d0",
+        "m253-6789b1ee2fbd",
+        "m253-c5379b306a2a",
+        "m253-3c162b88bc03",
+        "m253-2c493ecc3e05",
+        "m253-f8ba0ba371a5",
+        "m253-30e0de1883ce",
+        "m253-8b82680ca1a9",
+        "m253-8d0706ef6d0f"
+      ]
+    }
+  ]
+}

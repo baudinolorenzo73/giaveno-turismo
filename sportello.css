@@ -3,6 +3,7 @@
 .gv-actions,.gv-lines{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
 .gv-actions a,.gv-actions button,.gv-lines button{min-height:42px}
 .gv-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:12px;align-items:start}
+.gv-grid>*{min-width:0}
 .gv-card{background:white;border:1px solid #e6dfcf;border-radius:14px;padding:13px;margin:0 0 12px;min-width:0}
 .gv-map{height:clamp(330px,49vh,540px);background:#e5ebe8;border-radius:10px;isolation:isolate}
 .gv-map .leaflet-interactive:focus{outline:2px solid #111}
@@ -19,4 +20,17 @@
 .gv-sheet input[type=checkbox]{width:auto;margin:0}
 .gv-sheet-preview{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #e76f2a;padding:5px 10px;background:#fff9ef}
 .gv-map .leaflet-control-attribution{max-width:100%;font-size:10px}
-@media(max-width:760px){.gv-grid{grid-template-columns:1fr}.gv-hero{padding:14px}.gv-map{height:380px}}
+.gv-253{margin:12px 0;padding-top:12px;border-top:1px solid #e6dfcf;overflow-wrap:anywhere}
+.gv-253-list{list-style:none;padding:0!important;max-height:230px;overflow:auto;margin:8px 0}
+.gv-253-list button{display:block;width:100%;min-height:44px;text-align:left;overflow-wrap:anywhere}
+.gv-253-list small{display:block;font-weight:400}
+.gv-map .leaflet-popup-content{max-width:calc(100vw - 90px);overflow-wrap:anywhere}
+.gv-catalogo-list{list-style:none;padding:0!important;margin:8px 0;max-height:520px;overflow:auto}
+.gv-catalogo-riga{padding:10px 0;border-bottom:1px solid #e6dfcf;overflow-wrap:anywhere}
+.gv-catalogo-riga:last-child{border-bottom:0}
+.gv-catalogo-riga p{margin:5px 0}
+.gv-catalogo-form{border-top:1px solid #e6dfcf;margin-top:12px;padding-top:10px}
+.gv-catalogo-form h4{margin:0 0 8px}
+.gv-brochure-item{padding:10px 0;border-bottom:1px solid #e6dfcf;overflow-wrap:anywhere}
+.gv-brochure-item:last-child{border-bottom:0}
+@media(max-width:760px){.gv-grid{grid-template-columns:minmax(0,1fr)}.gv-hero{padding:14px}.gv-map{height:380px}}

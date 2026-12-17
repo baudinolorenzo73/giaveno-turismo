@@ -1,0 +1,14 @@
+Brochure scaricate da VisitGiaveno il 17/12/2026. Copie locali PDF.
+Controllare le fonti per nuove edizioni e condizioni d'uso.
+
+giaveno-percorso-urbano.pdf
+Fonte: https://www.visitgiaveno.it/wp-content/uploads/2022/01/Giaveno_PercorsoUrbano-Pieghevole-2.pdf
+SHA-256: 1ffa6de778f3dc2116bca2882c69cfc193b66048a87a63311d7c740772ddf4cd
+
+val-sangone-cartina.pdf
+Fonte: https://www.visitgiaveno.it/wp-content/uploads/2021/06/Cartina3-volta.pdf
+SHA-256: 1a0e81815a247b1421707938310d2d2cd70c1e98bd6ea52c592a1e1d8e6858f7
+
+sentieri-resistenza-val-sangone.pdf
+Fonte: https://www.visitgiaveno.it/wp-content/uploads/2024/05/libretto-sentieri-resistenza.pdf
+SHA-256: c304461971847f5b59c48e3899d3392004edac82c62abf126a804f20c46c3145
