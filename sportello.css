@@ -1,17 +1,27 @@
 .gv-hero{padding:18px 20px;margin:12px 0;background:#14213d;color:#fff;border-radius:16px}
 .gv-hero h2,.gv-card h3{margin:0 0 6px}.gv-hero p{margin:0;color:#e3eaf8}
-.gv-actions,.gv-lines{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.gv-actions{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.gv-lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}
 .gv-actions a,.gv-actions button,.gv-lines button{min-height:42px}
+.gv-lines .gv-line-card{display:block;width:100%;text-align:left;border:2px solid var(--line-color);border-left-width:7px;padding:8px;white-space:normal;overflow-wrap:anywhere}
+.gv-line-card small{display:block;font-weight:400;font-size:12px;margin-top:3px}
 .gv-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:12px;align-items:start}
 .gv-grid>*{min-width:0}
 .gv-card{background:white;border:1px solid #e6dfcf;border-radius:14px;padding:13px;margin:0 0 12px;min-width:0}
 .gv-map{height:clamp(330px,49vh,540px);background:#e5ebe8;border-radius:10px;isolation:isolate}
 .gv-map .leaflet-interactive:focus{outline:2px solid #111}
 .gv-dot{width:10px;height:10px;display:inline-block;border-radius:50%;margin-right:5px}
-.gv-lines button[aria-pressed=true]{background:#14213d;color:#fff}
+.gv-lines button[aria-pressed=true]{background:var(--line-color);color:#fff}
 .gv-grid input,.gv-grid select{margin:3px 0 8px}.gv-sub{font-size:.84rem;color:#445064}
 .gv-side{min-width:0}.gv-card ul{padding-inline-start:20px;margin:8px 0}.gv-card li{margin:4px 0}
 .gv-card iframe{display:block;width:100%;height:222px;border:0}
+.gv-meteo-preview{position:relative}
+.gv-meteo-preview iframe{pointer-events:none}
+.gv-meteo-cover{position:absolute;inset:0;display:block;cursor:pointer}
+.gv-meteo-cover:focus-visible,.gv-meteo-giorni a:focus-visible{outline:3px solid #d4480b;outline-offset:2px}
+.gv-meteo-giorni{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:9px 0}
+.gv-meteo-giorni a{display:block;padding:7px 5px;border:1px solid #14213d;border-radius:8px;text-align:center;text-decoration:none;color:#14213d;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.gv-meteo-giorni a:hover{background:#eef3f8}
 .gv-links{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .gv-links a{padding:7px 8px;background:#eef3f8;border-radius:7px}
 #gv-schedule{max-height:340px;overflow:auto}
@@ -34,3 +44,4 @@
 .gv-brochure-item{padding:10px 0;border-bottom:1px solid #e6dfcf;overflow-wrap:anywhere}
 .gv-brochure-item:last-child{border-bottom:0}
 @media(max-width:760px){.gv-grid{grid-template-columns:minmax(0,1fr)}.gv-hero{padding:14px}.gv-map{height:380px}}
+@media(max-width:420px){.gv-lines{grid-template-columns:minmax(0,1fr)}}

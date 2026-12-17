@@ -1,13 +1,15 @@
 'use strict';
-let gvMap = null, gvGroup = null, gvLinea = '', gvDate = '', gvDir = 'da', gvPunti = false;
+let gvMap = null, gvGroup = null, gvLinea = '', gvDate = '', gvDir = 'da';
 let gvScheda = new Set(['centro']);
 const gv253Dati=window.GV_MAPPA253||{fermate:[],tratti:[]};
 const gv253Percorso=window.GV_PERCORSO253||{tracce:[]};
 const gv253Fermate=new Map(gv253Dati.fermate.map(x=>[x.id,x]));
 let gv253Marcatori=new Map(),gv253Ricerca='';
+let gvGttMarcatori=new Map(),gvGttRicerca='';
 const GV_OSM = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const GV_PIEMONTE = 'https://geomap.reteunitaria.piemonte.it/mapproxy/service';
 const GV_METEO = 'https://www.3bmeteo.com/moduli_esterni/localita_7_giorni_compatto/3130/ffffff/14213d/364152/ffffff/it/0/1';
+const GV_METEO_SITO = 'https://www.3bmeteo.com/meteo/giaveno';
 const GV_INFO = 'https://turismotorino.org/it/visita/pianifica-la-tua-visita/uffici-del-turismo/giaveno-ufficio-del-turismo';
 const GV_VISITA = 'https://www.comune.giaveno.to.it/it-it/vivere-il-comune';
 const GV_NEWS = 'https://www.comune.giaveno.to.it/it-it/novita';
@@ -18,42 +20,55 @@ const GV_LUOGHI = [
  {id:'natura',titolo:'Passeggiate in Val Sangone',dettaglio:'Spunti per camminare, tra cui il Sentiero dei Semplici. Verifica condizioni, segnaletica e indicazioni aggiornate.',url:'https://www.valsangonebikeadventure.it/attivita-2026/esperienze-walk/'},
  {id:'eventi',titolo:'Eventi e luoghi del Comune',dettaglio:'Consulta le date del calendario comunale e gli avvisi prima di organizzare la visita.',url:GV_VISITA}
 ];
-const GV_COLOR = {'1511':'#0057a8','1086':'#6740a2','253':'#a64216'};
+const GV_COLOR = {'1511':'#0756b8','1086':'#087b45','253':'#d4480b'};
 const GV_LABEL = {'1511':'GTT','1086':'GTT','253':'Cavourese'};
 const gvLink=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
 const gvToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function gvMeteoGiorni(){
+  const oggi=new Date(gvToday()+'T12:00:00Z');
+  const formato=new Intl.DateTimeFormat('it-IT',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  return '<div class="gv-meteo-giorni" aria-label="Previsioni meteo per giorno">'+Array.from({length:7},(_,i)=>{
+    const d=new Date(oggi);d.setUTCDate(d.getUTCDate()+i);
+    const label=(i===0?'Oggi':i===1?'Domani':formato.format(d))+' · '+d.toLocaleDateString('it-IT',{day:'numeric',month:'numeric',timeZone:'UTC'});
+    const url=GV_METEO_SITO+(i?'/'+i:'');
+    return '<a href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="Previsioni meteo Giaveno '+esc(label)+' su 3Bmeteo">'+esc(label)+'</a>';
+  }).join('')+'</div>';
+}
 const gvMateriali=window.GV_MATERIALI||{data:'',eventi:[],calendari:[],brochure:[]};
 const gvEventiAttivi=()=>gvMateriali.eventi.filter(e=>e.a>=gvToday()).sort((a,b)=>a.da.localeCompare(b.da));
+const gvAmbitoEvento=e=>e.luogo.includes('Giaveno')?'Giaveno':'Val Sangone';
 const gvTestoEvento=e=>e.titolo+'\n'+e.da+(e.a!==e.da?' – '+e.a:'')+'\n'+e.luogo+'\nFonte: '+e.fonte+'\n'+e.url;
 const gvTestoBrochure=b=>b.titolo+'\nBrochure: '+b.url+'\nFonte: '+b.fonte;
 function gvEventiPubblici(){
   const a=gvEventiAttivi();
-  return '<section class="gv-card" id="gv-eventi-pubblici"><h2>Eventi pubblicati · Giaveno e Val Sangone</h2><p class="gv-sub">Istantanea del '+esc(gvMateriali.data)+'. Gli eventi possono cambiare: controlla la fonte prima di inviarli. Gli eventi aggiunti da te restano nel calendario e nel backup.</p>'+
-    (a.length?a.map(e=>{const i=gvMateriali.eventi.indexOf(e);return '<div class="ev"><h3>'+esc(e.titolo)+'</h3><div class="sub">'+esc(e.da)+(e.a!==e.da?' – '+esc(e.a):'')+' · '+esc(e.luogo)+' · '+esc(e.fonte)+'</div><div class="gv-actions">'+gvLink(e.url,'Fonte e programma')+'<button type="button" class="b sec pic" data-gv-event="'+i+'">Invia</button></div></div>';}).join(''):'<p class="gv-sub">Nessun evento dell’istantanea ancora in corso.</p>')+
-    '<h3>Calendari completi da consultare online</h3><div class="gv-links">'+gvMateriali.calendari.map(c=>gvLink(c.url,c.nome)).join('')+'</div><p class="gv-sub">I siti dei Comuni possono pubblicare iniziative anche fuori dalla sezione Eventi. Questo elenco locale non garantisce la copertura di ogni appuntamento.</p></section>';
+  const gruppo=ambito=>'<section aria-label="Eventi di '+ambito+'"><h3>'+ambito+(ambito==='Val Sangone'?' · altri comuni':'')+'</h3>'+
+    (a.filter(e=>gvAmbitoEvento(e)===ambito).map(e=>{const i=gvMateriali.eventi.indexOf(e);return '<div class="ev"><h3>'+esc(e.titolo)+'</h3><div class="sub">'+esc(e.da)+(e.a!==e.da?' – '+esc(e.a):'')+' · '+esc(e.luogo)+' · '+esc(e.fonte)+'</div><div class="gv-actions">'+gvLink(e.url,'Fonte e programma')+'<button type="button" class="b sec pic" data-gv-event="'+i+'">Invia</button></div></div>';}).join('')||'<p class="gv-sub">Nessun evento dell’istantanea ancora in corso.</p>')+'</section>';
+  return '<section class="gv-card" id="gv-eventi-pubblici"><h2>Eventi pubblicati</h2><p class="gv-sub">Istantanea del '+esc(gvMateriali.data)+'. Gli eventi possono cambiare: controlla la fonte prima di inviarli. Gli eventi aggiunti da te restano nel calendario e nel backup.</p>'+gruppo('Giaveno')+gruppo('Val Sangone')+
+    '<h3>Calendari completi da consultare online</h3><h4>Giaveno</h4><div class="gv-links">'+gvMateriali.calendari.slice(0,2).map(c=>gvLink(c.url,c.nome)).join('')+'</div><h4>Val Sangone · altri comuni</h4><div class="gv-links">'+gvMateriali.calendari.slice(2).map(c=>gvLink(c.url,c.nome)).join('')+'</div><p class="gv-sub">I siti dei Comuni possono pubblicare iniziative anche fuori dalla sezione Eventi. Questo elenco locale non garantisce la copertura di ogni appuntamento.</p></section>';
 }
 function gvBrochure(){
+  const gruppo=(ambito,lista)=>'<section aria-label="Brochure '+ambito+'"><h4>'+ambito+'</h4>'+lista.map(b=>{const i=gvMateriali.brochure.indexOf(b);return '<div class="gv-brochure-item"><strong>'+esc(b.titolo)+'</strong><div class="gv-sub">Fonte: '+esc(b.fonte)+'</div><div class="gv-actions"><a class="b sec pic" href="'+esc(b.file)+'" download>Scarica PDF</a><a class="b sec pic" href="'+esc(b.file)+'" target="_blank" rel="noopener noreferrer">Apri</a><button type="button" class="b sec pic" data-gv-brochure="'+i+'">Invia link</button>'+gvLink(b.url,'Fonte originale')+'</div></div>';}).join('')+'</section>';
   return '<article class="gv-card" id="gv-brochure"><h3>Brochure e cartine</h3><p class="gv-sub">Copie PDF locali disponibili offline. Controlla la fonte per eventuali nuove edizioni; le informazioni sui sentieri e sui servizi possono cambiare.</p>'+
-    gvMateriali.brochure.map((b,i)=>'<div class="gv-brochure-item"><strong>'+esc(b.titolo)+'</strong><div class="gv-sub">Fonte: '+esc(b.fonte)+'</div><div class="gv-actions"><a class="b sec pic" href="'+esc(b.file)+'" download>Scarica PDF</a><a class="b sec pic" href="'+esc(b.file)+'" target="_blank" rel="noopener noreferrer">Apri</a><button type="button" class="b sec pic" data-gv-brochure="'+i+'">Invia link</button>'+gvLink(b.url,'Fonte originale')+'</div></div>').join('')+'</article>';
+    gruppo('Giaveno',gvMateriali.brochure.slice(0,1))+gruppo('Val Sangone',gvMateriali.brochure.slice(1))+'</article>';
 }
 function gvSportello(){
   const today=gvToday();
   const next=eventi().filter(e=>(e.fine||e.data)>=today).slice(0,4);
   const added=window.GV_NOTIZIE||{data:'',voci:[]};
-  const evPub=gvEventiAttivi().map(x=>'<li>'+gvLink(x.url,x.titolo)+' · '+esc(dataBreve(x.da))+' – '+esc(dataBreve(x.a))+' · '+esc(x.luogo)+'</li>').join('');
+  const evPub=ambito=>gvEventiAttivi().filter(x=>gvAmbitoEvento(x)===ambito).map(x=>'<li>'+gvLink(x.url,x.titolo)+' · '+esc(dataBreve(x.da))+' – '+esc(dataBreve(x.a))+' · '+esc(x.luogo)+'</li>').join('');
   const items=added.voci.map(x=>'<li>'+gvLink(x.url,x.titolo)+' <small>'+esc(x.data?dataBreve(x.data):'')+'</small></li>').join('');
   return '<div class="gv-hero"><h2>Sportello turistico · Giaveno</h2><p>Cosa vedere, come arrivarci e cosa succede oggi.</p></div>'+
   '<div class="gv-actions noprint"><button type="button" class="b arancio" data-gv="visita">Prepara una scheda visita</button><button type="button" class="b sec" data-gv="eventi">Apri il calendario</button><button type="button" class="b sec" data-gv="testolibero">Invia testo libero</button>'+gvLink(GV_INFO,'Contatti dell’ufficio turistico')+'</div>'+
-  '<div class="gv-grid"><section aria-label="Mappa e mobilità"><article class="gv-card"><h3>Mappa di Giaveno</h3><div class="gv-sub">Zoom e livelli: carta stradale OpenStreetMap o carta tecnica regionale. Tocca una linea o scegli il numero.</div>'+
+  '<div class="gv-grid"><section aria-label="Mappa e mobilità"><article class="gv-card"><h3>Linee bus e fermate</h3><div class="gv-sub">Seleziona 1511, 1086 o 253 per vedere una linea e le sue fermate. Zoom e livelli: carta stradale OpenStreetMap o carta tecnica regionale.</div>'+
   '<div class="gv-lines" id="gv-lines"></div><div id="gv-map" class="gv-map" aria-label="Mappa interattiva delle linee bus"></div>'+
-  '<div class="gv-actions"><button type="button" class="b sec pic" data-gv="centra">Centra Giaveno</button><button type="button" class="b sec pic" data-gv="fermate" aria-pressed="false">Mostra fermate di Giaveno</button></div>'+
+  '<div class="gv-actions"><button type="button" class="b sec pic" data-gv="centra">Centra Giaveno</button></div>'+
   '<p class="gv-sub">GTT: tracciato dal feed. 253 Cavourese: percorso stradale ricostruito e provvisorio, in attesa di conferma del vettore; non copre necessariamente tutte le varianti.</p><div id="gv-map-status" class="gv-sub" role="status"></div><div id="gv-fermate253"></div><div id="gv-orari" aria-live="polite"></div></article>'+
   '<article class="gv-card gv-sheet" id="gv-visita"><h3>Cosa vedere · scheda per il visitatore</h3><p class="gv-sub">Spunta le proposte da consegnare. Puoi copiarle o stampare un foglio separato.</p>'+
   GV_LUOGHI.map(x=>'<div><label><input type="checkbox" data-gv-poi="'+x.id+'"'+(gvScheda.has(x.id)?' checked':'')+'><strong>'+esc(x.titolo)+'</strong></label><p class="gv-sub">'+esc(x.dettaglio)+' '+gvLink(x.url,'Fonte e informazioni')+'</p></div>').join('')+
   '<div class="gv-actions"><button type="button" class="b sec" data-gv="copia">Copia scheda</button><button type="button" class="b sec" data-gv="invia">Invia scheda</button><button type="button" class="b arancio" data-gv="stampa">Stampa scheda</button></div><div id="gv-sheet-status" class="gv-sub" role="status"></div><div id="gv-sheet-preview" class="gv-sheet-preview"></div></article>'+GV_CATALOGO.html()+gvBrochure()+'</section>'+ 
-  '<aside class="gv-side"><article class="gv-card"><h3>Meteo Giaveno</h3><iframe title="Previsioni 3Bmeteo per Giaveno" loading="lazy" src="'+GV_METEO+'"></iframe>'+gvLink('https://www.3bmeteo.com/meteo/giaveno','Apri le previsioni su 3Bmeteo')+'</article>'+
+  '<aside class="gv-side"><article class="gv-card"><h3>Meteo Giaveno</h3><p class="gv-sub">Tocca il riquadro o scegli un giorno per la previsione dettagliata su 3Bmeteo.</p><div class="gv-meteo-preview"><iframe title="Anteprima meteo 3Bmeteo per Giaveno" loading="lazy" src="'+GV_METEO+'" tabindex="-1" aria-hidden="true"></iframe><a class="gv-meteo-cover" href="'+GV_METEO_SITO+'" target="_blank" rel="noopener noreferrer" aria-label="Apri la previsione meteo di oggi per Giaveno su 3Bmeteo"></a></div>'+gvMeteoGiorni()+gvLink(GV_METEO_SITO,'Apri tutte le previsioni su 3Bmeteo')+'</article>'+
   '<article class="gv-card" id="gv-upcoming"><h3>Calendario dello sportello</h3>'+(next.length?'<ul class="lista">'+next.map(e=>'<li>'+esc(dataBreve(e.data))+' · '+esc(e.titolo)+(e.ora?' · '+esc(e.ora):'')+'</li>').join('')+'</ul>':'<p class="gv-sub">Nessun prossimo evento inserito in questo dispositivo.</p>')+
-  '<div class="gv-actions"><button type="button" class="b sec pic" data-gv="eventi">Calendario e inserimento</button></div>'+(evPub?'<p class="gv-sub">Giaveno e Val Sangone · copia del '+esc(dataBreve(gvMateriali.data))+'</p><ul>'+evPub+'</ul>':'')+gvLink(GV_VISITA,'Eventi del Comune')+'</article>'+
+  '<div class="gv-actions"><button type="button" class="b sec pic" data-gv="eventi">Calendario e inserimento</button></div><p class="gv-sub">Eventi pubblicati · copia del '+esc(dataBreve(gvMateriali.data))+'</p><h4>Giaveno</h4><ul>'+evPub('Giaveno')+'</ul><h4>Val Sangone · altri comuni</h4><ul>'+evPub('Val Sangone')+'</ul>'+gvLink(GV_VISITA,'Eventi del Comune')+'</article>'+
   '<article class="gv-card"><h3>Notizie e avvisi locali</h3>'+(items?'<p class="gv-sub">Ultime notizie salvate · '+esc(dataBreve(added.data))+'</p><ul>'+items+'</ul>':'')+gvLink(GV_NEWS,'Tutte le novità aggiornate del Comune')+'</article>'+
   '<article class="gv-card"><h3>Scadenze e strumenti</h3><p class="gv-sub">Per lo sportello: consulta le fonti pubbliche, senza mostrare dati fiscali personali.</p><div class="gv-links">'+
   gvLink('https://www1.agenziaentrate.gov.it/servizi/scadenzario/main.php','Scadenzario fiscale nazionale')+gvLink('https://www.comune.giaveno.to.it/it-it/servizi/tributi-finanze-e-contravvenzioni','Tributi comunali')+
@@ -62,7 +77,6 @@ function gvSportello(){
 function gvInit(){
   if(gvMap){gvMap.remove();gvMap=null;}
   const map=document.getElementById('gv-map');if(!map)return;
-  gvPunti=false;
   gvDate=gvDate||gvToday();
   gvDrawLegend(); gvSchedule(); gvPreview();
   if(!window.L){map.textContent='Mappa non disponibile. Gli orari sono accessibili dai pulsanti di linea.';return;}
@@ -82,15 +96,20 @@ function gvInit(){
 }
 function gvDrawLegend(){
   const el=document.getElementById('gv-lines');if(!el)return;
-  el.innerHTML=Object.keys(GV_COLOR).map(n=>'<button type="button" class="b sec pic" data-gv-line="'+n+'" aria-pressed="'+(gvLinea===n)+'"><span class="gv-dot" style="background:'+GV_COLOR[n]+'"></span>Linea '+n+'</button>').join('');
+  el.innerHTML=Object.keys(GV_COLOR).map(n=>'<button type="button" class="b sec gv-line-card" style="--line-color:'+GV_COLOR[n]+'" data-gv-line="'+n+'" aria-pressed="'+(gvLinea===n)+'"><span class="gv-dot" style="background:'+GV_COLOR[n]+'"></span><strong>Linea '+n+'</strong><small>'+GV_LABEL[n]+' · fermate e orari</small></button>').join('');
+}
+function gvFermateGtt(n){
+  const ids=new Set();for(const c of CORSE)if(c.l===n)for(const f of c.f)ids.add(f[0]);
+  const personal=leggiPos();
+  return [...ids].map(id=>({id,nome:nomeF(id),pos:personal[id]||(D.coord&&D.coord[id])})).filter(x=>x.pos).sort((a,b)=>a.nome.localeCompare(b.nome,'it'));
 }
 function gvDrawMap(){
   if(!gvMap||!gvGroup)return;
   gvGroup.clearLayers();
-  gv253Marcatori.clear();
+  gv253Marcatori.clear();gvGttMarcatori.clear();
   const visti=new Set();
   for(const c of CORSE){
-    if(!GV_COLOR[c.l])continue;
+    if(!GV_COLOR[c.l]||(gvLinea&&c.l!==gvLinea))continue;
     if(c.l==='253'&&gv253Dati.tratti.length)continue;
     const ufficiale=!!(c.sh&&D.forme[c.sh]);
     const pts=ufficiale?decodificaForma(D.forme[c.sh]):c.f.map(([id])=>posF(id)).filter(Boolean);
@@ -101,18 +120,21 @@ function gvDrawMap(){
       .bindTooltip('Linea '+c.l+(ufficiale?'':' · indicativa'),{sticky:true}).on('click',()=>gvChoose(c.l)).addTo(gvGroup);
   }
   gv253Mappa();
-  if(gvPunti)for(const id of LOC){const pt=posF(id);if(!pt)continue;
-    const label=document.createElement('span');label.textContent=nomeF(id);
-    L.circleMarker(pt,{radius:5,color:'#17335e',fillColor:'#fff',fillOpacity:1,weight:2}).bindTooltip(label).addTo(gvGroup);
+  if(gvLinea==='1511'||gvLinea==='1086')for(const x of gvFermateGtt(gvLinea)){
+    const label=document.createElement('span');label.textContent=x.nome;
+    const marker=L.circleMarker(x.pos,{radius:5,color:GV_COLOR[gvLinea],fillColor:'#fff',fillOpacity:1,weight:2,className:'gv-stop-gtt gv-stop-'+gvLinea})
+      .bindTooltip(label).addTo(gvGroup);
+    gvGttMarcatori.set(x.id,marker);
   }
 }
 function gvChoose(n){
-  gvLinea=n;gvDrawLegend();gvDrawMap();gvSchedule();
+  gvLinea=n;gvGttRicerca='';gvDrawLegend();gvDrawMap();gvSchedule();
   if(n==='253')gv253Inquadra();
+  else if(gvMap){const a=gvFermateGtt(n);if(a.length)gvMap.fitBounds(L.latLngBounds(a.map(x=>x.pos)),{padding:[18,18],maxZoom:13,animate:false});}
 }
 function gvSchedule(){
   const el=document.getElementById('gv-orari');if(!el)return;
-  gv253Pannello();
+  if(gvLinea==='253')gv253Pannello();else gvGttPannello();
   if(!gvLinea){el.innerHTML='<p class="gv-sub">Seleziona un numero per vedere orari, direzione e fermate.</p>';return;}
   const d=daIso(gvDate);
   const corse=cerca(d,0,'',gvDir,'').filter(r=>r.linea===gvLinea&&!r.manuale);
@@ -122,6 +144,7 @@ function gvSchedule(){
   '<div id="gv-schedule">'+(corse.length?'<ul class="lista">'+corse.map(r=>riga(r,null)).join('')+'</ul>':'<p class="gv-sub">Nessuna corsa in archivio per questa data e direzione.</p>')+'</div>';
 }
 function gv253Mappa(){
+  if(gvLinea&&gvLinea!=='253')return;
   const selected=gvLinea==='253',on=!gvLinea||selected,visti=new Set();
   if(gv253Percorso.tracce.length){
     for(const t of gv253Percorso.tracce){
@@ -174,8 +197,25 @@ function gv253Elenco(){
   document.getElementById('gv-253-count').textContent=items.length+' punti trovati. I nomi uguali possono indicare posizioni diverse.';
   el.innerHTML=items.map(x=>'<li><button type="button" class="b sec pic" data-gv253-stop="'+x.id+'">'+esc(x.nome)+'<small>'+x.pos.map(n=>n.toFixed(5)).join(', ')+'</small></button></li>').join('')||'<li>Nessuna fermata trovata. Prova il Comune o una parte del nome.</li>';
 }
+function gvGttPannello(){
+  const el=document.getElementById('gv-fermate253');if(!el)return;
+  if(!['1511','1086'].includes(gvLinea)){el.innerHTML='';return;}
+  const n=gvFermateGtt(gvLinea).length;
+  el.innerHTML='<section class="gv-253" aria-label="Fermate della linea '+gvLinea+'"><h3>Fermate della linea '+gvLinea+'</h3>'+
+    '<p class="gv-sub">'+n+' fermate con coordinate dal feed GTT. Tocca una fermata per inquadrarla. L’elenco mostra le fermate archiviate per la linea, non quelle di una singola corsa.</p>'+
+    '<label for="gv-gtt-search">Cerca una fermata</label><input id="gv-gtt-search" type="search" value="'+esc(gvGttRicerca)+'" placeholder="Nome o Comune">'+
+    '<div id="gv-gtt-count" class="gv-sub" role="status"></div><ul id="gv-gtt-list" class="gv-253-list"></ul></section>';
+  gvGttElenco();
+}
+function gvGttElenco(){
+  const el=document.getElementById('gv-gtt-list');if(!el)return;
+  const a=gvFermateGtt(gvLinea).filter(x=>norm(x.nome).includes(norm(gvGttRicerca)));
+  document.getElementById('gv-gtt-count').textContent=a.length+' fermate trovate.';
+  el.innerHTML=a.map(x=>'<li><button type="button" class="b sec pic" data-gv-gtt-stop="'+esc(x.id)+'">'+esc(x.nome)+'</button></li>').join('')||'<li>Nessuna fermata trovata.</li>';
+}
 document.addEventListener('input',e=>{
   if(e.target.id==='gv-253-search'){gv253Ricerca=e.target.value;gv253Elenco();}
+  if(e.target.id==='gv-gtt-search'){gvGttRicerca=e.target.value;gvGttElenco();}
 });
 function gvTesto(){
   const fissi=GV_LUOGHI.filter(x=>gvScheda.has(x.id)).map(x=>x.titolo+'\n'+x.dettaglio+'\n'+x.url).join('\n\n');
@@ -190,6 +230,7 @@ document.addEventListener('change',e=>{
   if(e.target.dataset.gvPoi){if(e.target.checked)gvScheda.add(e.target.dataset.gvPoi);else gvScheda.delete(e.target.dataset.gvPoi);gvPreview();}
 });
 document.addEventListener('click',async e=>{
+  const gttStop=e.target.closest('[data-gv-gtt-stop]');if(gttStop){const marker=gvGttMarcatori.get(gttStop.dataset.gvGttStop);if(marker&&gvMap){gvMap.setView(marker.getLatLng(),17,{animate:false});marker.openTooltip();document.getElementById('gv-map').scrollIntoView({block:'center'});}return;}
   const evento=e.target.closest('[data-gv-event]');if(evento){const x=gvMateriali.eventi[Number(evento.dataset.gvEvent)];if(x)apriInvia(x.titolo,gvTestoEvento(x));return;}
   const brochure=e.target.closest('[data-gv-brochure]');if(brochure){const x=gvMateriali.brochure[Number(brochure.dataset.gvBrochure)];if(x)apriInvia(x.titolo,gvTestoBrochure(x));return;}
   const stop=e.target.closest('[data-gv253-stop]');
@@ -212,7 +253,6 @@ document.addEventListener('click',async e=>{
   }
   if(x==='centra'&&gvMap)gvMap.setView([45.0398,7.3524],15,{animate:false});
   if(x==='linea253')gv253Inquadra();
-  if(x==='fermate'){gvPunti=!gvPunti;b.setAttribute('aria-pressed',String(gvPunti));b.textContent=gvPunti?'Nascondi fermate di Giaveno':'Mostra fermate di Giaveno';gvDrawMap();}
   if(x==='copia'||x==='stampa'){
     const status=document.getElementById('gv-sheet-status');
     if(!gvScheda.size&&!GV_CATALOGO.selezionati()){status.textContent='Seleziona almeno una proposta.';return;}

@@ -1,6 +1,6 @@
 # Giaveno · Ufficio Turistico
 
-Programma gratuito e open source per un ufficio turistico: schede visita, eventi del territorio e orari dei bus da/per Giaveno. Funziona nel browser, anche **senza internet**. Versione di prova 1.17 · by Lollo ®2026
+Programma gratuito e open source per un ufficio turistico: schede visita, eventi del territorio e orari dei bus da/per Giaveno. Funziona nel browser, anche **senza internet**. Versione di prova 1.19 · by Lollo ®2026
 
 ## Come si usa
 1. Estrai lo ZIP in una cartella.
@@ -115,3 +115,13 @@ L'app riusa la finestra degli orari bus per inviare tramite WhatsApp, SMS, e-mai
 La scheda **Eventi** mostra ora un'istantanea del 17/12/2026 di appuntamenti verificati su Comune di Giaveno, VisitGiaveno e Comune di Trana, separata dagli eventi personali salvati nel browser. Sono inclusi i collegamenti ai calendari di Giaveno, Coazze, Trana, Valgioie, Reano e Sangano per controllare nuove pubblicazioni. **L'istantanea non è un censimento completo né un aggiornamento automatico**: consultare le fonti prima di comunicare date e orari. I dati della ricerca sono in `materiali-sportello.js` e si possono aggiornare senza toccare i backup personali.
 
 Tre PDF turistici di VisitGiaveno sono nella cartella `brochure/`: percorso urbano tra arte e storia, cartina della Val Sangone e guida dei Sentieri della Resistenza. Si aprono e si scaricano dal sito locale, anche offline dopo la prima apertura online. **Invia link** condivide l'URL pubblico originale, così il destinatario può scaricare la brochure senza accedere a questo computer. Le fonti e le impronte SHA-256 sono in `brochure/LEGGIMI.txt`. Le edizioni possono diventare obsolete; verificare la pagina originale prima dell'uso.
+
+## 1.18 · Territori e linee bus separati
+
+Gli eventi pubblicati sono divisi in **Giaveno** e **Val Sangone · altri comuni**; la stessa distinzione compare nel riepilogo dello Sportello e nei collegamenti ai calendari. Anche brochure e cartine sono raggruppate per ambito. Gli eventi personali restano nel loro calendario e nel backup.
+
+Nella mappa dello Sportello tre pulsanti distinti selezionano una linea alla volta: **1511 blu**, **1086 verde**, **253 arancione**. Alla selezione, la mappa inquadra la linea e mostra le fermate disponibili; l'elenco sotto la mappa permette di cercarle e inquadrarle. Le linee 1511 e 1086 usano tutte le coordinate archiviate nel feed GTT (rispettivamente 130 e 79 fermate). La 253 usa i 77 punti del pianificatore, con copertura parziale e percorso GPX ancora provvisorio. L'elenco per linea non sostituisce le fermate e gli orari del dettaglio di una singola corsa.
+
+## 1.19 · Meteo cliccabile
+
+In **Sportello → Meteo Giaveno**, un clic sull'anteprima apre la pagina generale di Giaveno su 3Bmeteo. Sotto l'anteprima ci sono sette link con giorno e data: ciascuno apre la pagina della previsione dettagliata per quel giorno. Le date sono calcolate nel fuso Europe/Rome. Il widget rimane una vista online; la previsione dettagliata richiede internet.

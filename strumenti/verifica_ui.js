@@ -41,10 +41,26 @@ async function main(){
     await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/index.html'});
     for(let i=0;i<100;i++){if(await evalJs('Boolean(document.querySelector("#gv-catalogo"))'))break;await pause(100);}
     assert.equal(await evalJs('Boolean(document.querySelector("#gv-catalogo"))'),true);
+    assert.equal(await evalJs('document.querySelectorAll(".gv-meteo-giorni a").length'),7);
+    assert.equal(await evalJs('document.querySelector(".gv-meteo-cover").href'),'https://www.3bmeteo.com/meteo/giaveno');
+    assert.equal(await evalJs('document.querySelectorAll(".gv-meteo-giorni a")[1].href'),'https://www.3bmeteo.com/meteo/giaveno/1');
+    assert.equal(await evalJs('document.querySelectorAll(".gv-meteo-giorni a")[6].href'),'https://www.3bmeteo.com/meteo/giaveno/6');
+    assert.equal(await evalJs('getComputedStyle(document.querySelector(".gv-meteo-preview iframe")).pointerEvents'),'none');
     assert.equal(await evalJs('GV_PERCORSO253.tracce.length'),2);
     assert.equal(await evalJs('GV_PERCORSO253.tracce.reduce((n,t)=>n+t.punti.length,0)'),3109);
+    await evalJs('document.querySelector("[data-gv-line=\'1511\']").click()');
+    assert.equal(await evalJs('document.querySelectorAll("path.gv-stop-1511").length'),130);
+    assert.equal(await evalJs('document.querySelectorAll("path.gv-route-253").length'),0);
+    assert.match(await evalJs('document.querySelector("#gv-gtt-count").textContent'),/130 fermate/);
+    await evalJs('document.querySelector("#gv-gtt-search").value="Einaudi";document.querySelector("#gv-gtt-search").dispatchEvent(new Event("input",{bubbles:true}))');
+    assert.match(await evalJs('document.querySelector("#gv-gtt-list").textContent'),/Einaudi/);
+    await evalJs('document.querySelector("[data-gv-line=\'1086\']").click()');
+    assert.equal(await evalJs('document.querySelectorAll("path.gv-stop-1086").length'),79);
+    assert.equal(await evalJs('document.querySelectorAll("path.gv-stop-1511").length'),0);
+    assert.match(await evalJs('document.querySelector("#gv-gtt-count").textContent'),/79 fermate/);
     await evalJs('document.querySelector("[data-gv-line=\'253\']").click()');
     assert.equal(await evalJs('document.querySelectorAll("path.gv-route-253-provisional").length'),2);
+    assert.equal(await evalJs('document.querySelectorAll("path.gv-stop-253").length'),77);
     assert.match(await evalJs('document.querySelector("#gv-fermate253").textContent'),/provvisorio/);
     await evalJs('document.querySelector("[data-gv-poi=\'museo\']").click()');
     assert.match(await evalJs('gvTesto()'),/Museo comunale Alessandri\nUna visita dedicata.*Via XX Settembre 29/);
@@ -58,6 +74,7 @@ async function main(){
     await evalJs('document.querySelector("#invia [data-i=\'x\']").click()');
     await evalJs('document.querySelector("[data-tab=\'eventi\']").click()');
     assert.equal(await evalJs('document.querySelectorAll("[data-gv-event]").length'),12);
+    assert.equal(await evalJs('document.querySelectorAll("#gv-eventi-pubblici section[aria-label^=\'Eventi di\']").length'),2);
     await evalJs('document.querySelector("[data-gv-event]").click()');
     assert.match(await evalJs('document.querySelector("#testoinvia").value'),/Fonte:/);
     await evalJs('document.querySelector("#invia [data-i=\'x\']").click();document.querySelector("[data-tab=\'oggi\']").click()');
@@ -90,7 +107,7 @@ async function main(){
     await evalJs('document.querySelector("#gvc-ricerca").value="aggiornato";document.querySelector("#gvc-ricerca").dispatchEvent(new Event("input",{bubbles:true}))');
     assert.match(await evalJs('document.querySelector("#gvc-risultati").textContent'),/Parcheggio prova aggiornato/);
     assert.deepEqual(errors,[]);
-    console.log('OK: invio scheda, eventi e brochure; PDF offline, repertorio, 320 px e riapertura offline; nessuna eccezione JavaScript.');
+    console.log('OK: meteo per giorno, tre linee e fermate, invio, PDF offline, backup, 320 px; nessuna eccezione JavaScript.');
   }finally{if(ws)ws.close();proc.kill();server.close();await pause(300);try{fs.rmSync(userDir,{recursive:true,force:true});}catch{}}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;server.close();});
