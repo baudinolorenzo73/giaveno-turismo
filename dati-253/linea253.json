@@ -1,26 +1,1752 @@
 [
  {
-  "codice": "3006",
+  "codice": "6070",
+  "dir": "andata",
+  "freq": "fer6",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    375
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    376
+   ],
+   [
+    "Benna Bianca",
+    378
+   ],
+   [
+    "Avigliana (Laghi)",
+    383
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    385
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    390
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6104",
+  "dir": "andata",
+  "freq": "scol",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    400
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    401
+   ],
+   [
+    "Benna Bianca",
+    406
+   ],
+   [
+    "Avigliana (Laghi)",
+    412
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    418
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    420
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6072",
   "dir": "andata",
   "freq": "fer6-s",
   "fermate": [
    [
-    "Coazze",
+    "Giaveno (V.le Regina Elena)",
+    405
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    406
+   ],
+   [
+    "Benna Bianca",
+    411
+   ],
+   [
+    "Avigliana (Laghi)",
+    417
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    423
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    425
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6105",
+  "dir": "andata",
+  "freq": "scol",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    440
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    441
+   ],
+   [
+    "Benna Bianca",
+    446
+   ],
+   [
+    "Avigliana (Laghi)",
+    452
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    458
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    460
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "7001",
+  "dir": "andata",
+  "freq": "fer5a4",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    440
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    441
+   ],
+   [
+    "Benna Bianca",
+    446
+   ],
+   [
+    "Avigliana (Laghi)",
+    452
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    458
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    460
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "7002",
+  "dir": "andata",
+  "freq": "scol6",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    460
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    461
+   ],
+   [
+    "Benna Bianca",
+    465
+   ],
+   [
+    "Avigliana (Laghi)",
+    470
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    475
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    480
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6078",
+  "dir": "andata",
+  "freq": "fer6-s",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    460
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    461
+   ],
+   [
+    "Benna Bianca",
+    465
+   ],
+   [
+    "Avigliana (Laghi)",
+    470
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    475
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    480
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6080",
+  "dir": "andata",
+  "freq": "fer6-A4",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    520
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    521
+   ],
+   [
+    "Benna Bianca",
+    526
+   ],
+   [
+    "Avigliana (Laghi)",
+    532
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    538
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    540
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6109",
+  "dir": "andata",
+  "freq": "fer5A4",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    520
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    521
+   ],
+   [
+    "Benna Bianca",
+    526
+   ],
+   [
+    "Avigliana (Laghi)",
+    532
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    538
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    540
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6107",
+  "dir": "andata",
+  "freq": "fer5",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    550
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    551
+   ],
+   [
+    "Benna Bianca",
+    556
+   ],
+   [
+    "Avigliana (Laghi)",
+    562
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    568
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    570
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6082",
+  "dir": "andata",
+  "freq": "fer6-A4",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    610
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    611
+   ],
+   [
+    "Benna Bianca",
+    616
+   ],
+   [
+    "Avigliana (Laghi)",
+    622
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    628
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    630
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6108",
+  "dir": "andata",
+  "freq": "fer5A4",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    610
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    611
+   ],
+   [
+    "Benna Bianca",
+    616
+   ],
+   [
+    "Avigliana (Laghi)",
+    622
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    628
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    630
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6103",
+  "dir": "andata",
+  "freq": "fer6-A4",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    670
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    671
+   ],
+   [
+    "Benna Bianca",
+    676
+   ],
+   [
+    "Avigliana (Laghi)",
+    682
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    688
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    690
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6106",
+  "dir": "andata",
+  "freq": "fer6",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    730
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    731
+   ],
+   [
+    "Benna Bianca",
+    736
+   ],
+   [
+    "Avigliana (Laghi)",
+    742
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    748
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    750
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "7003",
+  "dir": "andata",
+  "freq": "fer5-A4",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    760
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    761
+   ],
+   [
+    "Benna Bianca",
+    766
+   ],
+   [
+    "Avigliana (Laghi)",
+    772
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    776
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    780
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6086",
+  "dir": "andata",
+  "freq": "fer6",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    790
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    791
+   ],
+   [
+    "Benna Bianca",
+    796
+   ],
+   [
+    "Avigliana (Laghi)",
+    802
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    808
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    810
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "7004",
+  "dir": "andata",
+  "freq": "fer5-s",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    850
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    851
+   ],
+   [
+    "Benna Bianca",
+    856
+   ],
+   [
+    "Avigliana (Laghi)",
+    862
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    868
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    870
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6090",
+  "dir": "andata",
+  "freq": "fer6-A4",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    910
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    911
+   ],
+   [
+    "Benna Bianca",
+    916
+   ],
+   [
+    "Avigliana (Laghi)",
+    922
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    928
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    930
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6112",
+  "dir": "andata",
+  "freq": "fer5",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    970
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    971
+   ],
+   [
+    "Benna Bianca",
+    976
+   ],
+   [
+    "Avigliana (Laghi)",
+    982
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    988
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    990
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6094C",
+  "dir": "andata",
+  "freq": "fer6-A4",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1000
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    1001
+   ],
+   [
+    "Benna Bianca",
+    1006
+   ],
+   [
+    "Avigliana (Laghi)",
+    1012
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    1018
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    1020
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "7005",
+  "dir": "andata",
+  "freq": "saba",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1000
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    1001
+   ],
+   [
+    "Benna Bianca",
+    1006
+   ],
+   [
+    "Avigliana (Laghi)",
+    1012
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    1018
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    1020
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6110",
+  "dir": "andata",
+  "freq": "fer5",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1035
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    1036
+   ],
+   [
+    "Benna Bianca",
+    1041
+   ],
+   [
+    "Avigliana (Laghi)",
+    1047
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    1053
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    1055
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6098",
+  "dir": "andata",
+  "freq": "fer6",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1065
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    1066
+   ],
+   [
+    "Benna Bianca",
+    1071
+   ],
+   [
+    "Avigliana (Laghi)",
+    1077
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    1083
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    1085
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6100",
+  "dir": "andata",
+  "freq": "fer6-A4",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1125
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    1126
+   ],
+   [
+    "Benna Bianca",
+    1131
+   ],
+   [
+    "Avigliana (Laghi)",
+    1137
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    1143
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    1145
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6111",
+  "dir": "andata",
+  "freq": "fer5A4",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1125
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    1126
+   ],
+   [
+    "Benna Bianca",
+    1131
+   ],
+   [
+    "Avigliana (Laghi)",
+    1137
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    1143
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    1145
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "6102",
+  "dir": "andata",
+  "freq": "fer6-A4",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1185
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    1186
+   ],
+   [
+    "Benna Bianca",
+    1191
+   ],
+   [
+    "Avigliana (Laghi)",
+    1197
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    1203
+   ],
+   [
+    "Avigliana (Stazione F.S.)",
+    1205
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11071",
+  "dir": "ritorno",
+  "freq": "fer6-s",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
     390
    ],
    [
-    "Selvaggio",
-    395
+    "Avigliana (P.zza Del Popolo)",
+    392
    ],
    [
-    "Bergeretti",
-    398
+    "Avigliana (Laghi)",
+    397
+   ],
+   [
+    "Benna Bianca",
+    402
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    404
    ],
    [
     "Giaveno (V.le Regina Elena)",
     405
    ]
-  ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11109",
+  "dir": "ritorno",
+  "freq": "scol",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    395
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    397
+   ],
+   [
+    "Avigliana (Laghi)",
+    402
+   ],
+   [
+    "Benna Bianca",
+    407
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    409
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    410
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11096",
+  "dir": "ritorno",
+  "freq": "scol",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    420
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    422
+   ],
+   [
+    "Avigliana (Laghi)",
+    430
+   ],
+   [
+    "Benna Bianca",
+    435
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    438
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    440
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11073",
+  "dir": "ritorno",
+  "freq": "fer6-s",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    440
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    442
+   ],
+   [
+    "Avigliana (Laghi)",
+    450
+   ],
+   [
+    "Benna Bianca",
+    455
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    458
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    460
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11075",
+  "dir": "ritorno",
+  "freq": "fer5",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    470
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    472
+   ],
+   [
+    "Avigliana (Laghi)",
+    478
+   ],
+   [
+    "Benna Bianca",
+    484
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    487
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    490
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11075A",
+  "dir": "ritorno",
+  "freq": "scol6",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    470
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    472
+   ],
+   [
+    "Avigliana (Laghi)",
+    478
+   ],
+   [
+    "Benna Bianca",
+    484
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    487
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    490
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11075B",
+  "dir": "ritorno",
+  "freq": "scolg5",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    470
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    472
+   ],
+   [
+    "Avigliana (Laghi)",
+    478
+   ],
+   [
+    "Benna Bianca",
+    484
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    487
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    490
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11077",
+  "dir": "ritorno",
+  "freq": "fer6",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    500
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    502
+   ],
+   [
+    "Avigliana (Laghi)",
+    508
+   ],
+   [
+    "Benna Bianca",
+    514
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    516
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    520
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11079",
+  "dir": "ritorno",
+  "freq": "fer6-A4",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    560
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    562
+   ],
+   [
+    "Avigliana (Laghi)",
+    568
+   ],
+   [
+    "Benna Bianca",
+    574
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    576
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    580
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11105",
+  "dir": "ritorno",
+  "freq": "fer5A4",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    560
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    562
+   ],
+   [
+    "Avigliana (Laghi)",
+    568
+   ],
+   [
+    "Benna Bianca",
+    574
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    576
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    580
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11098",
+  "dir": "ritorno",
+  "freq": "fer5",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    590
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    592
+   ],
+   [
+    "Avigliana (Laghi)",
+    598
+   ],
+   [
+    "Benna Bianca",
+    604
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    606
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    610
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11081",
+  "dir": "ritorno",
+  "freq": "fer6-A4",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    650
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    652
+   ],
+   [
+    "Avigliana (Laghi)",
+    658
+   ],
+   [
+    "Benna Bianca",
+    664
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    666
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    670
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11108",
+  "dir": "ritorno",
+  "freq": "fer5A4",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    650
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    652
+   ],
+   [
+    "Avigliana (Laghi)",
+    658
+   ],
+   [
+    "Benna Bianca",
+    664
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    666
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    670
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11083",
+  "dir": "ritorno",
+  "freq": "fer6-A4",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    710
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    712
+   ],
+   [
+    "Avigliana (Laghi)",
+    718
+   ],
+   [
+    "Benna Bianca",
+    724
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    726
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    730
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11097",
+  "dir": "ritorno",
+  "freq": "fer6",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    770
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    772
+   ],
+   [
+    "Avigliana (Laghi)",
+    778
+   ],
+   [
+    "Benna Bianca",
+    784
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    786
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    790
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11085",
+  "dir": "ritorno",
+  "freq": "fer6",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    830
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    832
+   ],
+   [
+    "Avigliana (Laghi)",
+    835
+   ],
+   [
+    "Benna Bianca",
+    840
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    845
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    850
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11085s",
+  "dir": "ritorno",
+  "freq": "scolg5",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    830
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    832
+   ],
+   [
+    "Avigliana (Laghi)",
+    835
+   ],
+   [
+    "Benna Bianca",
+    840
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    845
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    850
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11023B",
+  "dir": "ritorno",
+  "freq": "fer5-a4",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    880
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    882
+   ],
+   [
+    "Avigliana (Laghi)",
+    888
+   ],
+   [
+    "Benna Bianca",
+    894
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    896
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    900
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11087",
+  "dir": "ritorno",
+  "freq": "fer5",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    890
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    892
+   ],
+   [
+    "Avigliana (Laghi)",
+    898
+   ],
+   [
+    "Benna Bianca",
+    904
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    906
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    910
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11091",
+  "dir": "ritorno",
+  "freq": "fer6-A4",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    950
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    952
+   ],
+   [
+    "Avigliana (Laghi)",
+    958
+   ],
+   [
+    "Benna Bianca",
+    964
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    966
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    970
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11110",
+  "dir": "ritorno",
+  "freq": "fer5",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    1015
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    1017
+   ],
+   [
+    "Avigliana (Laghi)",
+    1025
+   ],
+   [
+    "Benna Bianca",
+    1029
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    1031
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1035
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11111",
+  "dir": "ritorno",
+  "freq": "sab",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    1045
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    1047
+   ],
+   [
+    "Avigliana (Laghi)",
+    1055
+   ],
+   [
+    "Benna Bianca",
+    1059
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    1061
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1065
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11093",
+  "dir": "ritorno",
+  "freq": "fer5",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    1075
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    1077
+   ],
+   [
+    "Avigliana (Laghi)",
+    1085
+   ],
+   [
+    "Benna Bianca",
+    1089
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    1091
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1095
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11099",
+  "dir": "ritorno",
+  "freq": "fer6",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    1105
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    1107
+   ],
+   [
+    "Avigliana (Laghi)",
+    1115
+   ],
+   [
+    "Benna Bianca",
+    1119
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    1121
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1125
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11101",
+  "dir": "ritorno",
+  "freq": "fer6-A4",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    1165
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    1167
+   ],
+   [
+    "Avigliana (Laghi)",
+    1175
+   ],
+   [
+    "Benna Bianca",
+    1179
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    1181
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1185
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11107",
+  "dir": "ritorno",
+  "freq": "fer5A4",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    1160
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    1162
+   ],
+   [
+    "Avigliana (Laghi)",
+    1170
+   ],
+   [
+    "Benna Bianca",
+    1174
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    1176
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1180
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
+ },
+ {
+  "codice": "11103",
+  "dir": "ritorno",
+  "freq": "fer6-A4",
+  "fermate": [
+   [
+    "Avigliana (Stazione F.S.)",
+    1220
+   ],
+   [
+    "Avigliana (P.zza Del Popolo)",
+    1222
+   ],
+   [
+    "Avigliana (Laghi)",
+    1227
+   ],
+   [
+    "Benna Bianca",
+    1230
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    1231
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1235
+   ]
+  ],
+  "da": "20261026",
+  "tabella": "base"
  },
  {
   "codice": "12008",
@@ -53,9 +1779,11 @@
    ],
    [
     "Ferriera (zona industriale)",
-    440
+    445
    ]
-  ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
  },
  {
   "codice": "12010",
@@ -64,62 +1792,19 @@
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
-    420
+    415
    ],
    [
     "Benna Bianca",
-    426
-   ],
-   [
-    "Avigliana (Laghi)",
-    432
-   ],
-   [
-    "Avigliana (P.zza Del Popolo)",
-    438
-   ],
-   [
-    "Avigliana (Stazione F.S.)",
-    440
-   ],
-   [
-    "Ferriera (zona industriale)",
-    443
-   ],
-   [
-    "Ferriera (centro)",
-    447
-   ],
-   [
-    "Rivoli (Caserme)",
-    455
-   ]
-  ]
- },
- {
-  "codice": "12010B",
-  "dir": "andata",
-  "freq": "scol6",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
-    420
-   ],
-   [
-    "Giaveno (P.zza Rosaz)",
     421
    ],
    [
-    "Benna Bianca",
-    423
-   ],
-   [
     "Avigliana (Laghi)",
-    428
+    427
    ],
    [
     "Avigliana (P.zza Del Popolo)",
-    430
+    433
    ],
    [
     "Avigliana (Stazione F.S.)",
@@ -127,9 +1812,19 @@
    ],
    [
     "Ferriera (zona industriale)",
-    440
+    438
+   ],
+   [
+    "Ferriera (centro)",
+    442
+   ],
+   [
+    "Rivoli (Caserme)",
+    450
    ]
-  ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
  },
  {
   "codice": "3012",
@@ -170,124 +1865,11 @@
    ],
    [
     "Avigliana (Stazione F.S.)",
-    455
-   ]
-  ]
- },
- {
-  "codice": "3014",
-  "dir": "andata",
-  "freq": "fer6-A4",
-  "fermate": [
-   [
-    "Coazze",
-    445
-   ],
-   [
-    "Selvaggio",
-    450
-   ],
-   [
-    "Bergeretti",
-    453
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
     460
    ]
-  ]
- },
- {
-  "codice": "5018",
-  "dir": "andata",
-  "freq": "fer5-A4",
-  "fermate": [
-   [
-    "Maddalena",
-    525
-   ],
-   [
-    "Ponte Pietra",
-    530
-   ],
-   [
-    "Borgata Buffa",
-    536
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
-    540
-   ]
-  ]
- },
- {
-  "codice": "1024",
-  "dir": "andata",
-  "freq": "sab-A4",
-  "fermate": [
-   [
-    "Coazze",
-    560
-   ],
-   [
-    "Fabbriche",
-    562
-   ],
-   [
-    "Ponte Pietra",
-    564
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
-    570
-   ]
-  ]
- },
- {
-  "codice": "5026",
-  "dir": "andata",
-  "freq": "fer6-A4",
-  "fermate": [
-   [
-    "Maddalena",
-    630
-   ],
-   [
-    "Ponte Pietra",
-    635
-   ],
-   [
-    "Borgata Buffa",
-    641
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
-    645
-   ]
-  ]
- },
- {
-  "codice": "3028",
-  "dir": "andata",
-  "freq": "fer6",
-  "fermate": [
-   [
-    "Coazze",
-    680
-   ],
-   [
-    "Selvaggio",
-    685
-   ],
-   [
-    "Bergeretti",
-    688
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
-    695
-   ]
-  ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
  },
  {
   "codice": "1801",
@@ -334,39 +1916,22 @@
     "Ferriera (centro)",
     730
    ]
-  ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
  },
  {
-  "codice": "3059",
-  "dir": "andata",
-  "freq": "fer6",
-  "fermate": [
-   [
-    "Coazze",
-    980
-   ],
-   [
-    "Selvaggio",
-    985
-   ],
-   [
-    "Bergeretti",
-    988
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
-    995
-   ]
-  ]
- },
- {
-  "codice": "12036",
+  "codice": "20000",
   "dir": "andata",
   "freq": "scolg5",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
     795
+   ],
+   [
+    "Giaveno (P.zza Rosaz)",
+    797
    ],
    [
     "Benna Bianca",
@@ -381,60 +1946,20 @@
     813
    ],
    [
-    "Avigliana (Stazione F.S.)",
-    815
-   ],
-   [
-    "Ferriera (zona industriale)",
-    820
-   ]
-  ]
- },
- {
-  "codice": "3038",
-  "dir": "andata",
-  "freq": "fer6",
-  "fermate": [
-   [
-    "Coazze",
-    805
-   ],
-   [
-    "Selvaggio",
-    810
-   ],
-   [
-    "Bergeretti",
-    813
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
-    820
-   ]
-  ]
- },
- {
-  "codice": "13001",
-  "dir": "andata",
-  "freq": "scolg3_9 lu-me-ve",
-  "fermate": [
-   [
     "Avigliana (Ist. G. Galilei)",
-    820
-   ],
-   [
-    "Avigliana (Stazione F.S.)",
-    825
+    814
    ],
    [
     "Ferriera (zona industriale)",
-    830
+    818
    ],
    [
     "Ferriera (centro)",
-    832
+    820
    ]
-  ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
  },
  {
   "codice": "15040A",
@@ -469,7 +1994,9 @@
     "Rivoli (P.zza Martiri)",
     870
    ]
-  ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
  },
  {
   "codice": "4042A",
@@ -500,7 +2027,9 @@
     "Rivoli (Caserme)",
     865
    ]
-  ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
  },
  {
   "codice": "12088B",
@@ -509,321 +2038,27 @@
   "fermate": [
    [
     "Giaveno (P.zza Rosaz)",
-    835
+    832
    ],
    [
     "Benna Bianca",
-    837
+    834
    ],
    [
     "Avigliana (Laghi)",
-    842
+    839
    ],
    [
     "Avigliana (P.zza Del Popolo)",
-    844
+    841
    ],
    [
     "Avigliana (Stazione F.S.)",
-    850
+    847
    ]
-  ]
- },
- {
-  "codice": "14001",
-  "dir": "andata",
-  "freq": "scolg2_1",
-  "fermate": [
-   [
-    "Avigliana (Ist. G. Galilei)",
-    880
-   ],
-   [
-    "Avigliana (Stazione F.S.)",
-    885
-   ],
-   [
-    "Ferriera (zona industriale)",
-    887
-   ],
-   [
-    "Ferriera (centro)",
-    905
-   ]
-  ]
- },
- {
-  "codice": "1044",
-  "dir": "andata",
-  "freq": "scol",
-  "fermate": [
-   [
-    "Coazze",
-    875
-   ],
-   [
-    "Fabbriche",
-    878
-   ],
-   [
-    "Ponte Pietra",
-    880
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
-    885
-   ]
-  ]
- },
- {
-  "codice": "3048",
-  "dir": "andata",
-  "freq": "fer5-A4",
-  "fermate": [
-   [
-    "Coazze",
-    935
-   ],
-   [
-    "Selvaggio",
-    940
-   ],
-   [
-    "Bergeretti",
-    943
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
-    950
-   ]
-  ]
- },
- {
-  "codice": "2050",
-  "dir": "andata",
-  "freq": "scol",
-  "fermate": [
-   [
-    "Coazze",
-    975
-   ],
-   [
-    "Fabbriche",
-    977
-   ],
-   [
-    "Ponte Pietra",
-    979
-   ],
-   [
-    "Borgata Buffa",
-    985
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
-    990
-   ]
-  ]
- },
- {
-  "codice": "12052",
-  "dir": "andata",
-  "freq": "scolg5",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
-    990
-   ],
-   [
-    "Benna Bianca",
-    996
-   ],
-   [
-    "Avigliana (Laghi)",
-    1002
-   ],
-   [
-    "Avigliana (P.zza Del Popolo)",
-    1008
-   ],
-   [
-    "Avigliana (Stazione F.S.)",
-    1010
-   ],
-   [
-    "Ferriera (zona industriale)",
-    1015
-   ]
-  ]
- },
- {
-  "codice": "2054",
-  "dir": "andata",
-  "freq": "fer6",
-  "fermate": [
-   [
-    "Coazze",
-    1045
-   ],
-   [
-    "Fabbriche",
-    1047
-   ],
-   [
-    "Ponte Pietra",
-    1049
-   ],
-   [
-    "Borgata Buffa",
-    1051
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
-    1055
-   ]
-  ]
- },
- {
-  "codice": "2060",
-  "dir": "andata",
-  "freq": "fer6-A4",
-  "fermate": [
-   [
-    "Coazze",
-    1110
-   ],
-   [
-    "Fabbriche",
-    1112
-   ],
-   [
-    "Ponte Pietra",
-    1114
-   ],
-   [
-    "Borgata Buffa",
-    1116
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
-    1120
-   ]
-  ]
- },
- {
-  "codice": "2063",
-  "dir": "andata",
-  "freq": "fer5A4",
-  "fermate": [
-   [
-    "Coazze",
-    1105
-   ],
-   [
-    "Fabbriche",
-    1107
-   ],
-   [
-    "Ponte Pietra",
-    1109
-   ],
-   [
-    "Borgata Buffa",
-    1111
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
-    1115
-   ]
-  ]
- },
- {
-  "codice": "3064",
-  "dir": "andata",
-  "freq": "fer6",
-  "fermate": [
-   [
-    "Coazze",
-    1175
-   ],
-   [
-    "Selvaggio",
-    1180
-   ],
-   [
-    "Bergeretti",
-    1183
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
-    1190
-   ]
-  ]
- },
- {
-  "codice": "3058",
-  "dir": "andata",
-  "freq": "fest",
-  "fermate": [
-   [
-    "Coazze",
-    1185
-   ],
-   [
-    "Selvaggio",
-    1190
-   ],
-   [
-    "Bergeretti",
-    1193
-   ],
-   [
-    "Giaveno (V.le Regina Elena)",
-    1200
-   ]
-  ]
- },
- {
-  "codice": "9003",
-  "dir": "ritorno",
-  "freq": "fer5-A4",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
-    325
-   ],
-   [
-    "Bergeretti",
-    332
-   ],
-   [
-    "Selvaggio",
-    335
-   ]
-  ]
- },
- {
-  "codice": "7005",
-  "dir": "ritorno",
-  "freq": "gior",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
-    360
-   ],
-   [
-    "Ponte Pietra",
-    366
-   ],
-   [
-    "Fabbriche",
-    368
-   ],
-   [
-    "Coazze",
-    370
-   ]
-  ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
  },
  {
   "codice": "7007",
@@ -846,30 +2081,9 @@
     "Coazze",
     420
    ]
-  ]
- },
- {
-  "codice": "7009",
-  "dir": "ritorno",
-  "freq": "fer6-A4",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
-    435
-   ],
-   [
-    "Ponte Pietra",
-    441
-   ],
-   [
-    "Fabbriche",
-    443
-   ],
-   [
-    "Coazze",
-    445
-   ]
-  ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
  },
  {
   "codice": "4015",
@@ -894,21 +2108,23 @@
    ],
    [
     "Benna Bianca",
-    485
+    480
    ],
    [
     "Giaveno (P.zza Rosaz)",
-    490
+    485
    ],
    [
     "Giaveno (Via Coazze 23)",
-    498
+    487
    ],
    [
     "Giaveno (Via Coazze 91 - Fermata GTT)",
-    500
+    488
    ]
-  ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
  },
  {
   "codice": "4013",
@@ -917,194 +2133,31 @@
   "fermate": [
    [
     "Rivoli (Caserme)",
-    455
+    450
    ],
    [
     "Rosta",
-    465
+    460
    ],
    [
     "Buttigliera",
-    470
+    465
    ],
    [
     "Avigliana (Laghi)",
-    480
+    475
    ],
    [
     "Benna Bianca",
-    485
-   ],
-   [
-    "Giaveno (P.zza Rosaz)",
-    490
-   ]
-  ]
- },
- {
-  "codice": "9019",
-  "dir": "ritorno",
-  "freq": "fer6",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
     480
    ],
    [
-    "Bergeretti",
-    487
-   ],
-   [
-    "Selvaggio",
-    490
-   ],
-   [
-    "Coazze",
-    495
+    "Giaveno (P.zza Rosaz)",
+    485
    ]
-  ]
- },
- {
-  "codice": "10017",
-  "dir": "ritorno",
-  "freq": "fer5-A4",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
-    510
-   ],
-   [
-    "Borgata Buffa",
-    512
-   ],
-   [
-    "Ponte Pietra",
-    515
-   ],
-   [
-    "Maddalena",
-    525
-   ]
-  ]
- },
- {
-  "codice": "9051",
-  "dir": "ritorno",
-  "freq": "fest",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
-    550
-   ],
-   [
-    "Bergeretti",
-    557
-   ],
-   [
-    "Selvaggio",
-    560
-   ],
-   [
-    "Coazze",
-    565
-   ]
-  ]
- },
- {
-  "codice": "10023",
-  "dir": "ritorno",
-  "freq": "fer6-A4",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
-    615
-   ],
-   [
-    "Borgata Buffa",
-    617
-   ],
-   [
-    "Ponte Pietra",
-    620
-   ],
-   [
-    "Maddalena",
-    630
-   ]
-  ]
- },
- {
-  "codice": "9029",
-  "dir": "ritorno",
-  "freq": "fer6",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
-    730
-   ],
-   [
-    "Bergeretti",
-    737
-   ],
-   [
-    "Selvaggio",
-    740
-   ],
-   [
-    "Coazze",
-    745
-   ]
-  ]
- },
- {
-  "codice": "8031",
-  "dir": "ritorno",
-  "freq": "fer6",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
-    795
-   ],
-   [
-    "Borgata Buffa",
-    799
-   ],
-   [
-    "Ponte Pietra",
-    801
-   ],
-   [
-    "Fabbriche",
-    803
-   ],
-   [
-    "Coazze",
-    805
-   ]
-  ]
- },
- {
-  "codice": "9033",
-  "dir": "ritorno",
-  "freq": "scol",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
-    860
-   ],
-   [
-    "Bergeretti",
-    865
-   ],
-   [
-    "Selvaggio",
-    870
-   ],
-   [
-    "Coazze",
-    875
-   ]
-  ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
  },
  {
   "codice": "1035",
@@ -1113,79 +2166,109 @@
   "fermate": [
    [
     "Ferriera (zona industriale)",
-    865
+    875
    ],
    [
     "Avigliana (Stazione F.S.)",
-    880
-   ],
-   [
-    "Avigliana (P.zza Del Popolo)",
-    882
-   ],
-   [
-    "Avigliana (Laghi)",
     890
    ],
    [
-    "Benna Bianca",
+    "Avigliana (P.zza Del Popolo)",
+    892
+   ],
+   [
+    "Avigliana (Laghi)",
     896
    ],
    [
-    "Giaveno (P.zza Rosaz)",
+    "Benna Bianca",
     899
    ],
    [
+    "Giaveno (P.zza Rosaz)",
+    903
+   ],
+   [
     "Giaveno (V.le Regina Elena)",
-    900
+    905
    ]
-  ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
  },
  {
-  "codice": "9039",
+  "codice": "21000",
   "dir": "ritorno",
-  "freq": "scol",
+  "freq": "scolg5",
   "fermate": [
    [
+    "Rivoli (P.zza Martiri)",
+    900
+   ],
+   [
+    "Rivoli (Caserme)",
+    905
+   ],
+   [
+    "Rosta",
+    910
+   ],
+   [
+    "Buttigliera",
+    915
+   ],
+   [
+    "Avigliana (Laghi)",
+    922
+   ],
+   [
+    "Benna Bianca",
+    928
+   ],
+   [
     "Giaveno (V.le Regina Elena)",
-    960
+    935
+   ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
+ },
+ {
+  "codice": "21001",
+  "dir": "ritorno",
+  "freq": "scolg5",
+  "fermate": [
+   [
+    "Rivoli (P.zza Martiri)",
+    940
    ],
    [
-    "Bergeretti",
-    965
+    "Rivoli (Caserme)",
+    945
    ],
    [
-    "Selvaggio",
-    970
+    "Rosta",
+    950
    ],
    [
-    "Coazze",
+    "Buttigliera",
+    955
+   ],
+   [
+    "Avigliana (Laghi)",
+    962
+   ],
+   [
+    "Benna Bianca",
+    968
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
     975
    ]
-  ]
- },
- {
-  "codice": "9043",
-  "dir": "ritorno",
-  "freq": "fer6",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
-    1030
-   ],
-   [
-    "Bergeretti",
-    1037
-   ],
-   [
-    "Selvaggio",
-    1040
-   ],
-   [
-    "Coazze",
-    1045
-   ]
-  ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
  },
  {
   "codice": "1041",
@@ -1216,52 +2299,8 @@
     "Giaveno (V.le Regina Elena)",
     1060
    ]
-  ]
- },
- {
-  "codice": "9049",
-  "dir": "ritorno",
-  "freq": "fer6-A4",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
-    1095
-   ],
-   [
-    "Bergeretti",
-    1102
-   ],
-   [
-    "Selvaggio",
-    1105
-   ],
-   [
-    "Coazze",
-    1110
-   ]
-  ]
- },
- {
-  "codice": "9050",
-  "dir": "ritorno",
-  "freq": "fer5A4",
-  "fermate": [
-   [
-    "Giaveno (V.le Regina Elena)",
-    1090
-   ],
-   [
-    "Bergeretti",
-    1097
-   ],
-   [
-    "Selvaggio",
-    1100
-   ],
-   [
-    "Coazze",
-    1105
-   ]
-  ]
+  ],
+  "da": "20261209",
+  "tabella": "branch"
  }
 ]

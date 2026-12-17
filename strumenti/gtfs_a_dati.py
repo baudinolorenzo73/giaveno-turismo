@@ -105,6 +105,8 @@ FREQ_253 = {
     "gior": ([1] * 7, "gior", "tutti i giorni"),
     "sab-A4": ([0, 0, 0, 0, 0, 1, 0], "fer", "solo sabato, non ad agosto"),
     "sab-S": ([0, 0, 0, 0, 0, 1, 0], "fer", "sabato nei periodi di chiusura scuole"),
+    "sab": ([0, 0, 0, 0, 0, 1, 0], "fer", "solo sabato feriale"),
+    "saba": ([0, 0, 0, 0, 0, 1, 0], "fer", "solo sabato ad agosto"),
     "scol": (M, "fer", "scolastica Lun–Sab (solo giorni di scuola)"),
     "scol3": ([0, 0, 1, 0, 0, 0, 0], "fer", "scolastica, solo mercoledì"),
     "scol6": ([0, 0, 0, 0, 0, 1, 0], "fer", "scolastica, solo sabato"),
@@ -120,7 +122,7 @@ def corse_253(percorso, nomi_fermate, id_loc):
         grezze = json.load(f)
     corse = []
     for c in grezze:
-        sigla = next((s for s in c["freq"].split() if s in FREQ_253), None)
+        sigla = next((k for s in c["freq"].split() for k in FREQ_253 if k.casefold() == s.casefold()), None)
         if sigla is None:
             raise SystemExit(f"Corsa 253/{c['codice']}: sigla di frequenza sconosciuta «{c['freq']}»")
         giorni, tipo, nota = FREQ_253[sigla]
@@ -132,9 +134,13 @@ def corse_253(percorso, nomi_fermate, id_loc):
                 id_loc.add(sid)
             ferm.append([sid, ora])
         corse.append({"l": "253", "n": "Coazze - Giaveno - Avigliana - Ferriera/Rivoli", "d": ferm and nomi_fermate[ferm[-1][0]],
-                      "g": giorni, "t": tipo, "nota": f"{sigla}: {nota}", "vett": "Cavourese", "da": "20250929", "f": ferm})
+                      "g": giorni, "t": tipo, "nota": f"{sigla}: {nota}", "vett": "Cavourese", "da": c["da"], "freq": sigla, "codice": c["codice"], "f": ferm})
     return corse
 
+
+def fonte_253(corse):
+    return {"vettore": "Cavourese S.p.A.", "valido_da": "2026-10-26", "corse": len(corse),
+            "fonte": "Cavourese: Giaveno–Avigliana (26/10/2026); diramazioni Ferriera/Rivoli (09/12/2026)"}
 
 def main():
     if len(sys.argv) not in (3, 4):
@@ -202,8 +208,7 @@ def main():
     if file_253:
         nuove = corse_253(file_253, nomi_fermate, id_loc)
         corse += nuove
-        extra["253"] = {"vettore": "Cavourese S.p.A.", "valido_da": "2025-09-29", "corse": len(nuove),
-                        "fonte": "Orario ufficiale Cavourese linea 253 (PDF in vigore dal 29/09/2025)"}
+        extra["253"] = fonte_253(nuove)
         print(f"Linea 253 (Cavourese): {len(nuove)} corse aggiunte")
 
     # posizioni delle fermate (GTT: dal feed; 253: dal file fermate253.json accanto a linea253.json)

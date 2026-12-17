@@ -1,7 +1,7 @@
 {
   "name": "Giaveno Turismo",
-  "short_name": "Giaveno",
-  "description": "Orari bus ed eventi per l'ufficio turistico di Giaveno by Lollo ®2026",
+  "short_name": "Giaveno Turi",
+  "description": "Giaveno Turismo by Lollo ®2026",
   "lang": "it",
   "dir": "ltr",
   "start_url": "./",

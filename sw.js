@@ -19,7 +19,18 @@ const FILE = [
   "logo/logo-256.webp",
   "logo/logo-96.webp",
   "manifest.webmanifest",
+  "notizie-sportello.js",
   "pwa.js",
+  "sportello.css",
+  "sportello.js",
+  "vendor/leaflet/LICENSE",
+  "vendor/leaflet/images/layers-2x.png",
+  "vendor/leaflet/images/layers.png",
+  "vendor/leaflet/images/marker-icon-2x.png",
+  "vendor/leaflet/images/marker-icon.png",
+  "vendor/leaflet/images/marker-shadow.png",
+  "vendor/leaflet/leaflet.css",
+  "vendor/leaflet/leaflet.js",
   "versione.js"
 ];
 

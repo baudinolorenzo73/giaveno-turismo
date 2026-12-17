@@ -7,6 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14213d">
 <title>Giaveno · Ufficio Turistico</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="sportello.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="logo/icon-192.png">
@@ -121,7 +123,7 @@ footer{text-align:center;color:var(--grigio);font-size:13px;padding:18px 10px 30
   <div id="orologio"></div>
 </header>
 <nav id="tabs">
-  <button data-tab="oggi">Oggi</button>
+  <button data-tab="oggi">Sportello</button>
   <button data-tab="bus">Bus</button>
   <button data-tab="eventi">Eventi</button>
   <button data-tab="altro">Altro</button>
@@ -130,6 +132,9 @@ footer{text-align:center;color:var(--grigio);font-size:13px;padding:18px 10px 30
 <footer><img src="logo/logo-96.webp" width="32" height="32" alt="" style="vertical-align:middle;margin-right:6px">by Lollo ®2026 · v<span class="num-versione">dev</span> · Orari bus: GTT S.p.A. e Cavourese S.p.A. · <a href="https://www.gtt.to.it/gtt_gtfs_license.html">licenza dati</a></footer>
 
 <script src="dati.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="notizie-sportello.js"></script>
+<script src="sportello.js"></script>
 <script>
 'use strict';
 /* ====== utilità ====== */
@@ -176,7 +181,17 @@ function festivo(d){
   return p.getMonth()===d.getMonth()&&p.getDate()===d.getDate();
 }
 /* corse con giorni propri (linee non GTT, es. 253): c.g = giorni lun..dom, c.t = tipo (fer, fest, gior) */
+const PAUSE_CAVOURESE_253 = [['20261207','20261208'],['20261223','20270106'],
+  ['20270206','20270210'],['20270325','20270330'],['20270501','20270501'],['20270602','20270602']];
 function corsaAttiva(c,d){
+  if(c.vett==='Cavourese'&&c.l==='253'&&c.freq){
+    const k=ymd(d), sigla=c.freq, agosto=d.getMonth()===7;
+    const scolastico=k>='20260914'&&k<='20270610'&&!PAUSE_CAVOURESE_253.some(([a,b])=>k>=a&&k<=b);
+    if(sigla.startsWith('scol')&&!scolastico)return false;
+    if(['fer5-SA4','fer5-S','fer6-s'].includes(sigla)&&scolastico)return false;
+    if(agosto&&['fer5-A4','fer5-SA4','fer6-A4'].includes(sigla))return false;
+    if(!agosto&&['fer5A4','saba'].includes(sigla))return false;
+  }
   if(!c.g)return attivo(c.s,d);
   if(c.da&&ymd(d)<c.da)return false;
   if(c.t==='gior')return true;
@@ -198,6 +213,7 @@ function cerca(d,daMin,q,dir,fermata){
     const f=c.f;
     if(dir==='da'){
       let i=c.b;
+      if(!fermata&&c.vett==='Cavourese'&&c.l==='253'){const primo=f.findIndex((x,k)=>k<f.length-1&&LOC.has(x[0])&&x[1]>=daMin);if(primo>=0)i=primo;}
       if(fermata){i=-1;f.forEach((x,k)=>{if(LOC.has(x[0])&&nomeF(x[0])===fermata)i=k;});}
       if(i<0||i>=f.length-1)continue;
       if(f[i][1]<daMin)continue;
@@ -219,7 +235,13 @@ function cerca(d,daMin,q,dir,fermata){
     if(nq&&!norm(m.luogo).includes(nq))continue;
     for(const o of m.orari){if(o>=daMin)out.push({ora:o,arr:null,dest:m.luogo,linea:m.linea,manuale:true,nota:m.nota});}
   }
-  return out.sort((x,y)=>x.ora-y.ora);
+  const viste253=new Set();
+  return out.filter(r=>{
+    if(r.linea!=='253'||r.vett!=='Cavourese')return true;
+    const k=JSON.stringify(CORSE[r.ci].f);
+    if(viste253.has(k))return false;
+    viste253.add(k); return true;
+  }).sort((x,y)=>x.ora-y.ora);
 }
 
 /* ====== stato ====== */
@@ -250,7 +272,7 @@ function vOggi(){
   let a=cerca(n,da,'','da',st.fermata).map(r=>Object.assign({g:0},r));
   if(a.length<12){const d2=new Date(n);d2.setDate(d2.getDate()+1);a=a.concat(cerca(d2,0,'','da',st.fermata).map(r=>Object.assign({g:1},r)));}
   a=a.slice(0,12);
-  let h=bannerFeed()+'<h2>Prossime partenze da Giaveno</h2>';
+  let h=gvSportello()+bannerFeed()+'<h2>Prossime partenze da Giaveno</h2>';
   h+='<label for="fer">Fermata</label><select id="fer"><option value="">Tutte le fermate di Giaveno</option>'+FERMATE_GIAVENO.map(f=>'<option'+(f===st.fermata?' selected':'')+'>'+esc(f)+'</option>').join('')+'</select>';
   if(!a.length)h+='<div class="vuoto">Nessuna partenza trovata.</div>';
   let ult=-1;h+='<ul class="lista">';
@@ -264,7 +286,7 @@ function vOggi(){
 
 function vBus(){
   const b=st.bus;if(!b.ora){const n=oggiD();b.ora=pad(n.getHours())+':'+pad(n.getMinutes());}
-  return bannerFeed()+'<h2>Cerca un orario</h2><div class="card noprint">'+
+  return bannerFeed()+'<div class="avviso">Linea 253 Cavourese: <a href="https://cavourese.it/it/tpl/orari-e-linee-tpl" target="_blank" rel="noopener noreferrer">orari ufficiali</a> e <a href="https://cavourese.it/it/tpl/avvisi-e-stati-linee/intera-rete-urbana-ed-extraurbana-avvio-esercizio-scolastico-da-lunedi-14-settembre-2026" target="_blank" rel="noopener noreferrer">calendario scolastico</a>. Per agosto e il prossimo anno scolastico verifica col vettore.</div><h2>Cerca un orario</h2><div class="card noprint">'+
    '<div class="seg"><button data-act="dir" data-v="da" class="'+(b.dir==='da'?'on':'')+'">Da Giaveno</button><button data-act="dir" data-v="verso" class="'+(b.dir==='verso'?'on':'')+'">Verso Giaveno</button></div>'+
    '<label for="q">'+(b.dir==='da'?'Destinazione':'Provenienza')+' (es. Torino, Orbassano, Trana)</label>'+
    '<input id="q" list="loc" autocomplete="off" value="'+esc(b.q)+'" placeholder="Scrivi il nome del luogo"><datalist id="loc">'+LOCALITA.map(l=>'<option value="'+esc(l)+'">').join('')+'</datalist>'+
@@ -284,14 +306,14 @@ function risultatiBus(){
   document.getElementById('risultati').innerHTML=h;
 }
 /* collegamenti per controllare online (si aprono in un'altra pagina; serve internet) */
-const URL_253='http://cavourese.it/files/orari/giaveno-val-sangone/253/Orario%20linea%20253%20-%20Tratta%20Giaveno-Avigliana%20con%20diramazione%20RIVOLI-FERRIERA-In%20vigore%20dal%2029-09-2025.pdf';
+const URL_253='https://cavourese.it/it/tpl/orari-e-linee-tpl';
 function cardOnline(q,dir){
   const g='Giaveno, Torino, Italia';
   const maps=q?'https://www.google.com/maps/dir/?api=1&travelmode=transit&origin='+encodeURIComponent(dir==='da'?g:q)+'&destination='+encodeURIComponent(dir==='da'?q:g):'';
   const a=(u,t)=>'<a class="b sec" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+t+'</a>';
   return '<div class="card noprint"><strong>Non trovi la corsa? Controlla online</strong><div class="sub">Si apre in una nuova pagina (serve internet).</div><div class="riga3">'+
     (maps?a(maps,'Percorso in bus su Google Maps'):'<span class="sub">Scrivi un luogo per vedere il percorso su Google Maps.</span>')+
-    a('https://www.gtt.to.it','Sito GTT')+a(URL_253,'Orario linea 253 (PDF)')+a('https://www.cavourese.it','Sito Cavourese')+a('https://www.trenitalia.com/it.html','Treni (Trenitalia)')+'</div></div>';
+    a('https://www.gtt.to.it','Sito GTT')+a(URL_253,'Orari ufficiali linea 253')+a('https://www.cavourese.it','Sito Cavourese')+a('https://www.trenitalia.com/it.html','Treni (Trenitalia)')+'</div></div>';
 }
 
 /* --- eventi --- */
@@ -310,7 +332,7 @@ function vEventi(){
     const k=y+'-'+pad(m+1)+'-'+pad(g),n=tutti.filter(e=>e.data<=k&&(e.fine||e.data)>=k).length;
     h+='<button data-act="gg" data-v="'+k+'" class="'+(k===oggi?'oggi ':'')+(k===st.sel?'sel':'')+'">'+g+(n?'<span class="pt">'+'●'.repeat(Math.min(n,3))+'</span>':'')+'</button>';
   }
-  h+='</div><div class="riga3"><button class="b sec" data-act="mm" data-v="0">Oggi</button><button class="b arancio" data-act="nuovoE">+ Nuovo evento</button></div>';
+  h+='</div><div class="riga3"><button class="b sec" data-act="mm" data-v="0">Sportello</button><button class="b arancio" data-act="nuovoE">+ Nuovo evento</button></div>';
   const sel=eventiGiorno(st.sel);
   h+='<h2>'+dataLunga(daIso(st.sel))+'</h2>'+(sel.length?sel.map(htmlEvento).join(''):'<div class="vuoto">Nessun evento in questo giorno.</div>');
   const prox=tutti.filter(e=>(e.fine||e.data)>=oggi).slice(0,8);
@@ -336,7 +358,7 @@ function vAltro(){
   h+='<div class="riga3"><button class="b arancio" data-act="nuovoM">+ Aggiungi linea</button></div>';
   h+='<h2>Copia di sicurezza</h2><div class="card"><div class="sub">Eventi e orari manuali sono salvati su questo dispositivo. Esporta un file per tenerne una copia o passarli a un altro computer.</div><div class="riga3"><button class="b" data-act="esporta">Esporta file</button><button class="b sec" data-act="importa">Importa file</button><input type="file" id="fimp" accept=".json,application/json" hidden></div>'+(st.msg?'<div class="avviso">'+esc(st.msg)+'</div>':'')+'</div>';
   h+='<h2>Aggiornamenti</h2><div class="card"><div>Orari convertiti il <b>'+fmtYmd(D.feed.generato.replace(/-/g,''))+'</b> · versione app <b>'+esc(self.VERSIONE||'dev')+'</b></div><div class="sub">Gli orari GTT si aggiornano da soli ogni giorno, se è attiva l\'automazione su GitHub. Il tasto controlla se è già uscita una versione nuova.</div><div class="riga3"><button class="b" data-act="agg">Controlla aggiornamenti</button></div><div id="aggmsg" class="sub" aria-live="polite"></div><div id="statoauto" class="sub" style="margin-top:8px">Controllo lo stato dell\'aggiornamento automatico…</div></div>';
-  h+='<h2>Informazioni</h2><div class="card"><div>Orari GTT validi dal <b>'+fmtYmd(D.feed.da)+'</b> al <b>'+fmtYmd(D.feed.a)+'</b> (versione feed '+esc(D.feed.versione)+', dati convertiti il '+esc(D.feed.generato)+').</div><div class="sub">Corse GTT che toccano Giaveno: '+D.corse.length+' · Linee: '+[...new Set(D.corse.map(c=>c.l))].join(', ')+'</div>'+Object.entries(D.extra||{}).map(([l,e])=>'<div class="sub" style="margin-top:8px">Linea '+esc(l)+' ('+esc(e.vettore)+'): '+e.corse+' corse, orario in vigore dal '+fmtYmd(e.valido_da.replace(/-/g,''))+'. '+esc(e.fonte)+'. Le sigle (es. «scolastica», «non ad agosto») sono indicate su ogni corsa: i periodi di scuola e le 4 settimane di agosto non sono nel calendario dell\'app, vanno verificati. Nei festivi nazionali si applicano le corse festive (ipotesi dell\'app, da confermare col vettore).</div>').join('')+'<div class="sub" style="margin-top:8px">Fonte GTT: '+esc(D.fonte)+'. Gli orari possono variare (scioperi, lavori, festività): verificare sempre con il vettore prima di dare indicazioni definitive. Altri vettori e treni non sono inclusi, salvo inserimento manuale.</div><div class="sub" style="margin-top:12px;display:flex;align-items:center;gap:12px"><img src="logo/logo-256.webp" width="96" height="96" alt="Logo Oltre il Sentiero con Lollo"><span>Programma libero con licenza MIT<br>by Lollo ®2026 · «Oltre il Sentiero — con Lollo»</span></div></div>';
+  h+='<h2>Informazioni</h2><div class="card"><div>Orari GTT validi dal <b>'+fmtYmd(D.feed.da)+'</b> al <b>'+fmtYmd(D.feed.a)+'</b> (versione feed '+esc(D.feed.versione)+', dati convertiti il '+esc(D.feed.generato)+').</div><div class="sub">Corse GTT che toccano Giaveno: '+D.corse.length+' · Linee: '+[...new Set(D.corse.map(c=>c.l))].join(', ')+'</div>'+Object.entries(D.extra||{}).map(([l,e])=>'<div class="sub" style="margin-top:8px">Linea '+esc(l)+' ('+esc(e.vettore)+'): '+e.corse+' corse, orario in vigore dal '+fmtYmd(e.valido_da.replace(/-/g,''))+'. '+esc(e.fonte)+'. Le sigle (es. «scolastica», «non ad agosto») sono indicate su ogni corsa: il calendario scolastico 2026–27 è incluso; verifica le variazioni operative e gli orari di agosto. Nei festivi nazionali si applicano le corse festive (ipotesi dell\'app, da confermare col vettore).</div>').join('')+'<div class="sub" style="margin-top:8px">Fonte GTT: '+esc(D.fonte)+'. Gli orari possono variare (scioperi, lavori, festività): verificare sempre con il vettore prima di dare indicazioni definitive. Altri vettori e treni non sono inclusi, salvo inserimento manuale.</div><div class="sub" style="margin-top:12px;display:flex;align-items:center;gap:12px"><img src="logo/logo-256.webp" width="96" height="96" alt="Logo Oltre il Sentiero con Lollo"><span>Programma libero con licenza MIT<br>by Lollo ®2026 · «Oltre il Sentiero — con Lollo»</span></div></div>';
   return h;
 }
 function formManuale(){
@@ -366,55 +388,24 @@ function decodificaForma(s){
 const proiez=(la,lo,z)=>{const n=256*Math.pow(2,z),s=Math.sin(la*Math.PI/180);return [(lo+180)/360*n,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n];};
 const inversa=(x,y,z)=>{const n=256*Math.pow(2,z),a=Math.PI*(1-2*y/n);return [Math.atan(Math.sinh(a))*180/Math.PI,x/n*360-180];};
 
-/* mappe offline: le tessere viste (o scaricate con «Scarica mappa») restano nella memoria del dispositivo (Cache API) */
+/* Le tessere visualizzate usano la cache HTTP del browser. */
 /* OpenStreetMap esige l'indirizzo del sito nella richiesta (Referer): da file aperto sul computer (file://) non esiste e
    OpenStreetMap risponde con un'immagine «Access blocked» (con codice 200, quindi non si riconosce dall'errore).
    Da file si usa quindi un altro fornitore di tessere (Esri World Street Map; CARTO ora richiede una chiave), dal sito pubblicato OpenStreetMap. */
 const DA_FILE=location.protocol==='file:';
-const CACHE_MAPPE=DA_FILE?'giaveno-mappe-esri':'giaveno-mappe-3';
+
 /* la vecchia cache conteneva tessere rifiutate da OpenStreetMap (mancava l'indirizzo del sito nella richiesta): si cancella */
 if('caches' in window){caches.delete('giaveno-mappe').catch(()=>{});caches.delete('giaveno-mappe-2').catch(()=>{});}
 const urlTessera=(z,x,y)=>DA_FILE?'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/'+z+'/'+y+'/'+x:'https://tile.openstreetmap.org/'+z+'/'+x+'/'+y+'.png';
 async function caricaTessera(z,x,y){
   const u=urlTessera(z,x,y);
   try{
-    const c=('caches' in window)?await caches.open(CACHE_MAPPE):null;
-    if(c){const r=await c.match(u);if(r)return URL.createObjectURL(await r.blob());}
     const r=await fetch(u,{mode:'cors'});
     if(!r.ok||!/image\//.test(r.headers.get('content-type')||''))return null;
-    if(c)try{await c.put(u,r.clone());}catch(e){}
     return URL.createObjectURL(await r.blob());
   }catch(e){return null;}
 }
-async function scaricaMappa(){
-  if(!DET||!DET.M)return;
-  const btn=document.querySelector('[data-d="scarica"]');
-  if(!('caches' in window)){alert('Questo browser non può salvare la mappa.');return;}
-  const pts=DET.M.cfg.linea;if(pts.length<2){alert('Per questa corsa non ci sono ancora abbastanza fermate sulla mappa.');return;}
-  const la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]);
-  const mn=[Math.min(...la),Math.min(...lo)],mx=[Math.max(...la),Math.max(...lo)];
-  /* solo le tessere vicine al percorso (non l'intero rettangolo), massimo 250: uso leggero del servizio gratuito di OpenStreetMap */
-  const lista=new Set();
-  const z0=Math.max(9,DET.M.z-1);
-  for(let z=z0;z<=Math.min(15,z0+4);z++){
-    const livello=new Set();
-    for(const p of pts){const q=proiez(p[0],p[1],z);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
-      const x=Math.floor(q[0]/256)+dx,y=Math.floor(q[1]/256)+dy,n=Math.pow(2,z);if(y>=0&&y<n)livello.add(z+'/'+(((x%n)+n)%n)+'/'+y);}}
-    if(lista.size+livello.size>250)break; // un livello di zoom si prende solo se entra tutto
-    livello.forEach(k=>lista.add(k));
-  }
-  const tutte=[...lista];
-  const c=await caches.open(CACHE_MAPPE);let fatte=0,nuove=0;
-  const lavoro=async()=>{while(tutte.length){
-    const k=tutte.pop(),[z,x,y]=k.split('/').map(Number),u=urlTessera(z,x,y);
-    try{if(!(await c.match(u))){const r=await fetch(u,{mode:'cors'});if(r.ok){await c.put(u,r);nuove++;}await new Promise(s=>setTimeout(s,60));}}catch(e){}
-    fatte++;if(btn)btn.textContent='Scarico… '+fatte+'/'+(fatte+tutte.length);
-  }};
-  if(btn)btn.disabled=true;
-  await Promise.all([lavoro(),lavoro(),lavoro()]);
-  if(btn){btn.disabled=false;btn.textContent='✔ Mappa salvata';}
-  if(DET&&DET.M)DET.M.messaggio('Mappa di questo percorso salvata nel dispositivo ('+fatte+' tessere): ora si vede anche senza internet.');
-}
+
 
 /* invio dei risultati: WhatsApp, e-mail, SMS, copia */
 function apriInvia(oggetto,testo){
@@ -568,7 +559,7 @@ function disegnaDettaglio(){
     const bott=!ha?'<button type="button" class="b sec pic" data-d="segna" data-k="'+k+'">📍 Segna sulla mappa</button>':(manualeF(id)?'<button type="button" class="b sec pic" data-d="segna" data-k="'+k+'" title="Sposta la fermata">📍 Sposta</button>':'');
     return '<li data-k="'+k+'" class="'+(LOC.has(id)?'loc ':'')+(fuori?'fuori ':'')+ruolo+(k===DET.sel?' evid':'')+'"><span class="o">'+hhmm(x[1])+'</span><span class="n">'+esc(nomeF(id))+(ha?'':' <small>(posizione non nota)</small>')+'</span>'+(k===bi?'<span class="e">SALI QUI</span>':k===di?'<span class="e">SCENDI QUI</span>':'')+bott+'</li>';
   }).join('');
-  el.innerHTML='<div class="pagina" role="dialog" aria-modal="true" aria-label="Percorso della corsa"><div class="pag-testa"><div class="tt"><h2><span class="linea">'+esc(c.l)+'</span> verso '+esc(capol)+'</h2><div class="sub">'+GIORNI[wd(dt)]+' '+G+' '+MESI[Mo-1]+' '+Y+' · parte alle '+hhmm(f[0][1])+' da '+esc(nomeF(f[0][0]))+' · arriva alle '+hhmm(f[f.length-1][1])+(c.vett?' · '+esc(c.vett):'')+(c.nota?' · <em>'+esc(c.nota)+'</em>':'')+'</div></div><button type="button" class="b sec noprint" data-d="invia">✉ Invia</button><button type="button" class="b sec noprint" data-d="scarica" title="Salva la mappa di questo percorso per vederla anche senza internet">⬇ Scarica mappa</button><button type="button" class="b sec noprint" data-d="stampa">🖨 Stampa</button><button type="button" class="b sec noprint" data-d="x" aria-label="Chiudi">✕ Chiudi</button></div><div class="pag-corpo"><ul class="fermate" id="elfermate">'+elenco+'</ul><div class="mappa" id="mappa"></div></div>'+(senza?'<div class="avviso noprint" style="margin:0 18px 16px">Per '+senza+' fermate non c’è una posizione ufficiale: sulla mappa mancano. Con «Segna sulla mappa» le indichi una volta sola e l’app se le ricorda (salvate nel dispositivo; finiscono anche nella copia di sicurezza della scheda Altro).</div>':'')+'<div class="sub" style="padding:0 18px 14px">Mappa © OpenStreetMap. Orari e tracciato: GTT (feed open data) e Cavourese. Gli orari sono quelli programmati, non in tempo reale.</div></div>';
+  el.innerHTML='<div class="pagina" role="dialog" aria-modal="true" aria-label="Percorso della corsa"><div class="pag-testa"><div class="tt"><h2><span class="linea">'+esc(c.l)+'</span> verso '+esc(capol)+'</h2><div class="sub">'+GIORNI[wd(dt)]+' '+G+' '+MESI[Mo-1]+' '+Y+' · parte alle '+hhmm(f[0][1])+' da '+esc(nomeF(f[0][0]))+' · arriva alle '+hhmm(f[f.length-1][1])+(c.vett?' · '+esc(c.vett):'')+(c.nota?' · <em>'+esc(c.nota)+'</em>':'')+'</div></div><button type="button" class="b sec noprint" data-d="invia">✉ Invia</button><button type="button" class="b sec noprint" data-d="stampa">🖨 Stampa</button><button type="button" class="b sec noprint" data-d="x" aria-label="Chiudi">✕ Chiudi</button></div><div class="pag-corpo"><ul class="fermate" id="elfermate">'+elenco+'</ul><div class="mappa" id="mappa"></div></div>'+(senza?'<div class="avviso noprint" style="margin:0 18px 16px">Per '+senza+' fermate non c’è una posizione ufficiale: sulla mappa mancano. Con «Segna sulla mappa» le indichi una volta sola e l’app se le ricorda (salvate nel dispositivo; finiscono anche nella copia di sicurezza della scheda Altro).</div>':'')+'<div class="sub" style="padding:0 18px 14px">Mappa © OpenStreetMap. Orari e tracciato: GTT (feed open data) e Cavourese. Gli orari sono quelli programmati, non in tempo reale.</div></div>';
   const linea=(c.sh&&D.forme&&D.forme[c.sh])?decodificaForma(D.forme[c.sh]):null;
   const punti=dettaglioPunti();
   const M=creaMappa(el.querySelector('#mappa'),{
@@ -613,7 +604,6 @@ document.addEventListener('click',e=>{
     if(a==='x')chiudiDettaglio();
     else if(a==='stampa')window.print();
     else if(a==='invia'){const [o,t]=testoCorsa();apriInvia(o,t);}
-    else if(a==='scarica')scaricaMappa();
     else if(a==='segna'){avviaScelta(Number(b.dataset.k));const m=document.getElementById('mappa');if(m)m.scrollIntoView({block:'nearest'});}
     return;
   }
@@ -626,12 +616,13 @@ function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===st.tab));
   $v.innerHTML=({oggi:vOggi,bus:vBus,eventi:vEventi,altro:vAltro})[st.tab]();
   if(st.tab==='oggi'||st.tab==='bus')$v.insertAdjacentHTML('afterbegin','<div id="avvisoauto" class="noprint"></div>');
+  gvInit();
   if(st.tab==='bus')risultatiBus();
   mostraStatoAuto();
 }
 function orologio(){
   const n=oggiD();
-  document.getElementById('orologio').innerHTML=pad(n.getHours())+':'+pad(n.getMinutes())+'<small>'+GIORNI3[wd(n)]+' '+n.getDate()+' '+MESI[n.getMonth()]+'</small>';
+  document.getElementById('orologio').innerHTML=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'}).format(n)+'<small>'+new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',weekday:'short',day:'numeric',month:'short'}).format(n)+'</small>';
 }
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.tab=b.dataset.tab;st.formE=st.formM=null;st.msg='';render();window.scrollTo(0,0);});
 
@@ -758,9 +749,9 @@ async function controllaAggiornamenti(){
 }
 
 /* ====== avvio ====== */
-document.getElementById('sottotitolo').textContent='Orari bus ed eventi · dati del '+fmtYmd(D.feed.generato.replace(/-/g,''));
+document.getElementById('sottotitolo').textContent='Sportello turistico · dati bus del '+fmtYmd(D.feed.generato.replace(/-/g,''));
 orologio();render();
-setInterval(()=>{orologio();const a=document.activeElement;if(st.tab==='oggi'&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render();},30000);
+setInterval(orologio,30000);
 /* installazione, aggiornamenti e service worker li gestisce pwa.js (aggiunto da strumenti/crea_pwa_zip.py) */
 </script>
 <script src="pwa.js"></script>

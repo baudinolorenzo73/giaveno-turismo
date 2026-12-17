@@ -23,16 +23,10 @@ Serve Python 3.
 
 **GTT (a ogni cambio orario).** Scarica il feed `https://www.gtt.to.it/open_data/gtt_gtfs.zip` ed estrailo in una cartella.
 
-**Linea 253 (Cavourese).** Scarica il PDF ufficiale da cavourese.it e convertilo (serve `pip install pypdf`):
+**Linea 253 (Cavourese).** I due PDF correnti sono elencati nella [pagina orari del vettore](https://cavourese.it/it/tpl/orari-e-linee-tpl). Verifica a mano ogni nuova colonna, mantenendo codice, direzione, frequenza, fermate, tabella e data di decorrenza YYYYMMDD in `dati-253/linea253.json`. Il vecchio estrattore `pdf253_a_json.py` è illustrativo e non sostituisce questa verifica. Per combinare un nuovo feed GTT con la tabella 253 verificata:
 
-```
-python strumenti/pdf253_a_json.py orario-253.pdf linea253.json
-```
-
-Controlla che non compaiano avvisi (a parte «Nuovo orario»), poi genera i dati:
-
-```
-python strumenti/gtfs_a_dati.py <cartella_gtfs_estratta> dati.js linea253.json
+```bash
+python strumenti/gtfs_a_dati.py <cartella_gtfs_estratta> dati.js dati-253/linea253.json
 ```
 
 Infine crea lo ZIP da pubblicare con una versione **più alta** della precedente (serve `pip install pillow`):
@@ -45,8 +39,7 @@ La cartella pulita contiene `index.html`, `dati.js`, `logo/`, `strumenti/`, `REA
 
 ## Cosa copre e cosa no
 - **GTT**: corse che toccano Giaveno (linee 1511 e 1086).
-- **Cavourese**: linea 253 Coazze–Giaveno–Avigliana–Ferriera/Rivoli, orario in vigore dal 29/09/2025 (47 corse).
-- Sulle corse 253 compare la sigla di frequenza del PDF (es. «scolastica», «non ad agosto»). I periodi di scuola e le 4 settimane di agosto **non** sono nel calendario dell'app. Nei festivi nazionali si applicano le corse «festive» (ipotesi da confermare col vettore).
+- **Cavourese 253:** 68 colonne da due tabelle (26/10/2026 Giaveno–Avigliana e 09/12/2026 Ferriera/Rivoli). Le corse scolastiche rispettano il calendario Cavourese 2026–27; i feriali dei periodi non scolastici rimangono distinti. Ad agosto i servizi con sospensione di quattro settimane vanno verificati col vettore.
 - **Percorso e mappa**: cliccando una corsa si apre l'elenco completo delle fermate con gli orari e la mappa (OpenStreetMap, serve internet per le tessere della mappa; l'elenco funziona anche offline). Per le corse GTT il tracciato è quello ufficiale del feed. Per la 253 il feed non c'è: le fermate con posizione certa sono in `dati-253/fermate253.json`, le altre si segnano a mano dalla mappa («Segna sulla mappa»: salvate nel dispositivo e incluse nella copia di sicurezza).
 - **Scarica mappa**: nella finestra del percorso salva nel dispositivo le tessere della mappa lungo quel tragitto (circa 100, zoom 9–13), così si vedono anche senza internet. Le tessere guardate vengono ricordate da sole. Uso leggero del servizio gratuito di OpenStreetMap: non scaricare intere regioni. Dal sito pubblicato la mappa è quella di OpenStreetMap; se si apre il file `index.html` direttamente dal computer (file://) OpenStreetMap la blocca perché manca l'indirizzo del sito, e l'app usa in automatico le tessere Esri World Street Map (CARTO ora richiede una chiave).
 - **Invia**: dai risultati Bus e dal percorso di una corsa si prepara un testo (modificabile) da mandare con WhatsApp, e-mail, SMS o copiare. Si può scrivere il numero del cliente (non viene salvato): WhatsApp e SMS partono direttamente verso quel numero.
@@ -58,3 +51,11 @@ Codice: licenza MIT (vedi `LICENSE`). Dati orari: © GTT S.p.A., usati secondo l
 
 
 
+
+## ZIP di prova 1.10
+
+Nessuna pubblicazione. Controllare il [sito Cavourese](https://cavourese.it/it/tpl/orari-e-linee-tpl) per eventuali variazioni. Orari e fermate offline; il download preventivo delle mappe è rimosso. I dati personali restano nel browser: per un test separato usare un’altra origine, oppure esportare prima da Altro. 
+
+## 1.11 · Dashboard sportello (prova)
+
+All’avvio: mappa ingrandibile e cliccabile con livelli OSM e BDTRE, orari programmati per data e direzione, scheda visita copiabile e stampabile, agenda locale, notizie del Comune, meteo Giaveno (widget 3Bmeteo), fonti per tributi e mobilità. Le linee GTT usano il tracciato del feed; per Cavourese 253 i segmenti tratteggiati collegano le fermate note e non rappresentano le strade effettivamente percorse. Gli orari e la scheda visita restano disponibili offline dopo la prima apertura online; gli sfondi, il meteo e i siti ufficiali richiedono rete. Le notizie incluse sono un’istantanea datata, non un feed in diretta. Non vengono collegati calendari, dati fiscali o account personali. Gli eventi già inseriti usano lo stesso archivio locale: per provarlo su un indirizzo distinto, esportali prima da Altro. Per aggiornare le notizie, consultare il feed RSS ufficiale del Comune e aggiornare notizie-sportello.js mantenendo la data dell’istantanea.
