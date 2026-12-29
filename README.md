@@ -51,7 +51,7 @@ La cartella pulita contiene `index.html`, `dati.js`, `logo/`, `strumenti/`, `REA
 - **Orario completo**: nella scheda Orari, tabella di un giorno per una linea o per tutte, da stampare, inviare o scaricare.
 - **Cassaforte account** (scheda Altro): account cifrati con AES-GCM; la chiave è protetta dalla password e, se impostate, da tre domande di reset (PBKDF2). Né password né risposte sono salvate. Il file cifrato può stare in una cartella di Google Drive per desktop (Chrome/Edge): senza internet resta sul computer e Drive lo carica dopo. Chi ha il file può tentare di indovinare le risposte: sceglierle difficili. Le app sullo stesso `github.io` condividono la memoria del browser.
 - **Aspetto** (scheda Altro): sei temi, due colori personalizzabili (salvati sul dispositivo); icone SVG incorporate, senza librerie.
-- **Allega PDF** (finestra «Invia»): l'app crea il PDF di viaggio, elenco o orario e lo condivide come file (o lo scarica). I PDF ufficiali GTT e Cavourese sono incorporati in `pdf-ufficiali.js`; quando cambiano gli orari si rifà con `python strumenti/scarica_pdf_ufficiali.py`.
+- **Allega PDF** (finestra «Invia»): l'app crea il PDF di viaggio, elenco o orario e lo condivide come file (o lo scarica). I PDF ufficiali GTT e Cavourese sono incorporati in `pdf-ufficiali.js`; quando cambiano gli orari si rifà con `python strumenti/scarica_pdf_ufficiali.py` (serve `pip install pypdf`). Per gli orari scritti troppo piccoli (252, 253, 386, 1086, 1511) crea anche la versione «stampa grande», ritagliando e ingrandendo il PDF originale senza ricopiare gli orari.
 - **Scheda Orari**: orari ufficiali (PDF e tabelle dei vettori) di tutte le linee di Giaveno e dintorni, da aprire, salvare o inviare (anche più linee insieme). I collegamenti, gli avvisi, le corse sospese, le vacanze scolastiche e le linee con orario superato sono in `orari.js`: si modifica a mano.
 - **Controllo collegamenti**: l'automazione GitHub esegue `strumenti/controlla_orari_ufficiali.py` e apre una segnalazione se un orario non risponde più o ne compare uno nuovo.
 - **Linea 253**: orari dei PDF Cavourese del 26/10/2026 e del 09/12/2026. Per rifarli: `python strumenti/pdf253_a_json.py dati-253/linea253.json <pdf> <pdf>`; i dati entrano in `dati.js` al successivo aggiornamento dal feed GTT.
@@ -64,5 +64,4 @@ La cartella pulita contiene `index.html`, `dati.js`, `logo/`, `strumenti/`, `REA
 ## Licenza e dati
 Codice: licenza MIT (vedi `LICENSE`). Dati orari: © GTT S.p.A., usati secondo la [licenza GTT](https://www.gtt.to.it/gtt_gtfs_license.html): citare la fonte, niente uso commerciale senza autorizzazione.
 
-
-
+Nella finestra «Invia» la casella **Manda anche il PDF** (attiva di partenza) unisce il file al messaggio: con **Invia testo + PDF** dove il browser lo permette, altrimenti WhatsApp ed e-mail si aprono e il PDF finisce in Download da trascinare dentro.
