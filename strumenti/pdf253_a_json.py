@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """
-Legge il PDF ufficiale della linea 253 (Cavourese) e lo converte in linea253.json.
+Legge i PDF ufficiali della linea 253 (Cavourese) e li converte in linea253.json.
 Richiede:  pip install pypdf
 
 Uso:
-    python pdf253_a_json.py orario-253.pdf linea253.json
+    python pdf253_a_json.py linea253.json orario1.pdf [orario2.pdf ...]
 
-Come funziona: nel PDF ogni riga della tabella è un blocco di testo con dei "salti" tra una cella e
-l'altra. Dalla misura dei salti si ricava la posizione di ogni orario e quindi la sua colonna (corsa).
-Controllo automatico: lungo il percorso gli orari devono crescere; se no, lo script lo segnala.
+Come funziona: il testo viene estratto conservando l'impaginazione; ogni riga di fermata ha
+una cella per ogni corsa (un orario oppure «-»). Se il numero di celle non coincide con il
+numero di corse, o se gli orari di una corsa non sono plausibili, lo script lo segnala ed
+esce con errore senza scrivere il file.
+La data «in vigore dal» è letta dal PDF stesso.
 """
 import json
 import re
@@ -19,7 +21,7 @@ import pypdf
 FERMATE = [  # nome nel PDF -> nome mostrato nell'app (i nomi con (…) servono alla ricerca per località)
     ("Giaveno - Via Coazze 91 - Fermata GTT", "Giaveno (Via Coazze 91 - Fermata GTT)"),
     ("Giaveno - Via Coazze 23", "Giaveno (Via Coazze 23)"),
-    ("GIAVENO V.le R.ELENA", "Giaveno (V.le Regina Elena)"),
+    ("GIAVENO V.le R. ELENA", "Giaveno (V.le Regina Elena)"),
     ("GIAVENO Interscambio", "Giaveno (Interscambio)"),
     ("GIAVENO P.zza Rosaz", "Giaveno (P.zza Rosaz)"),
     ("AVIGLIANA P.zza Del Popolo", "Avigliana (P.zza Del Popolo)"),
@@ -41,149 +43,97 @@ FERMATE = [  # nome nel PDF -> nome mostrato nell'app (i nomi con (…) servono 
     ("COAZZE", "Coazze"),
     ("ROSTA", "Rosta"),
 ]
-SOGLIA_SALTO = 1000  # numeri del TJ più grandi di questo = salto tra celle (le correzioni di crenatura sono < 100)
+MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
+        "agosto", "settembre", "ottobre", "novembre", "dicembre"]
+ORA = re.compile(r"^\d{1,2}[.:;]?\d{2}$")
+
+
+def compatta(s):
+    return re.sub(r"\s+", "", s).upper()
 
 
 def minuti(t):
-    t = t.replace(".", ":")
-    if ":" not in t:  # es. 1425 -> 14:25 (refuso nel PDF)
-        t = t[:2] + ":" + t[2:]
-    h, m = t.split(":")
-    return int(h) * 60 + int(m)
+    cifre = re.sub(r"\D", "", t)  # accetta 7.20, 14;52, 1425
+    return int(cifre[:-2]) * 60 + int(cifre[-2:])
 
 
-def larghezza(tok, fs):
-    """Larghezza approssimata di un token (basta una stima: le colonne distano ~80 unità)."""
-    w = 0.0
-    for ch in tok:
-        w += 0.556 if ch.isalnum() else 0.28 if ch in ":.," else 0.34 if ch == "-" else 0.3
-    return w * fs
+def sigla_pulita(s):
+    """Uniforma maiuscole/minuscole: fer5a4 -> fer5A4, fer5-s -> fer5-S (fer6-s resta)."""
+    return s.replace("a4", "A4").replace("fer5-s", "fer5-S")
 
 
-def leggi_operazioni(pagina):
-    """Per ogni blocco di testo: (y, x_inizio, [(testo, centro_x), ...]) in unità del foglio."""
-    ultimo = [None]
-    ris = []
-
-    def prima(op, args, cm, tm):
-        if op in (b"TJ", b"Tj"):
-            ultimo[0] = (args, tm)
-
-    def testo(t, cm, tm, fd, fs):
-        if not t.strip() or not ultimo[0]:
-            return
-        args, tm0 = ultimo[0]
-        elementi = args[0] if isinstance(args[0], list) else [args[0]]
-        # gruppi di glifi separati da salti grandi
-        gruppi, gap_prima, gap = [], [], 0.0
-        corrente = False
-        for e in elementi:
-            if isinstance(e, (int, float)):
-                if abs(e) > SOGLIA_SALTO:
-                    if corrente:
-                        corrente = False
-                    gap += abs(e) / 1000.0 * fs
-            else:
-                if not corrente:
-                    gruppi.append(None)
-                    gap_prima.append(gap)
-                    gap = 0.0
-                    corrente = True
-        ris.append({"y": round(tm0[5], 1), "x": tm0[4], "fs": fs, "testo": t.strip(),
-                    "n_gruppi": len(gruppi), "gap": gap_prima})
-
-    pagina.extract_text(visitor_operand_before=prima, visitor_text=testo)
-    return ris
+def in_vigore_dal(testo, percorso):
+    m = re.search(r"in vigore dal\s+(\d{1,2})\s+(\w+)\s+(\d{4})", testo, re.I)
+    if not m or m.group(2).lower() not in MESI:
+        raise SystemExit(f"{percorso}: non trovo la data «in vigore dal»")
+    return f"{m.group(3)}{MESI.index(m.group(2).lower()) + 1:02d}{int(m.group(1)):02d}"
 
 
-def centri(op, etichetta_iniziale=0):
-    """Centri orizzontali dei token di un blocco. Se il numero di token non coincide, restituisce None."""
-    toks = op["testo"].split()
-    if etichetta_iniziale:  # 'CODICE CORSA' conta come un solo gruppo
-        toks = ["CODICE CORSA"] + toks[2:]
-    if len(toks) != op["n_gruppi"]:
-        return None
-    ris, c_prec, w_prec = [], None, 0
-    for tok, gap in zip(toks, op["gap"]):
-        w = larghezza(tok, op["fs"])
-        if c_prec is None:
-            c = op["x"] + w / 2
-        else:
-            c = c_prec + w_prec / 2 + gap + w / 2
-        ris.append((tok, c))
-        c_prec, w_prec = c, w
-    return ris
+def leggi_pdf(percorso, errori):
+    testo = "\n".join(p.extract_text(extraction_mode="layout") for p in pypdf.PdfReader(percorso).pages)
+    dal = in_vigore_dal(testo, percorso)
+    corse, blocco, direzione = [], [], None
+    for riga in testo.splitlines():
+        pulita = riga.strip()
+        if "ANDATA" in pulita:
+            direzione = "andata"
+        if "RITORNO" in pulita:
+            direzione = "ritorno"
+        if "CODICE CORSA" in pulita:
+            blocco = [{"codice": c, "dir": direzione, "freq": "", "da": dal, "fermate": []}
+                      for c in pulita.split("CODICE CORSA")[1].split()]
+            corse += blocco
+            continue
+        if not blocco:
+            continue
+        if "FREQUENZA" in pulita:
+            sigle = pulita.split("FREQUENZA")[1].split()
+            if len(sigle) != len(blocco):
+                errori.append(f"{percorso}: {len(sigle)} sigle per {len(blocco)} corse")
+            for c, s in zip(blocco, sigle):
+                c["freq"] = sigla_pulita(s)
+            continue
+        for nome_pdf, nome in FERMATE:
+            chiave = compatta(nome_pdf)
+            if not compatta(pulita).startswith(chiave):
+                continue
+            # celle = ciò che segue il nome della fermata
+            resto, i = pulita, 0
+            while compatta(resto[:i]) != chiave:
+                i += 1
+            celle = resto[i:].split()
+            if not celle:
+                break  # riga di solo titolo
+            if len(celle) != len(blocco) or not all(c == "-" or ORA.match(c) for c in celle):
+                errori.append(f"{percorso}: riga non leggibile «{pulita}»")
+                break
+            for c, cella in zip(blocco, celle):
+                if cella != "-":
+                    c["fermate"].append([nome, minuti(cella)])
+            break
+    return corse
 
 
 def main():
-    if len(sys.argv) != 3:
+    if len(sys.argv) < 3:
         print(__doc__)
         sys.exit(1)
-    risultato, avvisi = [], []
-    direzione = None
-    for pagina in pypdf.PdfReader(sys.argv[1]).pages:
-        ops = sorted(leggi_operazioni(pagina), key=lambda o: (o["y"], o["x"]))
-        blocchi = []
-        for o in ops:
-            t = o["testo"]
-            if t in ("ANDATA", "RITORNO"):
-                direzione = t.lower()
-            elif t.startswith("CODICE CORSA"):
-                cc = centri(o, etichetta_iniziale=1)
-                if cc is None:
-                    avvisi.append(f"intestazione non leggibile (y={o['y']})")
-                    continue
-                blocchi.append({"dir": direzione, "y": o["y"], "col": cc[1:], "righe": []})
-            elif blocchi and o["x"] > 250:
-                b = blocchi[-1]
-                if abs(o["y"] - b["y"]) < 1:
-                    continue
-                b.setdefault("celle", []).append(o)
-
-        for b in blocchi:
-            n = len(b["col"])
-            corse = [{"codice": c, "dir": b["dir"], "freq": [], "fermate": []} for c, _ in b["col"]]
-            xs = [x for _, x in b["col"]]
-            # nomi delle fermate (x piccola) per riga
-            nomi_riga = {}
-            for o in ops:
-                if o["x"] <= 250 and o["y"] > b["y"]:
-                    for pdf_nome, nome in FERMATE:
-                        if o["testo"].upper().startswith(pdf_nome.upper()):
-                            nomi_riga[o["y"]] = nome
-                            break
-            for o in b.get("celle", []):
-                cc = centri(o)
-                if cc is None:
-                    avvisi.append(f"riga y={o['y']} x={o['x']:.0f}: salti non coerenti col testo «{o['testo']}»")
-                    continue
-                # la prima riga sotto l'intestazione contiene le sigle di frequenza, la seconda eventuali note
-                dy = o["y"] - b["y"]
-                nome = nomi_riga.get(o["y"])
-                for tok, c in cc:
-                    if tok == "FREQUENZA":
-                        continue
-                    i = min(range(n), key=lambda k: abs(xs[k] - c))
-                    if abs(xs[i] - c) > 30:
-                        avvisi.append(f"«{tok}» (riga y={o['y']}): lontano dalla colonna {b['col'][i][0]}")
-                    if nome is None:
-                        if dy < 15:
-                            corse[i]["freq"].append(tok)
-                        elif dy < 34 and not re.match(r"\d", tok):
-                            corse[i]["freq"].append(tok)
-                    elif tok != "-":
-                        corse[i]["fermate"].append([nome, minuti(tok)])
-            risultato += corse
-
-    for c in risultato:
-        c["freq"] = " ".join(c["freq"])
+    corse, errori = [], []
+    for percorso in sys.argv[2:]:
+        corse += leggi_pdf(percorso, errori)
+    for c in corse:
         c["fermate"].sort(key=lambda f: f[1])  # l'ordine vero è quello del tempo
-        if len(c["fermate"]) < 2:
-            avvisi.append(f"{c['codice']}: meno di 2 fermate")
-    json.dump(risultato, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"{len(risultato)} corse scritte in {sys.argv[2]}")
-    for a in avvisi:
-        print("ATTENZIONE:", a)
+        orari = [f[1] for f in c["fermate"]]
+        if len(orari) < 2:
+            errori.append(f"corsa {c['codice']}: meno di 2 fermate")
+        elif orari[-1] - orari[0] > 100:
+            errori.append(f"corsa {c['codice']}: durata sospetta ({orari[-1] - orari[0]} minuti)")
+    if errori:
+        print("\n".join("ERRORE: " + e for e in errori))
+        sys.exit(1)
+    with open(sys.argv[1], "w", encoding="utf-8") as f:
+        json.dump(corse, f, ensure_ascii=False, indent=1)
+    print(f"{len(corse)} corse scritte in {sys.argv[1]}")
 
 
 if __name__ == "__main__":

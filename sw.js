@@ -8,10 +8,6 @@ const CACHE = 'giaveno-turismo-' + self.VERSIONE;
 const FILE = [
   "./",
   "LICENSE",
-  "brochure/giaveno-percorso-urbano.pdf",
-  "brochure/val-sangone-cartina.pdf",
-  "brochure/sentieri-resistenza-val-sangone.pdf",
-  "catalogo.js",
   "dati.js",
   "icone/icona-192.png",
   "icone/icona-512.png",
@@ -23,21 +19,8 @@ const FILE = [
   "logo/logo-256.webp",
   "logo/logo-96.webp",
   "manifest.webmanifest",
-  "mappa-253.js",
-  "materiali-sportello.js",
-  "percorso-253.js",
-  "notizie-sportello.js",
+  "orari.js",
   "pwa.js",
-  "sportello.css",
-  "sportello.js",
-  "vendor/leaflet/LICENSE",
-  "vendor/leaflet/images/layers-2x.png",
-  "vendor/leaflet/images/layers.png",
-  "vendor/leaflet/images/marker-icon-2x.png",
-  "vendor/leaflet/images/marker-icon.png",
-  "vendor/leaflet/images/marker-shadow.png",
-  "vendor/leaflet/leaflet.css",
-  "vendor/leaflet/leaflet.js",
   "versione.js"
 ];
 

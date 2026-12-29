@@ -7,8 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14213d">
 <title>Giaveno · Ufficio Turistico</title>
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="sportello.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="logo/icon-192.png">
@@ -18,7 +16,7 @@
 body{margin:0;font:17px/1.4 system-ui,Segoe UI,Roboto,sans-serif;background:var(--avorio);color:#1b1f2a}
 header{background:var(--blu);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header img{width:48px;height:48px;flex:none}
-header h1{margin:0;font-size:20px;flex:1;min-width:0;overflow-wrap:anywhere}
+header h1{margin:0;font-size:20px;flex:1}
 header h1 small{display:block;font-weight:400;font-size:13px;opacity:.8}
 #orologio{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;line-height:1.1}
 #orologio small{display:block;font-size:13px;font-weight:400;opacity:.85}
@@ -31,10 +29,9 @@ h2{font-size:19px;margin:18px 0 8px}
 .avviso{background:#fff4e5;border:1px solid #f3c88a;border-radius:var(--r);padding:10px 14px;margin:10px 0;font-size:15px}
 .avviso.err{background:#fde8e6;border-color:#f2a8a1;color:var(--err)}
 label{display:block;font-size:14px;color:var(--grigio);margin:8px 0 3px}
-input,select,textarea{width:100%;min-width:0;max-width:100%;font:inherit;padding:11px 12px;border:1px solid #c9c1ad;border-radius:10px;background:#fff;min-height:46px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #c9c1ad;border-radius:10px;background:#fff;min-height:46px}
 textarea{min-height:80px}
-.riga2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.riga2>*{min-width:0}
+.riga2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .riga3{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 button.b,a.b{font:inherit;font-weight:600;padding:11px 16px;border-radius:10px;border:1px solid var(--blu);background:var(--blu);color:#fff;cursor:pointer;min-height:46px}
 a.b{display:inline-flex;align-items:center;text-decoration:none}
@@ -48,7 +45,7 @@ button.b.pic{padding:6px 10px;min-height:36px;font-size:14px}
 ul.lista{list-style:none;margin:0;padding:0}
 .riga{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:10px 14px;margin:8px 0}
 .ora{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;min-width:78px;color:var(--blu)}
-.corpo{flex:1;min-width:0;overflow-wrap:anywhere}
+.corpo{flex:1;min-width:0}
 .sub{font-size:14px;color:var(--grigio)}
 .dx{text-align:right;font-size:14px;color:var(--ok);font-weight:600;white-space:nowrap}
 .linea{display:inline-block;background:var(--arancio);color:#fff;font-weight:700;border-radius:8px;padding:1px 9px;margin-right:6px;font-size:15px}
@@ -72,6 +69,12 @@ ul.lista{list-style:none;margin:0;padding:0}
 .checks input{width:auto;min-height:0}
 footer{text-align:center;color:var(--grigio);font-size:13px;padding:18px 10px 30px}
 .solo-stampa{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips button{font:inherit;font-weight:600;border:1px solid var(--blu);background:#fff;color:var(--blu);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer}
+.lin h3{margin:0 0 2px;font-size:17px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lin h3 input{width:22px;height:22px;min-height:0;flex:none}
+.tag.rossa{border-color:var(--err);color:var(--err);font-weight:700}
+.riga.sospesa .ora,.riga.sospesa strong{text-decoration:line-through;color:var(--grigio)}
 .riga.apri{cursor:pointer}
 .riga.apri:hover,.riga.apri:focus-visible{border-color:var(--arancio);box-shadow:0 0 0 2px rgba(231,111,42,.25);outline:none}
 .vai{display:block;color:var(--blu2);font-weight:600;font-size:13px;margin-top:2px}
@@ -85,7 +88,7 @@ footer{text-align:center;color:var(--grigio);font-size:13px;padding:18px 10px 30
 .fermate li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--linea);font-size:15px;cursor:pointer}
 .fermate li:last-child{border-bottom:0}
 .fermate li .o{font-weight:700;font-variant-numeric:tabular-nums;min-width:46px;color:var(--blu)}
-.fermate li .n{flex:1;min-width:0;overflow-wrap:anywhere}
+.fermate li .n{flex:1}
 .fermate li.loc .n{font-weight:700}
 .fermate li.fuori{color:var(--grigio)}
 .fermate li.imb{background:#e8f5ee}
@@ -107,19 +110,7 @@ footer{text-align:center;color:var(--grigio);font-size:13px;padding:18px 10px 30
 .mp-msg.scelta{background:#fff4e5;border-color:#f3c88a;font-weight:600}
 @media (max-width:900px){.pag-corpo{grid-template-columns:1fr}.mappa{height:380px}}
 @media print{.modale{position:static;background:none;padding:0;overflow:visible}.pagina{box-shadow:none;max-width:none;background:#fff}.pag-corpo{grid-template-columns:1fr 1.2fr}.fermate{max-height:none;overflow:visible}.mp-ctrl,.mp-msg,.vai,.pag-testa .noprint{display:none!important}body.apri-dett>*:not(.modale){display:none!important}.fermate li{break-inside:avoid}}
-@media (max-width:560px){
-  .ora{font-size:24px;min-width:66px}
-  .riga2{grid-template-columns:minmax(0,1fr)}
-  .riga{display:grid;grid-template-columns:66px minmax(0,1fr);gap:6px 10px;align-items:start}
-  .riga .dx{grid-column:2;min-width:0;white-space:normal;text-align:left}
-  .pag-testa{flex-wrap:wrap}
-  .pag-testa .tt{flex-basis:100%;overflow-wrap:anywhere}
-  .pag-testa button.b{padding:8px;font-size:14px}
-  .pag-corpo{grid-template-columns:minmax(0,1fr);padding:12px}
-  .fermate li{flex-wrap:wrap}
-  .fermate li .n{flex-basis:calc(100% - 60px)}
-  .fermate li .e,.fermate li button{margin-left:56px;white-space:normal}
-}
+@media (max-width:560px){.ora{font-size:24px;min-width:66px}.riga2{grid-template-columns:1fr}}
 @media print{
   header,nav,.noprint,footer,.avviso{display:none!important}
   body{background:#fff;font-size:14px}
@@ -127,6 +118,18 @@ footer{text-align:center;color:var(--grigio);font-size:13px;padding:18px 10px 30
   .riga{break-inside:avoid;border:0;border-bottom:1px solid #999;border-radius:0;padding:5px 0;margin:0}
   main{padding:0}
 }
+.viaggio{list-style:none;background:#fff;border:2px solid var(--blu2);border-radius:var(--r);padding:8px 10px;margin:10px 0}
+.viaggio>.tit{font-weight:700;padding:2px 4px}
+.scambia{display:flex;gap:8px;align-items:flex-end}
+.scambia>div{flex:1;min-width:0}
+.tabo{border-collapse:collapse;margin:6px 0 14px;font-size:13px;font-variant-numeric:tabular-nums}
+.tabo th,.tabo td{border:1px solid #999;padding:2px 6px;text-align:center;white-space:nowrap}
+.tabo th:first-child,.tabo td:first-child{text-align:left;white-space:normal;min-width:170px}
+.scorri{overflow-x:auto}
+.foglio{padding:14px 18px 18px;background:#fff;border-radius:0 0 16px 16px}
+.foglio h3{margin:12px 0 4px;font-size:16px}
+.pw{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+@media print{.foglio{padding:0}.scorri{overflow:visible}.tabo{font-size:11px;break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -136,8 +139,9 @@ footer{text-align:center;color:var(--grigio);font-size:13px;padding:18px 10px 30
   <div id="orologio"></div>
 </header>
 <nav id="tabs">
-  <button data-tab="oggi">Sportello</button>
+  <button data-tab="oggi">Oggi</button>
   <button data-tab="bus">Bus</button>
+  <button data-tab="orari">Orari</button>
   <button data-tab="eventi">Eventi</button>
   <button data-tab="altro">Altro</button>
 </nav>
@@ -145,13 +149,7 @@ footer{text-align:center;color:var(--grigio);font-size:13px;padding:18px 10px 30
 <footer><img src="logo/logo-96.webp" width="32" height="32" alt="" style="vertical-align:middle;margin-right:6px">by Lollo ®2026 · v<span class="num-versione">dev</span> · Orari bus: GTT S.p.A. e Cavourese S.p.A. · <a href="https://www.gtt.to.it/gtt_gtfs_license.html">licenza dati</a></footer>
 
 <script src="dati.js"></script>
-<script src="vendor/leaflet/leaflet.js"></script>
-<script src="notizie-sportello.js"></script>
-<script src="materiali-sportello.js"></script>
-<script src="mappa-253.js"></script>
-<script src="percorso-253.js"></script>
-<script src="catalogo.js"></script>
-<script src="sportello.js"></script>
+<script src="orari.js"></script>
 <script>
 'use strict';
 /* ====== utilità ====== */
@@ -198,19 +196,20 @@ function festivo(d){
   return p.getMonth()===d.getMonth()&&p.getDate()===d.getDate();
 }
 /* corse con giorni propri (linee non GTT, es. 253): c.g = giorni lun..dom, c.t = tipo (fer, fest, gior) */
-const PAUSE_CAVOURESE_253 = [['20261207','20261208'],['20261223','20270106'],
-  ['20270206','20270210'],['20270325','20270330'],['20270501','20270501'],['20270602','20270602']];
+const ORARI=window.ORARI||{linee:[],avvisi:[],sospese:[],vacanze_scuola:[],superato:{},uffici:{}};
+const scuoleChiuse=d=>ORARI.vacanze_scuola.some(([a,b])=>iso(d)>=a&&iso(d)<=b);
+/* vero se il vettore ha pubblicato un orario più nuovo di quello usato nell'app per quella linea */
+const superata=l=>!!(ORARI.superato[l]&&D.extra&&D.extra[l]&&D.extra[l].valido_da<ORARI.superato[l]);
+function sospesa(c,d){
+  return ORARI.sospese.some(s=>s.linea===c.l&&s.date.includes(iso(d))&&s.ora===c.f[0][1]&&nomeF(c.f[0][0]).startsWith(s.da));
+}
 function corsaAttiva(c,d){
-  if(c.vett==='Cavourese'&&c.l==='253'&&c.freq){
-    const k=ymd(d), sigla=c.freq, agosto=d.getMonth()===7;
-    const scolastico=k>='20260914'&&k<='20270610'&&!PAUSE_CAVOURESE_253.some(([a,b])=>k>=a&&k<=b);
-    if(sigla.startsWith('scol')&&!scolastico)return false;
-    if(['fer5-SA4','fer5-S','fer6-s'].includes(sigla)&&scolastico)return false;
-    if(agosto&&['fer5-A4','fer5-SA4','fer6-A4'].includes(sigla))return false;
-    if(!agosto&&['fer5A4','saba'].includes(sigla))return false;
-  }
   if(!c.g)return attivo(c.s,d);
   if(c.da&&ymd(d)<c.da)return false;
+  const sigla=(c.nota||'').split(':')[0];
+  if(/^scol/.test(sigla)&&scuoleChiuse(d))return false;
+  if(/-s(a4)?$/i.test(sigla)&&!scuoleChiuse(d))return false;   /* solo quando le scuole sono chiuse */
+  if((sigla==='fer5A4'||sigla==='saba')&&d.getMonth()!==7)return false;   /* solo ad agosto */
   if(c.t==='gior')return true;
   if(c.t==='fest')return wd(d)===6||festivo(d);
   return !!c.g[wd(d)]&&!festivo(d);
@@ -230,7 +229,6 @@ function cerca(d,daMin,q,dir,fermata){
     const f=c.f;
     if(dir==='da'){
       let i=c.b;
-      if(!fermata&&c.vett==='Cavourese'&&c.l==='253'){const primo=f.findIndex((x,k)=>k<f.length-1&&LOC.has(x[0])&&x[1]>=daMin);if(primo>=0)i=primo;}
       if(fermata){i=-1;f.forEach((x,k)=>{if(LOC.has(x[0])&&nomeF(x[0])===fermata)i=k;});}
       if(i<0||i>=f.length-1)continue;
       if(f[i][1]<daMin)continue;
@@ -238,13 +236,13 @@ function cerca(d,daMin,q,dir,fermata){
       if(!nq)j=f.length-1; else for(let k=i+1;k<f.length;k++){if(combacia(f[k][0])){j=k;break;}}
       if(j<0)continue;
       const u=f.length-1;
-      out.push({ora:f[i][1],arr:f[j][1],dest:nomeF(f[j][0]),linea:c.l,fermata:nomeF(f[i][0]),dur:f[j][1]-f[i][1],cap:j<u?{n:nomeF(f[u][0]),o:f[u][1]}:null,vett:c.vett,nota:c.nota,ci:c.ci,bi:i,di:j,g:iso(d)});
+      out.push({ora:f[i][1],arr:f[j][1],dest:nomeF(f[j][0]),linea:c.l,fermata:nomeF(f[i][0]),dur:f[j][1]-f[i][1],cap:j<u?{n:nomeF(f[u][0]),o:f[u][1]}:null,vett:c.vett,nota:c.nota,ci:c.ci,bi:i,di:j,g:iso(d),sosp:sospesa(c,d)});
     }else{
       const a=c.a; if(a<=0)continue;
       let i=-1;
       if(!nq)i=0; else for(let k=0;k<a;k++){if(combacia(f[k][0])){i=k;break;}}
       if(i<0||f[i][1]<daMin)continue;
-      out.push({ora:f[i][1],arr:f[a][1],dest:nomeF(f[i][0]),linea:c.l,fermata:nomeF(f[a][0]),dur:f[a][1]-f[i][1],vett:c.vett,nota:c.nota,ci:c.ci,bi:i,di:a,g:iso(d)});
+      out.push({ora:f[i][1],arr:f[a][1],dest:nomeF(f[i][0]),linea:c.l,fermata:nomeF(f[a][0]),dur:f[a][1]-f[i][1],vett:c.vett,nota:c.nota,ci:c.ci,bi:i,di:a,g:iso(d),sosp:sospesa(c,d)});
     }
   }
   for(const m of manuali){
@@ -252,19 +250,85 @@ function cerca(d,daMin,q,dir,fermata){
     if(nq&&!norm(m.luogo).includes(nq))continue;
     for(const o of m.orari){if(o>=daMin)out.push({ora:o,arr:null,dest:m.luogo,linea:m.linea,manuale:true,nota:m.nota});}
   }
-  const viste253=new Set();
-  return out.filter(r=>{
-    if(r.linea!=='253'||r.vett!=='Cavourese')return true;
-    const k=JSON.stringify(CORSE[r.ci].f);
-    if(viste253.has(k))return false;
-    viste253.add(k); return true;
-  }).sort((x,y)=>x.ora-y.ora);
+  return out.sort((x,y)=>x.ora-y.ora);
 }
 
 /* ====== stato ====== */
 const oggiD=()=>new Date();
-const st={tab:'oggi',fermata:'',bus:{q:'',dir:'da',data:iso(oggiD()),ora:null},mese:{y:oggiD().getFullYear(),m:oggiD().getMonth()},sel:iso(oggiD()),formE:null,formM:null,msg:''};
+const st={tab:'oggi',fermata:'',bus:{da:'Giaveno',a:'',data:iso(oggiD()),ora:null,cambi:true},oc:{l:'',data:iso(oggiD())},mese:{y:oggiD().getFullYear(),m:oggiD().getMonth()},sel:iso(oggiD()),formE:null,formM:null,msg:'',giorno:iso(oggiD()),scelte:new Set()};
 const $v=document.getElementById('vista');
+
+/* ====== ricerca da… a… (dirette e con un cambio) ====== */
+const pulito=id=>nomeF(id).replace(' · capolinea','');
+/* traduce il testo scritto in un controllo sulle fermate; null = qualsiasi */
+function lato(q){
+  const n=norm(q);if(!n)return null;
+  if(n==='giaveno')return id=>LOC.has(id);
+  if(Object.keys(D.fermate).some(id=>norm(pulito(id))===n))return id=>norm(pulito(id))===n;
+  if(LOCALITA.some(l=>norm(l).includes(n)))return id=>localitaDi(id).includes(n);
+  return id=>norm(nomeF(id)).includes(n);
+}
+/* salita e discesa su una corsa: la prima discesa utile e l'ultima salita prima di quella */
+function tratta(c,A,B){
+  const f=c.f,u=f.length-1;
+  for(let j=1;j<=u;j++){
+    if(B?!B(f[j][0]):j!==u)continue;
+    for(let i=j-1;i>=0;i--){if(A?A(f[i][0]):i===0)return [i,j];}
+  }
+  return null;
+}
+function rigaCorsa(c,i,j,d){
+  const f=c.f,u=f.length-1;
+  return {ora:f[i][1],arr:f[j][1],dest:nomeF(f[j][0]),linea:c.l,fermata:nomeF(f[i][0]),dur:f[j][1]-f[i][1],cap:j<u?{n:nomeF(f[u][0]),o:f[u][1]}:null,vett:c.vett,nota:c.nota,ci:c.ci,bi:i,di:j,g:iso(d),sosp:sospesa(c,d)};
+}
+/* minuti minimi per il cambio tra due fermate, o null se sono troppo lontane (oltre 250 m) */
+function cambio(x,y){
+  if(x===y||norm(pulito(x))===norm(pulito(y)))return 5;
+  const a=posF(x),b=posF(y);if(!a||!b)return null;
+  return Math.hypot((a[0]-b[0])*111000,(a[1]-b[1])*78000)<=250?8:null;
+}
+function viaggi(d,daMin,qDa,qA,conCambi){
+  if(!norm(qDa)&&!norm(qA))qDa='Giaveno';
+  const A=lato(qDa),B=lato(qA),attive=CORSE.filter(c=>corsaAttiva(c,d)),dirette=[],prime=[],seconde=[];
+  for(const c of attive){
+    const x=tratta(c,A,B);
+    if(x){if(c.f[x[0]][1]>=daMin)dirette.push(rigaCorsa(c,x[0],x[1],d));continue;}
+    if(!conCambi||!A||!B||sospesa(c,d))continue;
+    const j=c.f.findIndex((s,k)=>k>0&&B(s[0]));
+    if(j>0)seconde.push({c,j});
+    let i=-1;c.f.forEach((s,k)=>{if(A(s[0])&&k<c.f.length-1&&s[1]>=daMin)i=k;});
+    if(i>=0&&j<0)prime.push({c,i});
+  }
+  const cache=new Map(),vicine=(x,y)=>{const k=x+'|'+y;if(!cache.has(k))cache.set(k,cambio(x,y));return cache.get(k);};
+  const conCambio=[];
+  for(const {c,i} of prime){
+    let meglio=null;
+    for(let k=i+1;k<c.f.length;k++){
+      const [x,oa]=c.f[k];
+      for(const s of seconde){
+        if(s.c===c||s.c.f[s.j][1]<oa)continue;
+        for(let m=0;m<s.j;m++){
+          const [y,op]=s.c.f[m],attesa=op-oa;
+          if(attesa<0||attesa>90)continue;
+          const min=vicine(x,y);if(min==null||attesa<min)continue;
+          const arr=s.c.f[s.j][1];
+          if(!meglio||arr<meglio.arr||(arr===meglio.arr&&attesa>meglio.attesa))meglio={ora:c.f[i][1],arr,attesa,c1:c,i,k,c2:s.c,m,j:s.j};
+        }
+      }
+    }
+    if(meglio)conCambio.push({ora:meglio.ora,arr:meglio.arr,attesa:meglio.attesa,legs:[rigaCorsa(meglio.c1,meglio.i,meglio.k,d),rigaCorsa(meglio.c2,meglio.m,meglio.j,d)]});
+  }
+  /* un viaggio con cambio si mostra solo se nessun altro parte dopo (o insieme) e arriva prima (o insieme) */
+  const tutti=dirette.filter(r=>!r.sosp).concat(conCambio);
+  const utili=conCambio.filter((v,n)=>!tutti.some(o=>o!==v&&o.ora>=v.ora&&o.arr<=v.arr&&(o.ora>v.ora||o.arr<v.arr||!o.legs||conCambio.indexOf(o)<n)));
+  const nd=norm(qDa),na=norm(qA),manuali=[];
+  if(nd==='giaveno')manuali.push(...cerca(d,daMin,qA,'da','').filter(r=>r.manuale));
+  else if(na==='giaveno')manuali.push(...cerca(d,daMin,qDa,'verso','').filter(r=>r.manuale));
+  return dirette.concat(utili,manuali).sort((x,y)=>x.ora-y.ora||x.arr-y.arr);
+}
+const titoloViaggio=()=>{const b=st.bus,x=b.da.trim(),y=b.a.trim();return 'Da '+(x||(y?'qualsiasi fermata':'Giaveno'))+(y?' a '+y:'');};
+let VIAGGI=[];
+const minutiOra=s=>{const [h,m]=String(s||'0:0').split(':').map(Number);return (h||0)*60+(m||0);};
 
 /* ====== viste ====== */
 function bannerFeed(){
@@ -275,26 +339,61 @@ function bannerFeed(){
 }
 const fmtYmd=s=>s.slice(6)+'/'+s.slice(4,6)+'/'+s.slice(0,4);
 
+function avvisiVettori(){
+  const k=iso(oggiD());
+  let h=ORARI.avvisi.filter(a=>k>=a.dal&&k<=a.al).map(a=>'<div class="avviso">⚠ '+esc(a.testo)+'</div>').join('');
+  Object.keys(ORARI.superato).filter(superata).forEach(l=>{
+    h+='<div class="avviso err noprint"><b>Linea '+esc(l)+': gli orari nella ricerca sono vecchi</b> (dal '+fmtYmd(D.extra[l].valido_da.replace(/-/g,''))+'). Il vettore ne ha pubblicati di nuovi dal '+fmtYmd(ORARI.superato[l].replace(/-/g,''))+': al cliente dai il PDF ufficiale. <button type="button" class="b sec pic" data-act="vai" data-v="orari">Apri gli orari ufficiali</button></div>';
+  });
+  return h;
+}
+
 function riga(r,tra){
   let sub=r.manuale?('Orario inserito a mano'+(r.nota?' · '+esc(r.nota):'')):('da '+esc(r.fermata));
   if(r.arr!=null&&!r.manuale)sub+=' · arrivo '+hhmm(r.arr)+' ('+r.dur+' min)';
   if(r.cap)sub+=' · il bus prosegue fino a '+esc(r.cap.n.replace(' · capolinea',''))+' ('+hhmm(r.cap.o)+')';
   if(r.nota&&!r.manuale)sub+=' · <em>'+esc(r.nota)+'</em>';
   const ap=r.ci!=null&&!r.manuale;
-  return '<li class="riga'+(ap?' apri" tabindex="0" role="button" aria-label="Percorso e mappa della corsa delle '+hhmm(r.ora)+'" data-ci="'+r.ci+'" data-bi="'+r.bi+'" data-di="'+r.di+'" data-g="'+r.g+'">':'">')+'<div class="ora">'+hhmm(r.ora)+'</div><div class="corpo"><div><span class="linea">'+esc(r.linea)+'</span><strong>'+esc(r.dest)+'</strong>'+(r.manuale?'<span class="tag">manuale</span>':'')+(r.vett?'<span class="tag">'+esc(r.vett)+'</span>':'')+'</div><div class="sub">'+sub+'</div></div>'+((tra!=null||ap)?'<div class="dx">'+(tra!=null?(tra<=0?'ora':'tra '+tra+' min'):'')+(ap?'<span class="vai">Percorso e mappa ›</span>':'')+'</div>':'')+'</li>';
+  return '<li class="riga'+(r.sosp?' sospesa':'')+(ap?' apri" tabindex="0" role="button" aria-label="Percorso e mappa della corsa delle '+hhmm(r.ora)+'" data-ci="'+r.ci+'" data-bi="'+r.bi+'" data-di="'+r.di+'" data-g="'+r.g+'">':'">')+'<div class="ora">'+hhmm(r.ora)+'</div><div class="corpo"><div><span class="linea">'+esc(r.linea)+'</span><strong>'+esc(r.dest)+'</strong>'+(r.manuale?'<span class="tag">manuale</span>':'')+(r.vett?'<span class="tag">'+esc(r.vett)+'</span>':'')+(r.sosp?'<span class="tag rossa">SOSPESA</span>':'')+(!r.manuale&&superata(r.linea)?'<span class="tag rossa">orario da verificare</span>':'')+'</div><div class="sub">'+sub+'</div></div>'+((tra!=null||ap)?'<div class="dx">'+(tra!=null&&!r.sosp?(tra<=0?'ora':'tra '+tra+' min'):'')+(ap?'<span class="vai">Percorso e mappa ›</span>':'')+'</div>':'')+'</li>';
+}
+
+const METE=['Torino','Orbassano','Avigliana','Trana','Rivoli','Coazze'].filter(m=>LOCALITA.some(l=>norm(l).startsWith(norm(m))));
+/* se la data scelta è passata (app rimasta aperta da ieri) torna a oggi */
+function dataFresca(){
+  const k=iso(oggiD());
+  if(st.giorno!==k){st.giorno=k;st.bus.data=k;st.bus.ora=null;st.sel=k;st.mese={y:oggiD().getFullYear(),m:oggiD().getMonth()};}
+}
+function vai(tab){if(tab!=='cassa')bloccaCassa();chiudiFoglio();st.tab=tab;st.formE=st.formM=null;st.msg='';dataFresca();render();window.scrollTo(0,0);}
+
+/* --- orari ufficiali --- */
+function vOrari(){
+  const fuori='target="_blank" rel="noopener noreferrer"';
+  return '<h2>Orario completo da stampare o inviare</h2><div class="card"><div class="riga2"><div><label for="oc_l">Linea</label><select id="oc_l"><option value="">Tutte le linee</option>'+[...new Set(CORSE.map(c=>c.l))].sort().map(l=>'<option'+(st.oc.l===l?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select></div><div><label for="oc_d">Giorno</label><input type="date" id="oc_d" value="'+esc(st.oc.data)+'"></div></div><div class="riga3"><button class="b arancio" data-act="orarioCompleto">Apri l\'orario completo</button></div><div class="sub">Tabella con tutte le fermate: la stampi (o salvi in PDF), la invii come testo o la scarichi come file da allegare.</div></div><h2>Orari ufficiali dei vettori</h2><div class="card"><div>«Scarica PDF» apre l\'orario ufficiale: dal browser lo salvi o lo stampi. «Invia» manda al cliente il collegamento.</div><div class="sub">Per più linee insieme, spunta le caselle e premi «Invia le linee scelte». Collegamenti controllati il '+fmtYmd(String(ORARI.controllato||'').replace(/-/g,''))+' · <a href="'+esc(ORARI.elenco_cavourese)+'" '+fuori+'>cerca orari più nuovi sul sito Cavourese</a></div><div class="riga3"><button class="b arancio" data-act="inviaScelte">✉ Invia le linee scelte</button></div><div id="msgorari" class="sub" aria-live="polite"></div></div>'+
+   ORARI.linee.map((l,i)=>'<div class="ev lin"><h3><input type="checkbox" class="sc" data-i="'+i+'" aria-label="Scegli la linea '+esc(l.linea)+'"'+(st.scelte.has(i)?' checked':'')+'><span class="linea">'+esc(l.linea)+'</span>'+esc(l.titolo)+'</h3><div class="sub">'+esc(l.vettore)+' · '+esc(l.validita)+(l.inapp?(superata(l.linea)?' · <b style="color:var(--err)">ricerca nell\'app non aggiornata</b>':' · cercabile nella scheda Bus'):' · solo PDF, non nella ricerca Bus')+(l.nota?' · '+esc(l.nota):'')+'</div><div class="riga3">'+l.link.map(([t,u],n)=>'<a class="b '+(n?'sec ':'')+'pic" style="min-height:40px" href="'+esc(u)+'" '+fuori+'>'+(n?'':'⬇ ')+esc(t)+'</a>').join('')+'<button class="b sec pic" style="min-height:40px" data-act="inviaLinea" data-v="'+i+'">✉ Invia</button></div></div>').join('')+
+   Object.entries(ORARI.uffici).map(([n,t])=>'<div class="sub"><b>'+esc(n)+'</b>: '+esc(t)+'</div>').join('');
+}
+function inviaLinee(indici){
+  const l=indici.map(i=>ORARI.linee[i]).filter(Boolean);
+  const testo=l.map(x=>'Linea '+x.linea+' · '+x.titolo+' ('+x.vettore+', '+x.validita+')\n'+x.link[0][1]).join('\n\n');
+  apriInvia('Orari bus ufficiali','Orari bus ufficiali\n\n'+testo+'\n\nUfficio turistico di Giaveno');
+}
+function inviaEventi(){
+  const oggi=iso(oggiD()),l=eventi().filter(e=>(e.fine||e.data)>=oggi).slice(0,8);
+  if(!l.length){alert('Non ci sono eventi in programma da inviare.');return;}
+  apriInvia('Eventi a Giaveno','Eventi a Giaveno\n\n'+l.map(e=>dataBreve(e.data)+(e.fine&&e.fine!==e.data?' → '+dataBreve(e.fine):'')+(e.ora?' ore '+e.ora:'')+' · '+e.titolo+(e.luogo?' ('+e.luogo+')':'')+(e.note?'\n'+e.note:'')).join('\n\n')+'\n\nUfficio turistico di Giaveno');
 }
 
 function vOggi(){
   const n=oggiD(),da=n.getHours()*60+n.getMinutes();
-  let a=cerca(n,da,'','da',st.fermata).map(r=>Object.assign({},r,{giorno:0}));
-  if(a.length<12){const d2=new Date(n);d2.setDate(d2.getDate()+1);a=a.concat(cerca(d2,0,'','da',st.fermata).map(r=>Object.assign({},r,{giorno:1})));}
+  let a=cerca(n,da,'','da',st.fermata).map(r=>Object.assign({g:0},r));
+  if(a.length<12){const d2=new Date(n);d2.setDate(d2.getDate()+1);a=a.concat(cerca(d2,0,'','da',st.fermata).map(r=>Object.assign({g:1},r)));}
   a=a.slice(0,12);
-  let h=gvSportello()+bannerFeed()+'<h2>Prossime partenze da Giaveno</h2>';
+  let h=bannerFeed()+avvisiVettori()+'<h2>Dove deve andare il cliente?</h2><div class="chips">'+METE.map(m=>'<button type="button" data-act="meta" data-v="'+m+'">'+m+'</button>').join('')+'<button type="button" data-act="verso">Arrivi a Giaveno</button><button type="button" data-act="vai" data-v="orari">Orari da scaricare</button></div><h2>Prossime partenze da Giaveno</h2>';
   h+='<label for="fer">Fermata</label><select id="fer"><option value="">Tutte le fermate di Giaveno</option>'+FERMATE_GIAVENO.map(f=>'<option'+(f===st.fermata?' selected':'')+'>'+esc(f)+'</option>').join('')+'</select>';
   if(!a.length)h+='<div class="vuoto">Nessuna partenza trovata.</div>';
   let ult=-1;h+='<ul class="lista">';
-  a.forEach(r=>{if(r.giorno!==ult){ult=r.giorno;if(r.giorno===1)h+='</ul><div class="dom">Domani</div><ul class="lista">';}
-    h+=riga(r,r.giorno===0?r.ora-da:null);});
+  a.forEach(r=>{if(r.g!==ult){ult=r.g;if(r.g===1)h+='</ul><div class="dom">Domani</div><ul class="lista">';}
+    h+=riga(r,r.g===0?r.ora-da:null);});
   h+='</ul>';
   const ev=eventiGiorno(iso(n));
   h+='<h2>Eventi di oggi</h2>'+(ev.length?ev.map(htmlEvento).join(''):'<div class="vuoto">Nessun evento in calendario per oggi.</div>');
@@ -303,41 +402,42 @@ function vOggi(){
 
 function vBus(){
   const b=st.bus;if(!b.ora){const n=oggiD();b.ora=pad(n.getHours())+':'+pad(n.getMinutes());}
-  return bannerFeed()+'<div class="avviso">Linea 253 Cavourese: <a href="https://cavourese.it/it/tpl/orari-e-linee-tpl" target="_blank" rel="noopener noreferrer">orari ufficiali</a> e <a href="https://cavourese.it/it/tpl/avvisi-e-stati-linee/intera-rete-urbana-ed-extraurbana-avvio-esercizio-scolastico-da-lunedi-14-settembre-2026" target="_blank" rel="noopener noreferrer">calendario scolastico</a>. Per agosto e il prossimo anno scolastico verifica col vettore.</div><h2>Cerca un orario</h2><div class="card noprint">'+
-   '<div class="seg"><button data-act="dir" data-v="da" class="'+(b.dir==='da'?'on':'')+'">Da Giaveno</button><button data-act="dir" data-v="verso" class="'+(b.dir==='verso'?'on':'')+'">Verso Giaveno</button></div>'+
-   '<label for="q">'+(b.dir==='da'?'Destinazione':'Provenienza')+' (es. Torino, Orbassano, Trana)</label>'+
-   '<input id="q" list="loc" autocomplete="off" value="'+esc(b.q)+'" placeholder="Scrivi il nome del luogo"><datalist id="loc">'+LOCALITA.map(l=>'<option value="'+esc(l)+'">').join('')+'</datalist>'+
+  const luoghi=['Giaveno',...LOCALITA,...new Set(Object.keys(D.fermate).map(pulito))].sort((x,y)=>x.localeCompare(y,'it'));
+  return bannerFeed()+avvisiVettori()+'<h2>Cerca un viaggio</h2><div class="card noprint">'+
+   '<div class="scambia"><div><label for="da">Da (partenza)</label><input id="da" list="loc" autocomplete="off" value="'+esc(b.da)+'" placeholder="Qualsiasi fermata"></div><button class="b sec" data-act="scambia" title="Inverti partenza e arrivo" aria-label="Inverti partenza e arrivo">⇄</button><div><label for="a">A (arrivo)</label><input id="a" list="loc" autocomplete="off" value="'+esc(b.a)+'" placeholder="Es. Torino"></div></div><datalist id="loc">'+[...new Set(luoghi)].map(l=>'<option value="'+esc(l)+'">').join('')+'</datalist>'+
    '<div class="riga2"><div><label for="dt">Giorno</label><input type="date" id="dt" value="'+esc(b.data)+'"></div><div><label for="or">Dalle ore</label><input type="time" id="or" value="'+esc(b.ora)+'"></div></div>'+
-   '<div class="riga3"><button class="b sec" data-act="adesso">Adesso</button><button class="b sec" data-act="domani">Domani mattina</button><button class="b arancio" data-act="stampa">Stampa foglietto</button><button class="b sec" data-act="invia">✉ Invia</button></div></div>'+
+   '<div class="checks" style="margin-top:8px"><label><input type="checkbox" id="cambi"'+(b.cambi?' checked':'')+'>Cerca anche con un cambio</label></div>'+
+   '<div class="riga3"><button class="b sec" data-act="adesso">Adesso</button><button class="b sec" data-act="domani">Domani mattina</button><button class="b arancio" data-act="stampa">Stampa elenco</button><button class="b sec" data-act="invia">✉ Invia elenco</button><button class="b sec" data-act="vai" data-v="orari">Orario completo</button></div><div class="sub">La ricerca usa le corse che passano da Giaveno. Tocca una corsa per stampare o inviare il percorso.</div></div>'+
    '<div id="risultati"></div>';
 }
+function htmlViaggio(v,n){
+  const [p,s]=v.legs;
+  return '<li class="viaggio"><div class="tit">'+hhmm(v.ora)+' → '+hhmm(v.arr)+' ('+(v.arr-v.ora)+' min) · cambio a '+esc(p.dest.replace(' · capolinea',''))+', attesa '+v.attesa+' min</div><ul class="lista">'+riga(p,null)+riga(s,null)+'</ul><div class="riga3 noprint"><button class="b sec pic" data-act="viaggio" data-v="'+n+'">🖨 ✉ Stampa o invia il viaggio</button></div></li>';
+}
 function risultatiBus(){
-  const b=st.bus,d=daIso(b.data),[hh,mm]=b.ora.split(':').map(Number),da=(hh||0)*60+(mm||0);
-  const q=b.q.trim();
-  const a=cerca(d,da,q,b.dir,'');
-  const tit=(b.dir==='da'?'Da Giaveno'+(q?' a '+q:''):(q?'Da '+q+' a':'Verso')+' Giaveno');
+  const b=st.bus,d=daIso(b.data),a=viaggi(d,minutiOra(b.ora),b.da,b.a,b.cambi),tit=titoloViaggio();
+  VIAGGI=a;
   let h='<div class="solo-stampa"><h2>'+esc(tit)+'</h2><div>'+dataLunga(d)+' · dalle '+esc(b.ora)+'</div><div class="sub">Orari GTT (feed '+fmtYmd(D.feed.da)+'–'+fmtYmd(D.feed.a)+'). Verificare sempre con il vettore.</div></div>';
   h+='<h2 class="noprint">'+esc(tit)+' · '+dataBreve(b.data)+'</h2>';
-  h+=a.length?'<ul class="lista">'+a.map(r=>riga(r,null)).join('')+'</ul>':'<div class="vuoto">Nessuna corsa trovata'+(q?' per «'+esc(q)+'»':'')+' in questo giorno dopo le '+esc(b.ora)+'.<br>Prova un altro orario o giorno, oppure controlla l\'ortografia. Le linee non GTT si aggiungono in «Altro».</div>';
-  h+=cardOnline(q,b.dir);
+  h+=a.length?'<ul class="lista">'+a.map((r,n)=>r.legs?htmlViaggio(r,n):riga(r,null)).join('')+'</ul>':'<div class="vuoto">Nessuna corsa trovata in questo giorno dopo le '+esc(b.ora)+'.<br>Prova un altro orario o giorno, oppure controlla l\'ortografia.</div>';
+  h+=cardOnline(b.da.trim(),b.a.trim());
   document.getElementById('risultati').innerHTML=h;
 }
 /* collegamenti per controllare online (si aprono in un'altra pagina; serve internet) */
-const URL_253='https://cavourese.it/it/tpl/orari-e-linee-tpl';
-function cardOnline(q,dir){
-  const g='Giaveno, Torino, Italia';
-  const maps=q?'https://www.google.com/maps/dir/?api=1&travelmode=transit&origin='+encodeURIComponent(dir==='da'?g:q)+'&destination='+encodeURIComponent(dir==='da'?q:g):'';
+function cardOnline(x,y){
+  const luogo=s=>(s||'Giaveno')+', Torino, Italia';
+  const maps=(x||y)?'https://www.google.com/maps/dir/?api=1&travelmode=transit&origin='+encodeURIComponent(luogo(x))+'&destination='+encodeURIComponent(luogo(y)):'';
   const a=(u,t)=>'<a class="b sec" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+t+'</a>';
   return '<div class="card noprint"><strong>Non trovi la corsa? Controlla online</strong><div class="sub">Si apre in una nuova pagina (serve internet).</div><div class="riga3">'+
-    (maps?a(maps,'Percorso in bus su Google Maps'):'<span class="sub">Scrivi un luogo per vedere il percorso su Google Maps.</span>')+
-    a('https://www.gtt.to.it','Sito GTT')+a(URL_253,'Orari ufficiali linea 253')+a('https://www.cavourese.it','Sito Cavourese')+a('https://www.trenitalia.com/it.html','Treni (Trenitalia)')+'</div></div>';
+    (maps?a(maps,'Percorso in bus su Google Maps'):'')+
+    '<button type="button" class="b" data-act="vai" data-v="orari">Orari ufficiali (PDF)</button>'+a('https://www.gtt.to.it','Sito GTT')+a('https://www.cavourese.it','Sito Cavourese')+a('https://www.trenitalia.com/it.html','Treni (Trenitalia)')+'</div></div>';
 }
 
 /* --- eventi --- */
 const eventi=()=>carica('gv_eventi').sort((x,y)=>(x.data+(x.ora||'')).localeCompare(y.data+(y.ora||'')));
 function eventiGiorno(k){return eventi().filter(e=>e.data<=k&&(e.fine||e.data)>=k);}
 function htmlEvento(e){
-  return '<div class="ev"><h3>'+esc(e.titolo)+'</h3><div class="sub">'+dataBreve(e.data)+(e.fine&&e.fine!==e.data?' → '+dataBreve(e.fine):'')+(e.ora?' · ore '+esc(e.ora):'')+(e.luogo?' · '+esc(e.luogo):'')+'</div>'+(e.note?'<div>'+esc(e.note)+'</div>':'')+'<div class="riga3 noprint"><button class="b sec pic" data-act="modE" data-id="'+esc(e.id)+'">Modifica</button><button class="b sec pic" data-act="inviaE" data-id="'+esc(e.id)+'">Invia</button></div></div>';
+  return '<div class="ev"><h3>'+esc(e.titolo)+'</h3><div class="sub">'+dataBreve(e.data)+(e.fine&&e.fine!==e.data?' → '+dataBreve(e.fine):'')+(e.ora?' · ore '+esc(e.ora):'')+(e.luogo?' · '+esc(e.luogo):'')+'</div>'+(e.note?'<div>'+esc(e.note)+'</div>':'')+'<div class="riga3 noprint"><button class="b sec pic" data-act="modE" data-id="'+esc(e.id)+'">Modifica</button></div></div>';
 }
 function vEventi(){
   if(st.formE)return formEvento();
@@ -349,12 +449,12 @@ function vEventi(){
     const k=y+'-'+pad(m+1)+'-'+pad(g),n=tutti.filter(e=>e.data<=k&&(e.fine||e.data)>=k).length;
     h+='<button data-act="gg" data-v="'+k+'" class="'+(k===oggi?'oggi ':'')+(k===st.sel?'sel':'')+'">'+g+(n?'<span class="pt">'+'●'.repeat(Math.min(n,3))+'</span>':'')+'</button>';
   }
-  h+='</div><div class="riga3"><button class="b sec" data-act="mm" data-v="0">Sportello</button><button class="b arancio" data-act="nuovoE">+ Nuovo evento</button></div>';
+  h+='</div><div class="riga3"><button class="b sec" data-act="mm" data-v="0">Oggi</button><button class="b arancio" data-act="nuovoE">+ Nuovo evento</button><button class="b sec" data-act="inviaEv">✉ Invia il programma</button></div>';
   const sel=eventiGiorno(st.sel);
   h+='<h2>'+dataLunga(daIso(st.sel))+'</h2>'+(sel.length?sel.map(htmlEvento).join(''):'<div class="vuoto">Nessun evento in questo giorno.</div>');
   const prox=tutti.filter(e=>(e.fine||e.data)>=oggi).slice(0,8);
   h+='<h2>Prossimi eventi</h2>'+(prox.length?prox.map(htmlEvento).join(''):'<div class="vuoto">Nessun evento in programma. Aggiungine uno con «+ Nuovo evento».</div>');
-  return h+gvEventiPubblici();
+  return h;
 }
 function formEvento(){
   const e=st.formE;
@@ -373,9 +473,10 @@ function vAltro(){
   let h='<h2>Orari inseriti a mano</h2><div class="avviso">Qui aggiungi le linee che <b>non sono nel feed GTT</b> (per esempio la 253 Coazze–Giaveno–Avigliana) o le correzioni. Compaiono nella ricerca «Bus» con l\'etichetta «manuale».</div>';
   h+=man.length?man.map(m=>'<div class="ev"><h3><span class="linea">'+esc(m.linea)+'</span>'+(m.dir==='da'?'Giaveno → ':'')+esc(m.luogo)+(m.dir==='verso'?' → Giaveno':'')+'</h3><div class="sub">'+m.giorni.map((v,i)=>v?GIORNI3[i]:'').filter(Boolean).join(' ')+' · '+m.orari.map(hhmm).join(' ')+'</div>'+(m.nota?'<div>'+esc(m.nota)+'</div>':'')+'<div class="riga3"><button class="b sec pic" data-act="modM" data-id="'+esc(m.id)+'">Modifica</button></div></div>').join(''):'<div class="vuoto">Nessun orario manuale.</div>';
   h+='<div class="riga3"><button class="b arancio" data-act="nuovoM">+ Aggiungi linea</button></div>';
-  h+='<h2>Copia di sicurezza</h2><div class="card"><div class="sub">Eventi, orari manuali, posizioni delle fermate e repertorio dello sportello sono salvati su questo dispositivo. Esporta un file per tenerne una copia o passarli a un altro computer. L’importazione aggiunge le voci mancanti: gli ID e le posizioni già presenti restano invariati.</div><div class="riga3"><button class="b" data-act="esporta">Esporta file</button><button class="b sec" data-act="importa">Importa file</button><input type="file" id="fimp" accept=".json,application/json" hidden></div>'+(st.msg?'<div class="avviso" role="status">'+esc(st.msg)+'</div>':'')+'</div>';
+  h+='<h2>Account</h2><div class="card"><div class="sub">Salva utenti e password dell\'ufficio, cifrati con una tua password.</div><div class="riga3"><button class="b" data-act="vai" data-v="cassa">🔒 Apri la cassaforte</button></div></div>';
+  h+='<h2>Copia di sicurezza</h2><div class="card"><div class="sub">Eventi, orari manuali e cassaforte (che resta cifrata) sono salvati su questo dispositivo. Esporta un file per tenerne una copia o passarli a un altro computer.</div><div class="riga3"><button class="b" data-act="esporta">Esporta file</button><button class="b sec" data-act="importa">Importa file</button><input type="file" id="fimp" accept=".json,application/json" hidden></div>'+(st.msg?'<div class="avviso">'+esc(st.msg)+'</div>':'')+'</div>';
   h+='<h2>Aggiornamenti</h2><div class="card"><div>Orari convertiti il <b>'+fmtYmd(D.feed.generato.replace(/-/g,''))+'</b> · versione app <b>'+esc(self.VERSIONE||'dev')+'</b></div><div class="sub">Gli orari GTT si aggiornano da soli ogni giorno, se è attiva l\'automazione su GitHub. Il tasto controlla se è già uscita una versione nuova.</div><div class="riga3"><button class="b" data-act="agg">Controlla aggiornamenti</button></div><div id="aggmsg" class="sub" aria-live="polite"></div><div id="statoauto" class="sub" style="margin-top:8px">Controllo lo stato dell\'aggiornamento automatico…</div></div>';
-  h+='<h2>Informazioni</h2><div class="card"><div>Orari GTT validi dal <b>'+fmtYmd(D.feed.da)+'</b> al <b>'+fmtYmd(D.feed.a)+'</b> (versione feed '+esc(D.feed.versione)+', dati convertiti il '+esc(D.feed.generato)+').</div><div class="sub">Corse GTT che toccano Giaveno: '+D.corse.length+' · Linee: '+[...new Set(D.corse.map(c=>c.l))].join(', ')+'</div>'+Object.entries(D.extra||{}).map(([l,e])=>'<div class="sub" style="margin-top:8px">Linea '+esc(l)+' ('+esc(e.vettore)+'): '+e.corse+' corse, orario in vigore dal '+fmtYmd(e.valido_da.replace(/-/g,''))+'. '+esc(e.fonte)+'. Le sigle (es. «scolastica», «non ad agosto») sono indicate su ogni corsa: il calendario scolastico 2026–27 è incluso; verifica le variazioni operative e gli orari di agosto. Nei festivi nazionali si applicano le corse festive (ipotesi dell\'app, da confermare col vettore).</div>').join('')+'<div class="sub" style="margin-top:8px">Fonte GTT: '+esc(D.fonte)+'. Gli orari possono variare (scioperi, lavori, festività): verificare sempre con il vettore prima di dare indicazioni definitive. Altri vettori e treni non sono inclusi, salvo inserimento manuale.</div><div class="sub" style="margin-top:12px;display:flex;align-items:center;gap:12px"><img src="logo/logo-256.webp" width="96" height="96" alt="Logo Oltre il Sentiero con Lollo"><span>Programma libero con licenza MIT<br>by Lollo ®2026 · «Oltre il Sentiero — con Lollo»</span></div></div>';
+  h+='<h2>Informazioni</h2><div class="card"><div>Orari GTT validi dal <b>'+fmtYmd(D.feed.da)+'</b> al <b>'+fmtYmd(D.feed.a)+'</b> (versione feed '+esc(D.feed.versione)+', dati convertiti il '+esc(D.feed.generato)+').</div><div class="sub">Corse GTT che toccano Giaveno: '+D.corse.length+' · Linee: '+[...new Set(D.corse.map(c=>c.l))].join(', ')+'</div>'+Object.entries(D.extra||{}).map(([l,e])=>'<div class="sub" style="margin-top:8px">Linea '+esc(l)+' ('+esc(e.vettore)+'): '+e.corse+' corse, orario in vigore dal '+fmtYmd(e.valido_da.replace(/-/g,''))+'. '+esc(e.fonte)+'. Le sigle (es. «scolastica», «non ad agosto») sono indicate su ogni corsa: i periodi di scuola e le 4 settimane di agosto non sono nel calendario dell\'app, vanno verificati. Nei festivi nazionali si applicano le corse festive (ipotesi dell\'app, da confermare col vettore).</div>').join('')+'<div class="sub" style="margin-top:8px">Fonte GTT: '+esc(D.fonte)+'. Gli orari possono variare (scioperi, lavori, festività): verificare sempre con il vettore prima di dare indicazioni definitive. Altri vettori e treni non sono inclusi, salvo inserimento manuale.</div><div class="sub" style="margin-top:12px;display:flex;align-items:center;gap:12px"><img src="logo/logo-256.webp" width="96" height="96" alt="Logo Oltre il Sentiero con Lollo"><span>Programma libero con licenza MIT<br>by Lollo ®2026 · «Oltre il Sentiero — con Lollo»</span></div></div>';
   return h;
 }
 function formManuale(){
@@ -405,24 +506,55 @@ function decodificaForma(s){
 const proiez=(la,lo,z)=>{const n=256*Math.pow(2,z),s=Math.sin(la*Math.PI/180);return [(lo+180)/360*n,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n];};
 const inversa=(x,y,z)=>{const n=256*Math.pow(2,z),a=Math.PI*(1-2*y/n);return [Math.atan(Math.sinh(a))*180/Math.PI,x/n*360-180];};
 
-/* Le tessere visualizzate usano la cache HTTP del browser. */
+/* mappe offline: le tessere viste (o scaricate con «Scarica mappa») restano nella memoria del dispositivo (Cache API) */
 /* OpenStreetMap esige l'indirizzo del sito nella richiesta (Referer): da file aperto sul computer (file://) non esiste e
    OpenStreetMap risponde con un'immagine «Access blocked» (con codice 200, quindi non si riconosce dall'errore).
    Da file si usa quindi un altro fornitore di tessere (Esri World Street Map; CARTO ora richiede una chiave), dal sito pubblicato OpenStreetMap. */
 const DA_FILE=location.protocol==='file:';
-
+const CACHE_MAPPE=DA_FILE?'giaveno-mappe-esri':'giaveno-mappe-3';
 /* la vecchia cache conteneva tessere rifiutate da OpenStreetMap (mancava l'indirizzo del sito nella richiesta): si cancella */
 if('caches' in window){caches.delete('giaveno-mappe').catch(()=>{});caches.delete('giaveno-mappe-2').catch(()=>{});}
 const urlTessera=(z,x,y)=>DA_FILE?'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/'+z+'/'+y+'/'+x:'https://tile.openstreetmap.org/'+z+'/'+x+'/'+y+'.png';
 async function caricaTessera(z,x,y){
   const u=urlTessera(z,x,y);
   try{
+    const c=('caches' in window)?await caches.open(CACHE_MAPPE):null;
+    if(c){const r=await c.match(u);if(r)return URL.createObjectURL(await r.blob());}
     const r=await fetch(u,{mode:'cors'});
     if(!r.ok||!/image\//.test(r.headers.get('content-type')||''))return null;
+    if(c)try{await c.put(u,r.clone());}catch(e){}
     return URL.createObjectURL(await r.blob());
   }catch(e){return null;}
 }
-
+async function scaricaMappa(){
+  if(!DET||!DET.M)return;
+  const btn=document.querySelector('[data-d="scarica"]');
+  if(!('caches' in window)){alert('Questo browser non può salvare la mappa.');return;}
+  const pts=DET.M.cfg.linea;if(pts.length<2){alert('Per questa corsa non ci sono ancora abbastanza fermate sulla mappa.');return;}
+  const la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]);
+  const mn=[Math.min(...la),Math.min(...lo)],mx=[Math.max(...la),Math.max(...lo)];
+  /* solo le tessere vicine al percorso (non l'intero rettangolo), massimo 250: uso leggero del servizio gratuito di OpenStreetMap */
+  const lista=new Set();
+  const z0=Math.max(9,DET.M.z-1);
+  for(let z=z0;z<=Math.min(15,z0+4);z++){
+    const livello=new Set();
+    for(const p of pts){const q=proiez(p[0],p[1],z);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
+      const x=Math.floor(q[0]/256)+dx,y=Math.floor(q[1]/256)+dy,n=Math.pow(2,z);if(y>=0&&y<n)livello.add(z+'/'+(((x%n)+n)%n)+'/'+y);}}
+    if(lista.size+livello.size>250)break; // un livello di zoom si prende solo se entra tutto
+    livello.forEach(k=>lista.add(k));
+  }
+  const tutte=[...lista];
+  const c=await caches.open(CACHE_MAPPE);let fatte=0,nuove=0;
+  const lavoro=async()=>{while(tutte.length){
+    const k=tutte.pop(),[z,x,y]=k.split('/').map(Number),u=urlTessera(z,x,y);
+    try{if(!(await c.match(u))){const r=await fetch(u,{mode:'cors'});if(r.ok){await c.put(u,r);nuove++;}await new Promise(s=>setTimeout(s,60));}}catch(e){}
+    fatte++;if(btn)btn.textContent='Scarico… '+fatte+'/'+(fatte+tutte.length);
+  }};
+  if(btn)btn.disabled=true;
+  await Promise.all([lavoro(),lavoro(),lavoro()]);
+  if(btn){btn.disabled=false;btn.textContent='✔ Mappa salvata';}
+  if(DET&&DET.M)DET.M.messaggio('Mappa di questo percorso salvata nel dispositivo ('+fatte+' tessere): ora si vede anche senza internet.');
+}
 
 /* invio dei risultati: WhatsApp, e-mail, SMS, copia */
 function apriInvia(oggetto,testo){
@@ -454,16 +586,92 @@ function apriInvia(oggetto,testo){
   ta.focus();
 }
 function chiudiInvia(){const e=document.getElementById('invia');if(e)e.remove();}
+const CODA='\n\nOrari programmati (GTT/Cavourese): verificare con il vettore.\nUfficio turistico di Giaveno';
+const rigaTesto=r=>(r.sosp?'SOSPESA ':'')+(!r.manuale&&superata(r.linea)?'(da verificare) ':'')+hhmm(r.ora)+'  linea '+r.linea+' → '+r.dest.replace(' · capolinea','')+(r.manuale?'':'\n      da '+r.fermata+(r.arr!=null?' · arrivo '+hhmm(r.arr):''))+(r.vett?' · '+r.vett:'')+(r.nota?'\n      ('+r.nota+')':'');
 function testoRisultati(){
-  const b=st.bus,d=daIso(b.data),q=b.q.trim(),a=cerca(d,((b.ora||'0:0').split(':')[0]|0)*60+((b.ora||'0:0').split(':')[1]|0),q,b.dir,'').slice(0,10);
-  const tit=(b.dir==='da'?'Da Giaveno'+(q?' a '+q:''):(q?'Da '+q+' a':'Verso')+' Giaveno');
-  let t='Bus · '+tit+'\n'+dataLunga(d)+' · dalle '+b.ora+'\n\n';
-  t+=a.length?a.map(r=>hhmm(r.ora)+'  linea '+r.linea+' → '+r.dest.replace(' · capolinea','')+'\n      da '+r.fermata+(r.arr!=null?' · arrivo '+hhmm(r.arr):'')+(r.vett?' · '+r.vett:'')+(r.nota?'\n      ('+r.nota+')':'')).join('\n'):'Nessuna corsa trovata.';
-  return [tit,t+'\n\nOrari programmati (GTT/Cavourese): verificare con il vettore.\nUfficio turistico di Giaveno'];
+  const b=st.bus,d=daIso(b.data),a=VIAGGI.slice(0,10),tit=titoloViaggio();
+  const righe=a.map(r=>r.legs?hhmm(r.ora)+' → '+hhmm(r.arr)+' con cambio:\n  '+r.legs.map(rigaTesto).join('\n  '):rigaTesto(r));
+  return [tit,'Bus · '+tit+'\n'+dataLunga(d)+' · dalle '+b.ora+'\n\n'+(righe.join('\n')||'Nessuna corsa trovata.')+CODA];
 }
+/* percorso completo di un viaggio con cambio */
+function apriViaggio(n){
+  const v=VIAGGI[n];if(!v||!v.legs)return;
+  const d=daIso(st.bus.data),tit=titoloViaggio();
+  let testo=tit+'\n'+dataLunga(d)+' · partenza '+hhmm(v.ora)+', arrivo '+hhmm(v.arr)+'\n',html='<div><b>'+dataLunga(d)+'</b> · partenza '+hhmm(v.ora)+', arrivo '+hhmm(v.arr)+'</div>';
+  v.legs.forEach((r,k)=>{
+    const c=CORSE[r.ci],f=c.f.slice(r.bi,r.di+1),capo='Linea '+c.l+(c.vett?' · '+c.vett:'')+(c.nota?' ('+c.nota+')':'');
+    if(k){const x='CAMBIO a '+v.legs[0].dest.replace(' · capolinea','')+' · attesa '+v.attesa+' min';testo+='\n'+x+'\n';html+='<p><b>'+esc(x)+'</b></p>';}
+    testo+='\n'+capo+'\n'+f.map((s,m)=>hhmm(s[1])+'  '+pulito(s[0])+(m===0?'  ← SALITA':'')+(m===f.length-1?'  ← DISCESA':'')).join('\n')+'\n';
+    html+='<h3>'+esc(capo)+'</h3><table class="tabo">'+f.map((s,m)=>'<tr><td>'+esc(pulito(s[0]))+(m===0?' <b>SALITA</b>':'')+(m===f.length-1?' <b>DISCESA</b>':'')+'</td><td>'+hhmm(s[1])+'</td></tr>').join('')+'</table>';
+  });
+  apriFoglio(tit,html+'<div class="sub">Orari programmati: verificare con il vettore. Ufficio turistico di Giaveno</div>',testo+CODA);
+}
+
+/* ====== orario completo di un giorno ====== */
+/* unisce le fermate di più corse in un solo elenco ordinato */
+function fermateUnite(corse){
+  const righe=[];
+  corse.slice().sort((a,b)=>b.f.length-a.f.length).forEach(c=>{
+    let pos=0;
+    c.f.forEach(([id])=>{const n=pulito(id),k=righe.indexOf(n,pos);if(k>=0)pos=k+1;else{righe.splice(pos,0,n);pos++;}});
+  });
+  return righe;
+}
+function apriOrario(){
+  const d=daIso(st.oc.data),l=st.oc.l,attive=CORSE.filter(c=>(!l||c.l===l)&&corsaAttiva(c,d));
+  const gruppi=new Map();
+  attive.forEach(c=>{const nome=id=>pulito(id).replace(/\s*[(].*$/,''),k='Linea '+c.l+': '+nome(c.f[0][0])+' → '+nome(c.f[c.f.length-1][0]);if(!gruppi.has(k))gruppi.set(k,[]);gruppi.get(k).push(c);});
+  const chiavi=[...gruppi.keys()].sort((a,b)=>a.localeCompare(b,'it',{numeric:true}));
+  const tit='Orario bus '+(l?'linea '+l:'di tutte le linee')+' · '+dataLunga(d);
+  let html='',testo=tit+'\n';
+  if(!chiavi.length)html='<div class="vuoto">Nessuna corsa in questo giorno.</div>';
+  chiavi.forEach(k=>{
+    const cc=gruppi.get(k).sort((a,b)=>a.f[0][1]-b.f[0][1]),righe=fermateUnite(cc),note=[...new Set(cc.map(c=>c.nota).filter(Boolean))];
+    html+='<h3>'+esc(k)+(superata(cc[0].l)?' (orario da verificare)':'')+'</h3>';
+    for(let i=0;i<cc.length;i+=8){
+      const blocco=cc.slice(i,i+8);
+      html+='<div class="scorri"><table class="tabo"><tr><th>Fermata</th>'+blocco.map(c=>'<th>'+esc(sospesa(c,d)?'SOSPESA':c.l)+(c.nota?'<br><small>'+esc(c.nota.split(':')[0])+'</small>':'')+'</th>').join('')+'</tr>'+
+        righe.map(n=>'<tr><td>'+esc(n)+'</td>'+blocco.map(c=>{const s=c.f.find(x=>pulito(x[0])===n);return '<td>'+(s?hhmm(s[1]):'–')+'</td>';}).join('')+'</tr>').join('')+'</table></div>';
+    }
+    if(note.length)html+='<div class="sub">'+note.map(esc).join(' · ')+'</div>';
+    testo+='\n'+k+'\n'+cc.map(c=>hhmm(c.f[0][1])+' → '+hhmm(c.f[c.f.length-1][1])+(sospesa(c,d)?' SOSPESA':'')).join('\n')+'\n';
+  });
+  html+='<div class="sub" style="margin-top:10px">Solo le corse che passano da Giaveno, valide in questo giorno. Orari programmati: verificare con il vettore. Ufficio turistico di Giaveno</div>';
+  apriFoglio(tit,html,testo+CODA);
+}
+
+/* ====== foglio da stampare, inviare o salvare ====== */
+let FOGLIO=null;
+function apriFoglio(titolo,html,testo){
+  chiudiFoglio();
+  FOGLIO={titolo,html,testo};
+  const el=document.createElement('div');el.className='modale';el.id='foglio';
+  el.innerHTML='<div class="pagina" style="max-width:980px" role="dialog" aria-modal="true" aria-label="'+esc(titolo)+'"><div class="pag-testa"><div class="tt"><h2>'+esc(titolo)+'</h2></div><button type="button" class="b arancio noprint" data-f="stampa">🖨 Stampa / PDF</button><button type="button" class="b sec noprint" data-f="invia">✉ Invia</button><button type="button" class="b sec noprint" data-f="file">⬇ Scarica file</button><button type="button" class="b sec noprint" data-f="x">✕ Chiudi</button></div><div class="foglio">'+html+'</div></div>';
+  document.body.appendChild(el);document.body.classList.add('apri-dett');document.body.style.overflow='hidden';
+  el.addEventListener('click',e=>{
+    if(e.target===el){chiudiFoglio();return;}
+    const b=e.target.closest('[data-f]');if(!b)return;
+    if(b.dataset.f==='x')chiudiFoglio();
+    else if(b.dataset.f==='stampa')window.print();
+    else if(b.dataset.f==='invia')apriInvia(FOGLIO.titolo,FOGLIO.testo);
+    else scaricaFoglio();
+  });
+}
+function chiudiFoglio(){
+  const e=document.getElementById('foglio');if(!e)return;
+  e.remove();FOGLIO=null;document.body.classList.remove('apri-dett');document.body.style.overflow='';
+}
+function scaricaFoglio(){
+  const pagina='<!DOCTYPE html><html lang="it"><meta charset="utf-8"><title>'+esc(FOGLIO.titolo)+'</title><style>body{font:15px system-ui,sans-serif;margin:16px}table{border-collapse:collapse;margin:6px 0 14px;font-size:13px}th,td{border:1px solid #999;padding:2px 6px;text-align:center}td:first-child,th:first-child{text-align:left}.sub{color:#555;font-size:13px}</style><h2>'+esc(FOGLIO.titolo)+'</h2>'+FOGLIO.html;
+  scarica(new Blob([pagina],{type:'text/html'}),FOGLIO.titolo.replace(/[^\p{L}\p{N}]+/gu,'-')+'.html');
+}
+function scarica(blob,nome){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
 function testoCorsa(){
   const {c,bi,di,g}=DET,[Y,Mo,G]=String(g).split('-').map(Number);
-  let t='Linea '+c.l+' verso '+nomeF(c.f[c.f.length-1][0]).replace(' · capolinea','')+'\n'+G+'/'+Mo+'/'+Y+(c.vett?' · '+c.vett:'')+(c.nota?'\n('+c.nota+')':'')+'\n\n';
+  let t='Linea '+c.l+' verso '+nomeF(c.f[c.f.length-1][0]).replace(' · capolinea','')+'\n'+G+'/'+Mo+'/'+Y+(c.vett?' · '+c.vett:'')+(c.nota?'\n('+c.nota+')':'')+(superata(c.l)?'\nATTENZIONE: orario non aggiornato, controllare il PDF ufficiale.':'')+(sospesa(c,daIso(g))?'\nATTENZIONE: corsa SOSPESA in questa data.':'')+'\n\n';
   t+=c.f.slice(bi,di+1).map((x,k)=>hhmm(x[1])+'  '+nomeF(x[0])+(k===0?'  ← SALITA':'')+(k===di-bi?'  ← DISCESA':'')).join('\n');
   return ['Linea '+c.l+' · orari',t+'\n\nOrari programmati: verificare con il vettore.\nUfficio turistico di Giaveno'];
 }
@@ -576,7 +784,7 @@ function disegnaDettaglio(){
     const bott=!ha?'<button type="button" class="b sec pic" data-d="segna" data-k="'+k+'">📍 Segna sulla mappa</button>':(manualeF(id)?'<button type="button" class="b sec pic" data-d="segna" data-k="'+k+'" title="Sposta la fermata">📍 Sposta</button>':'');
     return '<li data-k="'+k+'" class="'+(LOC.has(id)?'loc ':'')+(fuori?'fuori ':'')+ruolo+(k===DET.sel?' evid':'')+'"><span class="o">'+hhmm(x[1])+'</span><span class="n">'+esc(nomeF(id))+(ha?'':' <small>(posizione non nota)</small>')+'</span>'+(k===bi?'<span class="e">SALI QUI</span>':k===di?'<span class="e">SCENDI QUI</span>':'')+bott+'</li>';
   }).join('');
-  el.innerHTML='<div class="pagina" role="dialog" aria-modal="true" aria-label="Percorso della corsa"><div class="pag-testa"><div class="tt"><h2><span class="linea">'+esc(c.l)+'</span> verso '+esc(capol)+'</h2><div class="sub">'+GIORNI[wd(dt)]+' '+G+' '+MESI[Mo-1]+' '+Y+' · parte alle '+hhmm(f[0][1])+' da '+esc(nomeF(f[0][0]))+' · arriva alle '+hhmm(f[f.length-1][1])+(c.vett?' · '+esc(c.vett):'')+(c.nota?' · <em>'+esc(c.nota)+'</em>':'')+'</div></div><button type="button" class="b sec noprint" data-d="invia">✉ Invia</button><button type="button" class="b sec noprint" data-d="stampa">🖨 Stampa</button><button type="button" class="b sec noprint" data-d="x" aria-label="Chiudi">✕ Chiudi</button></div><div class="pag-corpo"><ul class="fermate" id="elfermate">'+elenco+'</ul><div class="mappa" id="mappa"></div></div>'+(senza?'<div class="avviso noprint" style="margin:0 18px 16px">Per '+senza+' fermate non c’è una posizione ufficiale: sulla mappa mancano. Con «Segna sulla mappa» le indichi una volta sola e l’app se le ricorda (salvate nel dispositivo; finiscono anche nella copia di sicurezza della scheda Altro).</div>':'')+'<div class="sub" style="padding:0 18px 14px">Mappa © OpenStreetMap. Orari e tracciato: GTT (feed open data) e Cavourese. Gli orari sono quelli programmati, non in tempo reale.</div></div>';
+  el.innerHTML='<div class="pagina" role="dialog" aria-modal="true" aria-label="Percorso della corsa"><div class="pag-testa"><div class="tt"><h2><span class="linea">'+esc(c.l)+'</span> verso '+esc(capol)+'</h2><div class="sub">'+GIORNI[wd(dt)]+' '+G+' '+MESI[Mo-1]+' '+Y+' · parte alle '+hhmm(f[0][1])+' da '+esc(nomeF(f[0][0]))+' · arriva alle '+hhmm(f[f.length-1][1])+(c.vett?' · '+esc(c.vett):'')+(c.nota?' · <em>'+esc(c.nota)+'</em>':'')+'</div></div><button type="button" class="b sec noprint" data-d="invia">✉ Invia</button><button type="button" class="b sec noprint" data-d="scarica" title="Salva la mappa di questo percorso per vederla anche senza internet">⬇ Scarica mappa</button><button type="button" class="b sec noprint" data-d="stampa">🖨 Stampa</button><button type="button" class="b sec noprint" data-d="x" aria-label="Chiudi">✕ Chiudi</button></div><div class="pag-corpo"><ul class="fermate" id="elfermate">'+elenco+'</ul><div class="mappa" id="mappa"></div></div>'+(senza?'<div class="avviso noprint" style="margin:0 18px 16px">Per '+senza+' fermate non c’è una posizione ufficiale: sulla mappa mancano. Con «Segna sulla mappa» le indichi una volta sola e l’app se le ricorda (salvate nel dispositivo; finiscono anche nella copia di sicurezza della scheda Altro).</div>':'')+'<div class="sub" style="padding:0 18px 14px">Mappa © OpenStreetMap. Orari e tracciato: GTT (feed open data) e Cavourese. Gli orari sono quelli programmati, non in tempo reale.</div></div>';
   const linea=(c.sh&&D.forme&&D.forme[c.sh])?decodificaForma(D.forme[c.sh]):null;
   const punti=dettaglioPunti();
   const M=creaMappa(el.querySelector('#mappa'),{
@@ -607,6 +815,7 @@ function avviaScelta(k){
 }
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.getElementById('invia')){chiudiInvia();return;}
+  if(e.key==='Escape'&&document.getElementById('foglio')){chiudiFoglio();return;}
   if(e.key!=='Escape'||!DET)return;
   if(DET.scegliK>=0){DET.scegliK=-1;if(DET.M)DET.M.modoScegli(false);return;}
   chiudiDettaglio();
@@ -621,6 +830,7 @@ document.addEventListener('click',e=>{
     if(a==='x')chiudiDettaglio();
     else if(a==='stampa')window.print();
     else if(a==='invia'){const [o,t]=testoCorsa();apriInvia(o,t);}
+    else if(a==='scarica')scaricaMappa();
     else if(a==='segna'){avviaScelta(Number(b.dataset.k));const m=document.getElementById('mappa');if(m)m.scrollIntoView({block:'nearest'});}
     return;
   }
@@ -628,37 +838,268 @@ document.addEventListener('click',e=>{
   if(li)selezionaFermata(Number(li.dataset.k),true);
 });
 
+/* ====== cassaforte degli account ======
+   Gli account sono cifrati (AES-GCM) con una chiave casuale. La chiave è a sua volta cifrata due volte:
+   con la password e, se impostate, con le risposte alle domande di recupero (PBKDF2). Né password né risposte
+   vengono salvate. Il file cifrato si può tenere in una cartella di Google Drive per computer: lo carica Drive,
+   anche più tardi se ora non c'è internet. */
+const CHIAVE_CASSA='gv_vault',CHIAVE_SINC='gv_vault_sinc',CHIAVE_ATTESA='gv_vault_attesa',GIRI=600000,MINUTI_BLOCCO=5;
+const DOMANDE=['Come si chiamava la tua prima maestra?','Qual è il soprannome che avevi da bambino?','In che via abitavi a dieci anni?'];
+let CASSA=null;   /* solo a cassaforte aperta: {chiave,grezza,voci,pw,dom} */
+let cassaMod=null,cassaUso=0,cassaMsg='';
+let FILE_DRIVE=null;  /* collegamento al file scelto dall'utente */
+const inB64=u=>{let s='';new Uint8Array(u).forEach(c=>{s+=String.fromCharCode(c);});return btoa(s);};
+const daB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const casuali=n=>crypto.getRandomValues(new Uint8Array(n));
+const validaCassa=v=>!!(v&&v.iv&&v.dati&&(v.salt||(v.pw&&v.pw.k)));
+function leggiCassa(){try{const v=JSON.parse(localStorage.getItem(CHIAVE_CASSA));return validaCassa(v)?v:null;}catch(e){return null;}}
+const chiaveAes=grezza=>crypto.subtle.importKey('raw',grezza,'AES-GCM',false,['encrypt','decrypt']);
+async function chiaveDa(segreto,salt,giri){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(segreto),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:giri,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function chiudiChiave(grezza,segreto){
+  const salt=casuali(16),iv=casuali(12),k=await crypto.subtle.encrypt({name:'AES-GCM',iv},await chiaveDa(segreto,salt,GIRI),grezza);
+  return {salt:inB64(salt),iv:inB64(iv),k:inB64(k)};
+}
+async function apriChiave(busta,segreto,giri){
+  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:daB64(busta.iv)},await chiaveDa(segreto,daB64(busta.salt),giri),daB64(busta.k)));
+}
+const unisciRisposte=r=>r.map(x=>norm(x).replace(/\s+/g,' ')).join('\n');
+async function scriviCassa(){
+  const iv=casuali(12),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},CASSA.chiave,new TextEncoder().encode(JSON.stringify(CASSA.voci)));
+  localStorage.setItem(CHIAVE_CASSA,JSON.stringify({v:2,agg:new Date().toISOString(),giri:GIRI,pw:CASSA.pw,dom:CASSA.dom,iv:inB64(iv),dati:inB64(ct)}));
+  localStorage.setItem(CHIAVE_ATTESA,'1');
+  await salvaSuDrive();
+}
+async function nuovaCassa(pw,dom){
+  const grezza=casuali(32);
+  CASSA={grezza,chiave:await chiaveAes(grezza),voci:[],pw:await chiudiChiave(grezza,pw),dom};
+  await scriviCassa();
+}
+async function caricaDati(v,grezza){
+  const chiave=await chiaveAes(grezza);
+  const chiaro=await crypto.subtle.decrypt({name:'AES-GCM',iv:daB64(v.iv)},chiave,daB64(v.dati));
+  CASSA={grezza,chiave,voci:JSON.parse(new TextDecoder().decode(chiaro)),pw:v.pw,dom:v.dom||null};
+}
+async function sbloccaCassa(pw){
+  const v=leggiCassa();
+  if(v.v===2){await caricaDati(v,await apriChiave(v.pw,pw,v.giri||GIRI));return;}
+  /* cassaforte della versione 2.2: si apre con il vecchio metodo e si riscrive nel nuovo formato */
+  const chiave=await chiaveDa(pw,daB64(v.salt),v.giri||GIRI);
+  const voci=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:daB64(v.iv)},chiave,daB64(v.dati))));
+  await nuovaCassa(pw,null);CASSA.voci=voci;await scriviCassa();
+}
+function bloccaCassa(){CASSA=null;cassaMod=null;cassaMsg='';}
+
+/* ---------- file su Google Drive ---------- */
+const HA_FILE=()=>!!(window.showSaveFilePicker&&window.showOpenFilePicker);
+function archivio(modo,azione){
+  return new Promise((ok,no)=>{
+    const r=indexedDB.open('giaveno-turismo',1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('file');
+    r.onerror=()=>no(r.error);
+    r.onsuccess=()=>{const db=r.result,tx=db.transaction('file',modo),q=azione(tx.objectStore('file'));tx.oncomplete=()=>{db.close();ok(q.result);};tx.onerror=()=>{db.close();no(tx.error);};};
+  });
+}
+async function ricordaFile(h){FILE_DRIVE=h;try{await archivio('readwrite',s=>h?s.put(h,'cassa'):s.delete('cassa'));}catch(e){}}
+/* chiedi=true solo subito dopo un clic: il browser mostra la richiesta di permesso */
+async function permesso(chiedi){
+  if(!FILE_DRIVE)return false;
+  const o={mode:'readwrite'};
+  try{
+    if(!FILE_DRIVE.queryPermission||await FILE_DRIVE.queryPermission(o)==='granted')return true;
+    return chiedi&&await FILE_DRIVE.requestPermission(o)==='granted';
+  }catch(e){return false;}
+}
+async function leggiFile(){
+  const testo=await (await FILE_DRIVE.getFile()).text();
+  if(!testo.trim())return null;
+  const v=JSON.parse(testo);
+  if(!validaCassa(v))throw new Error('il file scelto non è una cassaforte');
+  return v;
+}
+async function salvaSuDrive(){
+  const testo=localStorage.getItem(CHIAVE_CASSA);
+  if(!testo||!FILE_DRIVE||!(await permesso(false)))return false;
+  try{
+    /* se il file è cambiato altrove non si sovrascrive: lo decide l'allineamento */
+    const nel=await leggiFile(),visto=localStorage.getItem(CHIAVE_SINC);
+    if(nel&&nel.agg!==visto&&nel.agg!==JSON.parse(testo).agg)return false;
+    const w=await FILE_DRIVE.createWritable();await w.write(testo);await w.close();
+    localStorage.setItem(CHIAVE_SINC,JSON.parse(testo).agg||'');localStorage.removeItem(CHIAVE_ATTESA);
+    return true;
+  }catch(e){return false;}
+}
+/* allinea memoria del dispositivo e file: vince il più recente; se sono cambiati entrambi si chiede */
+async function allinea(chiedi){
+  if(!FILE_DRIVE||!(await permesso(chiedi)))return;
+  let nel;
+  try{nel=await leggiFile();}catch(e){cassaMsg='File su Drive non leggibile: '+e.message;return;}
+  const qui=leggiCassa();
+  if(!qui&&!nel)return;
+  const prendi=()=>{localStorage.setItem(CHIAVE_CASSA,JSON.stringify(nel));localStorage.setItem(CHIAVE_SINC,nel.agg||'');localStorage.removeItem(CHIAVE_ATTESA);bloccaCassa();};
+  if(!qui){prendi();return;}
+  if(!nel){await salvaSuDrive();return;}
+  if(nel.agg===qui.agg){localStorage.setItem(CHIAVE_SINC,qui.agg||'');localStorage.removeItem(CHIAVE_ATTESA);return;}
+  const visto=localStorage.getItem(CHIAVE_SINC),cambiatoFile=nel.agg!==visto,cambiatoQui=qui.agg!==visto;
+  if(!cambiatoFile){await salvaSuDrive();return;}
+  if(!cambiatoQui){prendi();cassaMsg='Aggiornata con la versione più recente trovata su Drive: riapri con la password.';return;}
+  const drive=confirm('La cassaforte è stata modificata sia nel file su Drive sia in questo dispositivo.\n\nOK = usa quella su Drive\nAnnulla = tieni quella di questo dispositivo\n\nDell\'altra viene scaricata una copia.');
+  scarica(new Blob([JSON.stringify(drive?qui:nel)],{type:'application/json'}),'cassaforte-copia-scartata-'+iso(oggiD())+'.json');
+  if(drive){prendi();return;}
+  localStorage.setItem(CHIAVE_SINC,nel.agg||'');await salvaSuDrive();
+}
+const TIPI_FILE={types:[{description:'Cassaforte cifrata',accept:{'application/json':['.json']}}]};
+async function collegaFile(nuovo){
+  let h;
+  try{h=nuovo?await showSaveFilePicker(Object.assign({suggestedName:'giaveno-cassaforte.json'},TIPI_FILE)):(await showOpenFilePicker(TIPI_FILE))[0];}
+  catch(e){return;}  /* scelta annullata */
+  await ricordaFile(h);localStorage.removeItem(CHIAVE_SINC);
+  if(!(await permesso(true))){cassaMsg='Senza il permesso di scrittura non posso salvare sul file.';return;}
+  await allinea(false);
+}
+if('indexedDB' in window)archivio('readonly',s=>s.get('cassa')).then(h=>{if(h){FILE_DRIVE=h;if(st.tab==='cassa')render();}}).catch(()=>{});
+const riprovaDrive=()=>{if(localStorage.getItem(CHIAVE_ATTESA))salvaSuDrive().then(ok=>{if(ok&&st.tab==='cassa'&&!cassaMod&&CASSA)render();});};
+window.addEventListener('online',riprovaDrive);
+setInterval(riprovaDrive,30000);
+
+/* ---------- schermate ---------- */
+const campoPw=(id,et,auto)=>'<label for="'+id+'">'+et+'</label><input type="password" id="'+id+'" autocomplete="'+auto+'">';
+function campiDomande(domande){
+  return DOMANDE.map((d,i)=>'<label for="c_d'+i+'">Domanda '+(i+1)+'</label><input id="c_d'+i+'" autocomplete="off" value="'+esc(domande?domande[i]:d)+'">'+campoPw('c_r'+i,'Risposta '+(i+1),'off')).join('')+'<div class="sub">Le risposte aprono la cassaforte come la password: scegli cose che sai solo tu, difficili da indovinare. Maiuscole e accenti non contano.</div>';
+}
+function statoDrive(){
+  if(!HA_FILE())return '<div class="card noprint"><b>Google Drive</b><div class="sub">Questo browser non può scrivere direttamente in un file. Usa Chrome o Edge sul computer, oppure «Esporta file» nella scheda Altro e sposta il file su Drive.</div></div>';
+  const attesa=localStorage.getItem(CHIAVE_ATTESA);
+  return '<div class="card noprint"><b>Google Drive</b>'+(FILE_DRIVE?'<div>File: <b>'+esc(FILE_DRIVE.name)+'</b> · '+(attesa?'⏳ modifiche in attesa, per ora solo in questo dispositivo':'✔ salvata nel file')+'</div><div class="sub">Se il file è nella cartella di Google Drive, Drive lo carica da solo quando c\'è internet.</div><div class="riga3"><button class="b sec pic" data-act="cassaSinc">Allinea ora</button><button class="b sec pic" data-act="cassaScollega">Scollega</button></div>':'<div class="sub">Scegli un file nella cartella di Google Drive (su questo computer il disco «Google Drive»). Senza file collegato gli account restano solo in questo dispositivo.</div><div class="riga3"><button class="b sec" data-act="cassaNuovoFile">Crea il file su Drive</button><button class="b sec" data-act="cassaApriFile">Ho già il file</button></div>')+'</div>';
+}
+function vCassa(){
+  const testa='<h2>🔒 Cassaforte account</h2>',msg=cassaMsg?'<div class="avviso" aria-live="polite">'+esc(cassaMsg)+'</div>':'';
+  if(!window.crypto||!crypto.subtle)return testa+'<div class="avviso err">Questo browser non permette la cifratura qui. Apri l\'app dal sito pubblicato o come file sul computer con un browser aggiornato.</div>';
+  const v=leggiCassa();
+  if(!v)return testa+'<div class="card noprint"><div>Scegli la password della cassaforte (almeno 10 caratteri: meglio una frase).</div>'+campoPw('c_p1','Nuova password','new-password')+campoPw('c_p2','Ripeti la password','new-password')+'<h2>Domande per il reset (facoltative)</h2>'+campiDomande()+'<div class="riga3"><button class="b arancio" data-act="cassaCrea">Crea la cassaforte</button></div>'+msg+'</div>'+statoDrive();
+  if(cassaMod==='reset'&&v.dom)return testa+'<div class="card noprint"><div>Rispondi alle tre domande e scegli una nuova password.</div>'+v.dom.q.map((d,i)=>campoPw('c_r'+i,esc(d),'off')).join('')+campoPw('c_p1','Nuova password','new-password')+campoPw('c_p2','Ripeti la password','new-password')+'<div class="riga3"><button class="b arancio" data-act="cassaReset">Imposta la nuova password</button><button class="b sec" data-act="cassaAnnulla">Annulla</button></div>'+msg+'</div>';
+  if(!CASSA)return testa+'<div class="card noprint">'+campoPw('c_p','Password della cassaforte','current-password')+'<div class="riga3"><button class="b arancio" data-act="cassaApri">Apri</button>'+(v.dom?'<button class="b sec" data-act="cassaDimenticata">Password dimenticata</button>':'')+'<button class="b rosso" data-act="cassaDistruggi">Cancella la cassaforte</button></div>'+msg+'</div>'+statoDrive();
+  if(cassaMod==='pw')return testa+'<div class="card noprint">'+campoPw('c_p1','Nuova password','new-password')+campoPw('c_p2','Ripeti la password','new-password')+'<div class="riga3"><button class="b arancio" data-act="cassaCambia">Cambia password</button><button class="b sec" data-act="cassaAnnulla">Annulla</button></div>'+msg+'</div>';
+  if(cassaMod==='dom')return testa+'<div class="card noprint">'+campiDomande(CASSA.dom&&CASSA.dom.q)+'<div class="riga3"><button class="b arancio" data-act="cassaSalvaDom">Salva le domande</button><button class="b sec" data-act="cassaAnnulla">Annulla</button></div>'+msg+'</div>';
+  if(cassaMod){
+    const c=(id,et,val)=>'<label for="'+id+'">'+et+'</label><input id="'+id+'" autocomplete="off" spellcheck="false" value="'+esc(val||'')+'">';
+    return testa+'<div class="card noprint">'+c('c_n','Nome del servizio *',cassaMod.nome)+c('c_s','Indirizzo del sito',cassaMod.sito)+c('c_u','Utente o e-mail',cassaMod.utente)+campoPw('c_w','Password dell\'account','new-password')+'<div class="riga3"><button class="b sec pic" data-act="cassaVedi">Mostra / nascondi</button><button class="b sec pic" data-act="cassaGenera">Genera password</button></div><label for="c_note">Note</label><textarea id="c_note">'+esc(cassaMod.note||'')+'</textarea><div class="riga3"><button class="b arancio" data-act="cassaSalva">Salva</button><button class="b sec" data-act="cassaAnnulla">Annulla</button>'+(cassaMod.id?'<button class="b rosso" data-act="cassaElimina">Elimina</button>':'')+'</div>'+msg+'</div>';
+  }
+  const voci=CASSA.voci.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'it'));
+  return testa+'<div class="noprint"><div class="riga3"><button class="b arancio" data-act="cassaNuovo">+ Nuovo account</button><button class="b sec" data-act="cassaBlocca">🔒 Chiudi a chiave</button><button class="b sec" data-act="cassaPw">Cambia password</button><button class="b sec" data-act="cassaDom">'+(CASSA.dom?'Cambia':'Imposta')+' le domande di reset</button></div><div class="sub">Si richiude da sola quando cambi scheda o dopo '+MINUTI_BLOCCO+' minuti senza tocchi.</div>'+msg+
+    (voci.length?voci.map(v=>'<div class="ev"><h3>'+esc(v.nome)+'</h3><div class="sub">'+esc(v.sito||'')+'</div><div>Utente: <span class="pw">'+esc(v.utente||'—')+'</span></div><div>Password: <span class="pw" data-pw="'+esc(v.id)+'">••••••••</span></div>'+(v.note?'<div class="sub">'+esc(v.note)+'</div>':'')+'<div class="riga3"><button class="b sec pic" data-act="cassaMostra" data-id="'+esc(v.id)+'">Mostra</button><button class="b sec pic" data-act="cassaCopiaU" data-id="'+esc(v.id)+'">Copia utente</button><button class="b sec pic" data-act="cassaCopiaP" data-id="'+esc(v.id)+'">Copia password</button><button class="b sec pic" data-act="cassaMod" data-id="'+esc(v.id)+'">Modifica</button></div></div>').join(''):'<div class="vuoto">Nessun account salvato.</div>')+statoDrive()+'</div>';
+}
+/* la password dell'account in modifica si mette nel campo solo dopo il disegno, mai dentro l'HTML */
+function disegnaCassa(){render();const w=document.getElementById('c_w');if(w&&cassaMod)w.value=cassaMod.password||'';}
+async function azioneCassa(a,id){
+  const val=i=>{const e=document.getElementById(i);return e?e.value:'';};
+  const voce=()=>CASSA&&CASSA.voci.find(v=>v.id===id);
+  cassaUso=Date.now();cassaMsg='';
+  /* se un controllo non passa si mostra il messaggio senza ridisegnare, per non svuotare i campi */
+  const errore=m=>{cassaMsg=m;let e=$v.querySelector('.avviso[aria-live]');if(!e){$v.querySelector('.card').insertAdjacentHTML('beforeend','<div class="avviso" aria-live="polite"></div>');e=$v.querySelector('.avviso[aria-live]');}e.textContent=m;return null;};
+  const passwordNuova=()=>{const p=val('c_p1');if(p.length<10)return errore('La password deve avere almeno 10 caratteri.');if(p!==val('c_p2'))return errore('Le due password non sono uguali.');return p;};
+  /* domande compilate: undefined = da correggere, null = nessuna */
+  const leggiDomande=()=>{const q=[0,1,2].map(i=>val('c_d'+i).trim()),r=[0,1,2].map(i=>val('c_r'+i).trim());if(!r.some(Boolean))return null;if(q.some(x=>!x)||r.some(x=>x.length<3)){errore('Per il reset servono tre domande e tre risposte di almeno 3 caratteri.');return undefined;}return {q,r};};
+  const bustaDomande=async(grezza,d)=>d?Object.assign({q:d.q},await chiudiChiave(grezza,unisciRisposte(d.r))):null;
+  try{
+    if(a==='cassaNuovoFile'||a==='cassaApriFile')await collegaFile(a==='cassaNuovoFile');
+    else if(a==='cassaSinc')await allinea(true);
+    else if(a==='cassaScollega'){await ricordaFile(null);localStorage.removeItem(CHIAVE_SINC);}
+    else if(a==='cassaCrea'){
+      const p=passwordNuova();if(!p||leggiCassa())return;
+      const d=leggiDomande();if(d===undefined)return;
+      const grezza=casuali(32);
+      CASSA={grezza,chiave:await chiaveAes(grezza),voci:[],pw:await chiudiChiave(grezza,p),dom:await bustaDomande(grezza,d)};
+      await scriviCassa();
+    }
+    else if(a==='cassaApri'){
+      const pw=val('c_p');
+      await allinea(true);   /* subito dopo il clic, così il browser può chiedere il permesso sul file */
+      try{await sbloccaCassa(pw);}catch(e){return errore('Password sbagliata (oppure dati danneggiati).');}
+    }
+    else if(a==='cassaDimenticata'){await allinea(true);cassaMod='reset';}
+    else if(a==='cassaReset'){
+      const v=leggiCassa(),p=passwordNuova();if(!p)return;
+      let grezza;
+      try{grezza=await apriChiave(v.dom,unisciRisposte([0,1,2].map(i=>val('c_r'+i))),v.giri||GIRI);}catch(e){return errore('Almeno una risposta non è giusta.');}
+      await caricaDati(v,grezza);CASSA.pw=await chiudiChiave(grezza,p);cassaMod=null;await scriviCassa();cassaMsg='Nuova password impostata.';
+    }
+    else if(a==='cassaDistruggi'){
+      if(confirm('Cancellare la cassaforte e tutti gli account da questo dispositivo? Il file su Drive, se c\'è, non viene toccato.')){[CHIAVE_CASSA,CHIAVE_SINC,CHIAVE_ATTESA].forEach(k=>localStorage.removeItem(k));await ricordaFile(null);}
+    }
+    else if(a==='cassaAnnulla')cassaMod=null;
+    else if(!CASSA){}
+    else if(a==='cassaBlocca')bloccaCassa();
+    else if(a==='cassaNuovo')cassaMod={nome:'',sito:'',utente:'',password:'',note:''};
+    else if(a==='cassaPw')cassaMod='pw';
+    else if(a==='cassaDom')cassaMod='dom';
+    else if(a==='cassaMod')cassaMod=Object.assign({},voce());
+    else if(a==='cassaCambia'){const p=passwordNuova();if(!p)return;CASSA.pw=await chiudiChiave(CASSA.grezza,p);await scriviCassa();cassaMod=null;cassaMsg='Password cambiata.';}
+    else if(a==='cassaSalvaDom'){const d=leggiDomande();if(d===undefined)return;if(!d)return errore('Scrivi le tre risposte.');CASSA.dom=await bustaDomande(CASSA.grezza,d);await scriviCassa();cassaMod=null;cassaMsg='Domande di reset salvate.';}
+    else if(a==='cassaVedi'){const w=document.getElementById('c_w');w.type=w.type==='password'?'text':'password';return;}
+    else if(a==='cassaGenera'){const s='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*?',r=crypto.getRandomValues(new Uint32Array(16)),w=document.getElementById('c_w');w.value=[...r].map(x=>s[x%s.length]).join('');w.type='text';return;}
+    else if(a==='cassaSalva'){
+      const n={id:cassaMod.id||nuovoId(),nome:val('c_n').trim(),sito:val('c_s').trim(),utente:val('c_u').trim(),password:val('c_w'),note:val('c_note').trim()};
+      if(!n.nome){cassaMsg='Serve il nome del servizio.';cassaMod=n;}
+      else{CASSA.voci=CASSA.voci.filter(v=>v.id!==n.id).concat(n);await scriviCassa();cassaMod=null;}
+    }
+    else if(a==='cassaElimina'){if(confirm('Eliminare questo account?')){CASSA.voci=CASSA.voci.filter(v=>v.id!==cassaMod.id);await scriviCassa();cassaMod=null;}}
+    else if(a==='cassaMostra'){const e=[...document.querySelectorAll('[data-pw]')].find(x=>x.dataset.pw===id);if(e)e.textContent=e.textContent==='••••••••'?voce().password:'••••••••';return;}
+    else if(a==='cassaCopiaU'||a==='cassaCopiaP'){await navigator.clipboard.writeText(a==='cassaCopiaU'?voce().utente:voce().password);cassaMsg='Copiato. Dopo averlo incollato, copia qualcos\'altro per toglierlo dagli appunti.';}
+  }catch(e){cassaMsg='Operazione non riuscita: '+(e&&e.message||e);}
+  if(st.tab==='cassa')disegnaCassa();
+}
+
 /* ====== disegno e azioni ====== */
 function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===st.tab));
-  $v.innerHTML=({oggi:vOggi,bus:vBus,eventi:vEventi,altro:vAltro})[st.tab]();
+  $v.innerHTML=({oggi:vOggi,bus:vBus,orari:vOrari,eventi:vEventi,altro:vAltro,cassa:vCassa})[st.tab]();
   if(st.tab==='oggi'||st.tab==='bus')$v.insertAdjacentHTML('afterbegin','<div id="avvisoauto" class="noprint"></div>');
-  gvInit();
   if(st.tab==='bus')risultatiBus();
   mostraStatoAuto();
 }
 function orologio(){
   const n=oggiD();
-  document.getElementById('orologio').innerHTML=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'}).format(n)+'<small>'+new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',weekday:'short',day:'numeric',month:'short'}).format(n)+'</small>';
+  document.getElementById('orologio').innerHTML=pad(n.getHours())+':'+pad(n.getMinutes())+'<small>'+GIORNI3[wd(n)]+' '+n.getDate()+' '+MESI[n.getMonth()]+'</small>';
 }
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.tab=b.dataset.tab;st.formE=st.formM=null;st.msg='';render();window.scrollTo(0,0);});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vai(b.dataset.tab);});
 
 $v.addEventListener('input',e=>{
-  if(e.target.id==='q'){st.bus.q=e.target.value;risultatiBus();}
+  if(e.target.id==='da'){st.bus.da=e.target.value;risultatiBus();}
+  if(e.target.id==='a'){st.bus.a=e.target.value;risultatiBus();}
+  if(e.target.id==='oc_d'&&e.target.value)st.oc.data=e.target.value;
   if(e.target.id==='dt'&&e.target.value){st.bus.data=e.target.value;risultatiBus();}
   if(e.target.id==='or'&&e.target.value){st.bus.ora=e.target.value;risultatiBus();}
 });
 $v.addEventListener('change',e=>{
+  if(e.target.classList.contains('sc')){const i=Number(e.target.dataset.i);if(e.target.checked)st.scelte.add(i);else st.scelte.delete(i);return;}
   if(e.target.id==='fer'){st.fermata=e.target.value;render();}
+  if(e.target.id==='oc_l')st.oc.l=e.target.value;
+  if(e.target.id==='cambi'){st.bus.cambi=e.target.checked;risultatiBus();}
   if(e.target.id==='fimp'&&e.target.files[0])importa(e.target.files[0]);
+});
+$v.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.type==='password'){const b=$v.querySelector('[data-act="cassaApri"],[data-act="cassaCrea"],[data-act="cassaCambia"],[data-act="cassaReset"],[data-act="cassaSalvaDom"],[data-act="cassaSalva"]');if(b){e.preventDefault();b.click();}return;}
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('apri')){e.preventDefault();e.target.click();}
 });
 $v.addEventListener('click',e=>{
   const rg=e.target.closest('.riga[data-ci]');
   if(rg&&!e.target.closest('a,button')){apriDettaglio(Number(rg.dataset.ci),Number(rg.dataset.bi),Number(rg.dataset.di),rg.dataset.g);return;}
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,v=b.dataset.v,id=b.dataset.id;
+  if(a.startsWith('cassa')){azioneCassa(a,id);return;}
   switch(a){
-    case 'dir':st.bus.dir=v;render();break;
+    case 'scambia':{const x=st.bus.da;st.bus.da=st.bus.a;st.bus.a=x;render();break;}
+    case 'viaggio':apriViaggio(Number(v));break;
+    case 'orarioCompleto':apriOrario();break;
+    case 'vai':vai(v);break;
+    case 'meta':vai('bus');st.bus.da='Giaveno';st.bus.a=v;render();break;
+    case 'verso':vai('bus');st.bus.da='';st.bus.a='Giaveno';render();break;
+    case 'inviaLinea':inviaLinee([Number(v)]);break;
+    case 'inviaScelte':if(st.scelte.size)inviaLinee([...st.scelte].sort((x,y)=>x-y));else document.getElementById('msgorari').textContent='Spunta almeno una linea.';break;
+    case 'inviaEv':inviaEventi();break;
     case 'adesso':{const n=oggiD();st.bus.data=iso(n);st.bus.ora=pad(n.getHours())+':'+pad(n.getMinutes());render();break;}
     case 'domani':{const n=oggiD();n.setDate(n.getDate()+1);st.bus.data=iso(n);st.bus.ora='05:00';render();break;}
     case 'stampa':window.print();break;
@@ -670,7 +1111,6 @@ $v.addEventListener('click',e=>{
     case 'annE':st.formE=null;st.msg='';render();break;
     case 'salvaE':salvaEvento();break;
     case 'delE':if(confirm('Eliminare questo evento?')){salva('gv_eventi',eventi().filter(x=>x.id!==st.formE.id));st.formE=null;render();}break;
-    case 'inviaE':{const ev=eventi().find(x=>x.id===id);if(ev)apriInvia(ev.titolo,ev.titolo+'\n'+ev.data+(ev.fine?' – '+ev.fine:'')+(ev.ora?' · ore '+ev.ora:'')+(ev.luogo?'\n'+ev.luogo:'')+(ev.note?'\n'+ev.note:''));break;}
     case 'nuovoM':st.msg='';st.formM={linea:'',dir:'da',luogo:'',giorni:[1,1,1,1,1,0,0],testo:'',nota:''};render();break;
     case 'modM':{st.msg='';const m=carica('gv_manuali').find(x=>x.id===id);st.formM=Object.assign({},m,{testo:m.orari.map(hhmm).join(' ')});render();break;}
     case 'annM':st.formM=null;st.msg='';render();break;
@@ -700,79 +1140,24 @@ function salvaManuale(){
   const l=carica('gv_manuali').filter(x=>x.id!==n.id);l.push(n);salva('gv_manuali',l);st.formM=null;st.msg='';render();
 }
 function esporta(){
-  let dati;
-  try{dati={app:'giaveno-turismo',versione:1,eventi:carica('gv_eventi'),manuali:carica('gv_manuali'),posizioni:leggiPos(),luoghi:GV_CATALOGO.leggi()};}
-  catch(e){alert('Impossibile esportare: archivio luoghi non leggibile.');return;}
+  const dati={app:'giaveno-turismo',versione:1,eventi:carica('gv_eventi'),manuali:carica('gv_manuali'),posizioni:leggiPos(),cassaforte:leggiCassa()};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dati,null,1)],{type:'application/json'}));
   a.download='giaveno-copia-'+iso(oggiD())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-}
-function verificaBackup(d){
-  const oggetto=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
-  const testo=x=>typeof x==='string';
-  const data=x=>testo(x)&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&iso(daIso(x))===x;
-  const campi=(x,nomi)=>nomi.every(k=>x[k]===undefined||testo(x[k]));
-  const voce=x=>oggetto(x)&&testo(x.id)&&x.id.trim();
-  if(!oggetto(d)||d.app!=='giaveno-turismo'||(d.versione!==undefined&&d.versione!==1))throw new Error('Formato non supportato');
-  if(!['eventi','manuali','posizioni','luoghi'].some(k=>Object.hasOwn(d,k)))throw new Error('Archivio assente');
-  for(const k of ['eventi','manuali'])if(d[k]!==undefined&&!Array.isArray(d[k]))throw new Error('Elenco non valido');
-  for(const e of d.eventi||[]){
-    if(!voce(e)||!testo(e.titolo)||!e.titolo.trim()||!data(e.data)||
-      !campi(e,['fine','ora','luogo','note'])||(e.fine&&(!data(e.fine)||e.fine<e.data))||
-      (e.ora&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.ora)))throw new Error('Evento non valido');
-  }
-  for(const m of d.manuali||[]){
-    if(!voce(m)||!testo(m.linea)||!m.linea.trim()||!testo(m.luogo)||!m.luogo.trim()||
-      !['da','verso'].includes(m.dir)||!campi(m,['nota'])||
-      !Array.isArray(m.giorni)||m.giorni.length!==7||!m.giorni.every(n=>n===0||n===1)||!m.giorni.some(Boolean)||
-      !Array.isArray(m.orari)||!m.orari.length||!m.orari.every(n=>Number.isInteger(n)&&n>=0&&n<1440))throw new Error('Orario manuale non valido');
-  }
-  if(d.posizioni!==undefined){
-    if(!oggetto(d.posizioni))throw new Error('Posizioni non valide');
-    for(const [id,p] of Object.entries(d.posizioni)){
-      if(!id||['__proto__','constructor','prototype'].includes(id)||!Array.isArray(p)||p.length!==2||
-        !p.every(Number.isFinite)||Math.abs(p[0])>90||Math.abs(p[1])>180)throw new Error('Coordinate non valide');
-    }
-  }
-  if(d.luoghi!==undefined)GV_CATALOGO.valida(d.luoghi);
-}
-function ripristinaBackup(d){
-  verificaBackup(d); // Valida tutto prima della prima scrittura.
-  const chiavi=['gv_eventi','gv_manuali','gv_pos','gv_luoghi'];
-  const prima=chiavi.map(k=>localStorage.getItem(k));
-  const leggi=(v,vuoto)=>v===null?vuoto:JSON.parse(v);
-  const eventiLocali=leggi(prima[0],[]),manualiLocali=leggi(prima[1],[]),posLocali=leggi(prima[2],{}),luoghiLocali=leggi(prima[3],[]);
-  if(!Array.isArray(eventiLocali)||!Array.isArray(manualiLocali)||!posLocali||typeof posLocali!=='object'||Array.isArray(posLocali))throw new Error('Archivio locale non valido');
-  GV_CATALOGO.valida(luoghiLocali);
-  let presenti=0;
-  const unisci=(locali,nuovi)=>{
-    const ids=new Set(locali.filter(x=>x&&x.id).map(x=>x.id)),voci=[...locali];let aggiunti=0;
-    for(const x of nuovi||[]){if(ids.has(x.id)){presenti++;continue;}ids.add(x.id);voci.push(x);aggiunti++;}
-    return {voci,aggiunti};
-  };
-  const ev=unisci(eventiLocali,d.eventi),man=unisci(manualiLocali,d.manuali),luoghi=unisci(luoghiLocali,d.luoghi);
-  const pos={...posLocali};let nPos=0;
-  for(const [id,p] of Object.entries(d.posizioni||{})){
-    if(Object.hasOwn(pos,id)){presenti++;continue;}pos[id]=p;nPos++;
-  }
-  const dopo=[JSON.stringify(ev.voci),JSON.stringify(man.voci),JSON.stringify(pos),JSON.stringify(luoghi.voci)];
-  const scritte=[];
-  try{
-    chiavi.forEach((k,i)=>{if((i===0?ev.aggiunti:i===1?man.aggiunti:i===2?nPos:luoghi.aggiunti)>0){localStorage.setItem(k,dopo[i]);scritte.push(i);}});
-  }catch(e){
-    let recuperato=true;
-    for(const i of scritte.reverse())try{if(prima[i]===null)localStorage.removeItem(chiavi[i]);else localStorage.setItem(chiavi[i],prima[i]);}catch(x){recuperato=false;}
-    throw new Error(recuperato?'Salvataggio non riuscito: archivio precedente ripristinato.':'Salvataggio interrotto: controlla l’archivio ed esportalo prima di riprovare.');
-  }
-  return 'Importati '+ev.aggiunti+' eventi, '+man.aggiunti+' linee manuali, '+nPos+' posizioni e '+luoghi.aggiunti+' schede del repertorio. '+presenti+' voci già presenti saltate; dati locali conservati.';
 }
 function importa(file){
   const r=new FileReader();
   r.onload=()=>{
-    try{st.msg=ripristinaBackup(JSON.parse(r.result));}
-    catch(e){st.msg='Importazione non completata. '+(e instanceof SyntaxError?'File JSON non valido.':e.message);}
+    try{
+      const d=JSON.parse(r.result);if(d.app!=='giaveno-turismo')throw new Error('x');
+      const unisci=(k,nuovi)=>{const m=new Map(carica(k).map(x=>[x.id,x]));(nuovi||[]).forEach(x=>{if(x&&x.id)m.set(x.id,x);});salva(k,[...m.values()]);};
+      unisci('gv_eventi',d.eventi);unisci('gv_manuali',d.manuali);
+      if(d.posizioni&&typeof d.posizioni==='object'){try{localStorage.setItem('gv_pos',JSON.stringify(Object.assign(leggiPos(),d.posizioni)));}catch(e){}}
+      const cf=d.cassaforte;
+      if(validaCassa(cf)&&(!leggiCassa()||confirm('Sostituire la cassaforte di questo dispositivo con quella del file?'))){bloccaCassa();localStorage.setItem('gv_vault',JSON.stringify(cf));}
+      st.msg='Importati '+(d.eventi||[]).length+' eventi e '+(d.manuali||[]).length+' linee manuali.';
+    }catch(e){st.msg='File non valido: usa un file esportato da questa app.';}
     render();
   };
-  r.onerror=()=>{st.msg='Impossibile leggere il file. Nessun dato modificato.';render();};
   r.readAsText(file);
 }
 
@@ -824,9 +1209,11 @@ async function controllaAggiornamenti(){
 }
 
 /* ====== avvio ====== */
-document.getElementById('sottotitolo').textContent='Sportello turistico · dati bus del '+fmtYmd(D.feed.generato.replace(/-/g,''));
+document.getElementById('sottotitolo').textContent='Orari bus ed eventi · dati del '+fmtYmd(D.feed.generato.replace(/-/g,''));
 orologio();render();
-setInterval(orologio,30000);
+['pointerdown','keydown'].forEach(n=>document.addEventListener(n,()=>{if(CASSA&&Date.now()-cassaUso<MINUTI_BLOCCO*60000)cassaUso=Date.now();},true));
+setInterval(()=>{if(CASSA&&Date.now()-cassaUso>=MINUTI_BLOCCO*60000){bloccaCassa();if(st.tab==='cassa')render();}},10000);
+setInterval(()=>{orologio();if(st.tab==='cassa')return;const a=document.activeElement;const nuovoGiorno=st.giorno!==iso(oggiD());dataFresca();if((st.tab==='oggi'||nuovoGiorno&&!st.formE&&!st.formM)&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render();},30000);
 /* installazione, aggiornamenti e service worker li gestisce pwa.js (aggiunto da strumenti/crea_pwa_zip.py) */
 </script>
 <script src="pwa.js"></script>

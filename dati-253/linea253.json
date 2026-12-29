@@ -3,6 +3,7 @@
   "codice": "6070",
   "dir": "andata",
   "freq": "fer6",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -28,14 +29,13 @@
     "Avigliana (Stazione F.S.)",
     390
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6104",
   "dir": "andata",
   "freq": "scol",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -61,14 +61,13 @@
     "Avigliana (Stazione F.S.)",
     420
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6072",
   "dir": "andata",
   "freq": "fer6-s",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -94,14 +93,13 @@
     "Avigliana (Stazione F.S.)",
     425
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6105",
   "dir": "andata",
   "freq": "scol",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -127,14 +125,13 @@
     "Avigliana (Stazione F.S.)",
     460
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "7001",
   "dir": "andata",
-  "freq": "fer5a4",
+  "freq": "fer5A4",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -160,14 +157,13 @@
     "Avigliana (Stazione F.S.)",
     460
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "7002",
   "dir": "andata",
   "freq": "scol6",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -193,14 +189,13 @@
     "Avigliana (Stazione F.S.)",
     480
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6078",
   "dir": "andata",
   "freq": "fer6-s",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -226,14 +221,13 @@
     "Avigliana (Stazione F.S.)",
     480
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6080",
   "dir": "andata",
   "freq": "fer6-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -259,14 +253,13 @@
     "Avigliana (Stazione F.S.)",
     540
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6109",
   "dir": "andata",
   "freq": "fer5A4",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -292,14 +285,13 @@
     "Avigliana (Stazione F.S.)",
     540
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6107",
   "dir": "andata",
   "freq": "fer5",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -325,14 +317,13 @@
     "Avigliana (Stazione F.S.)",
     570
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6082",
   "dir": "andata",
   "freq": "fer6-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -358,14 +349,13 @@
     "Avigliana (Stazione F.S.)",
     630
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6108",
   "dir": "andata",
   "freq": "fer5A4",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -391,14 +381,13 @@
     "Avigliana (Stazione F.S.)",
     630
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6103",
   "dir": "andata",
   "freq": "fer6-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -424,14 +413,13 @@
     "Avigliana (Stazione F.S.)",
     690
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6106",
   "dir": "andata",
   "freq": "fer6",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -457,14 +445,13 @@
     "Avigliana (Stazione F.S.)",
     750
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "7003",
   "dir": "andata",
   "freq": "fer5-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -490,14 +477,13 @@
     "Avigliana (Stazione F.S.)",
     780
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6086",
   "dir": "andata",
   "freq": "fer6",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -523,14 +509,13 @@
     "Avigliana (Stazione F.S.)",
     810
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "7004",
   "dir": "andata",
-  "freq": "fer5-s",
+  "freq": "fer5-S",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -556,14 +541,13 @@
     "Avigliana (Stazione F.S.)",
     870
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6090",
   "dir": "andata",
   "freq": "fer6-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -589,14 +573,13 @@
     "Avigliana (Stazione F.S.)",
     930
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6112",
   "dir": "andata",
   "freq": "fer5",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -622,14 +605,13 @@
     "Avigliana (Stazione F.S.)",
     990
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6094C",
   "dir": "andata",
   "freq": "fer6-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -655,14 +637,13 @@
     "Avigliana (Stazione F.S.)",
     1020
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "7005",
   "dir": "andata",
   "freq": "saba",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -688,14 +669,13 @@
     "Avigliana (Stazione F.S.)",
     1020
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6110",
   "dir": "andata",
   "freq": "fer5",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -721,14 +701,13 @@
     "Avigliana (Stazione F.S.)",
     1055
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6098",
   "dir": "andata",
   "freq": "fer6",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -754,14 +733,13 @@
     "Avigliana (Stazione F.S.)",
     1085
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6100",
   "dir": "andata",
   "freq": "fer6-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -787,14 +765,13 @@
     "Avigliana (Stazione F.S.)",
     1145
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6111",
   "dir": "andata",
   "freq": "fer5A4",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -820,14 +797,13 @@
     "Avigliana (Stazione F.S.)",
     1145
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "6102",
   "dir": "andata",
   "freq": "fer6-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -853,14 +829,13 @@
     "Avigliana (Stazione F.S.)",
     1205
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11071",
   "dir": "ritorno",
   "freq": "fer6-s",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -886,14 +861,13 @@
     "Giaveno (V.le Regina Elena)",
     405
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11109",
   "dir": "ritorno",
   "freq": "scol",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -919,14 +893,13 @@
     "Giaveno (V.le Regina Elena)",
     410
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11096",
   "dir": "ritorno",
   "freq": "scol",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -952,14 +925,13 @@
     "Giaveno (V.le Regina Elena)",
     440
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11073",
   "dir": "ritorno",
   "freq": "fer6-s",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -985,14 +957,13 @@
     "Giaveno (V.le Regina Elena)",
     460
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11075",
   "dir": "ritorno",
   "freq": "fer5",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1018,14 +989,13 @@
     "Giaveno (V.le Regina Elena)",
     490
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11075A",
   "dir": "ritorno",
   "freq": "scol6",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1051,14 +1021,13 @@
     "Giaveno (V.le Regina Elena)",
     490
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11075B",
   "dir": "ritorno",
   "freq": "scolg5",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1084,14 +1053,13 @@
     "Giaveno (V.le Regina Elena)",
     490
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11077",
   "dir": "ritorno",
   "freq": "fer6",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1117,14 +1085,13 @@
     "Giaveno (V.le Regina Elena)",
     520
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11079",
   "dir": "ritorno",
   "freq": "fer6-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1150,14 +1117,13 @@
     "Giaveno (V.le Regina Elena)",
     580
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11105",
   "dir": "ritorno",
   "freq": "fer5A4",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1183,14 +1149,13 @@
     "Giaveno (V.le Regina Elena)",
     580
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11098",
   "dir": "ritorno",
   "freq": "fer5",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1216,14 +1181,13 @@
     "Giaveno (V.le Regina Elena)",
     610
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11081",
   "dir": "ritorno",
   "freq": "fer6-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1249,14 +1213,13 @@
     "Giaveno (V.le Regina Elena)",
     670
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11108",
   "dir": "ritorno",
   "freq": "fer5A4",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1282,14 +1245,13 @@
     "Giaveno (V.le Regina Elena)",
     670
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11083",
   "dir": "ritorno",
   "freq": "fer6-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1315,14 +1277,13 @@
     "Giaveno (V.le Regina Elena)",
     730
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11097",
   "dir": "ritorno",
   "freq": "fer6",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1348,14 +1309,13 @@
     "Giaveno (V.le Regina Elena)",
     790
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11085",
   "dir": "ritorno",
   "freq": "fer6",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1381,14 +1341,13 @@
     "Giaveno (V.le Regina Elena)",
     850
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11085s",
   "dir": "ritorno",
   "freq": "scolg5",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1414,14 +1373,13 @@
     "Giaveno (V.le Regina Elena)",
     850
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11023B",
   "dir": "ritorno",
-  "freq": "fer5-a4",
+  "freq": "fer5-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1447,14 +1405,13 @@
     "Giaveno (V.le Regina Elena)",
     900
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11087",
   "dir": "ritorno",
   "freq": "fer5",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1480,14 +1437,13 @@
     "Giaveno (V.le Regina Elena)",
     910
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11091",
   "dir": "ritorno",
   "freq": "fer6-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1513,14 +1469,13 @@
     "Giaveno (V.le Regina Elena)",
     970
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11110",
   "dir": "ritorno",
   "freq": "fer5",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1546,14 +1501,13 @@
     "Giaveno (V.le Regina Elena)",
     1035
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11111",
   "dir": "ritorno",
   "freq": "sab",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1579,14 +1533,13 @@
     "Giaveno (V.le Regina Elena)",
     1065
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11093",
   "dir": "ritorno",
   "freq": "fer5",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1612,14 +1565,13 @@
     "Giaveno (V.le Regina Elena)",
     1095
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11099",
   "dir": "ritorno",
   "freq": "fer6",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1645,14 +1597,13 @@
     "Giaveno (V.le Regina Elena)",
     1125
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11101",
   "dir": "ritorno",
   "freq": "fer6-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1678,14 +1629,13 @@
     "Giaveno (V.le Regina Elena)",
     1185
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11107",
   "dir": "ritorno",
   "freq": "fer5A4",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1711,14 +1661,13 @@
     "Giaveno (V.le Regina Elena)",
     1180
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "11103",
   "dir": "ritorno",
   "freq": "fer6-A4",
+  "da": "20261026",
   "fermate": [
    [
     "Avigliana (Stazione F.S.)",
@@ -1744,14 +1693,13 @@
     "Giaveno (V.le Regina Elena)",
     1235
    ]
-  ],
-  "da": "20261026",
-  "tabella": "base"
+  ]
  },
  {
   "codice": "12008",
   "dir": "andata",
   "freq": "fer5-SA4",
+  "da": "20261209",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -1781,14 +1729,13 @@
     "Ferriera (zona industriale)",
     445
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  },
  {
   "codice": "12010",
   "dir": "andata",
   "freq": "scolg5",
+  "da": "20261209",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -1822,14 +1769,13 @@
     "Rivoli (Caserme)",
     450
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  },
  {
   "codice": "3012",
   "dir": "andata",
   "freq": "scolg5",
+  "da": "20261209",
   "fermate": [
    [
     "Coazze",
@@ -1867,14 +1813,13 @@
     "Avigliana (Stazione F.S.)",
     460
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  },
  {
   "codice": "1801",
   "dir": "andata",
   "freq": "scol3",
+  "da": "20261209",
   "fermate": [
    [
     "Giaveno (P.zza Rosaz)",
@@ -1916,14 +1861,13 @@
     "Ferriera (centro)",
     730
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  },
  {
   "codice": "20000",
   "dir": "andata",
   "freq": "scolg5",
+  "da": "20261209",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -1957,14 +1901,13 @@
     "Ferriera (centro)",
     820
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  },
  {
   "codice": "15040A",
   "dir": "andata",
   "freq": "scolg5",
+  "da": "20261209",
   "fermate": [
    [
     "Giaveno (P.zza Rosaz)",
@@ -1994,14 +1937,13 @@
     "Rivoli (P.zza Martiri)",
     870
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  },
  {
   "codice": "4042A",
   "dir": "andata",
   "freq": "scolg5",
+  "da": "20261209",
   "fermate": [
    [
     "Giaveno (P.zza Rosaz)",
@@ -2027,14 +1969,13 @@
     "Rivoli (Caserme)",
     865
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  },
  {
   "codice": "12088B",
   "dir": "andata",
   "freq": "scolg5",
+  "da": "20261209",
   "fermate": [
    [
     "Giaveno (P.zza Rosaz)",
@@ -2056,14 +1997,13 @@
     "Avigliana (Stazione F.S.)",
     847
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  },
  {
   "codice": "7007",
   "dir": "ritorno",
   "freq": "scolg5",
+  "da": "20261209",
   "fermate": [
    [
     "Giaveno (V.le Regina Elena)",
@@ -2081,14 +2021,13 @@
     "Coazze",
     420
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  },
  {
   "codice": "4015",
   "dir": "ritorno",
   "freq": "scolg5",
+  "da": "20261209",
   "fermate": [
    [
     "Rivoli (P.zza Martiri)",
@@ -2122,14 +2061,13 @@
     "Giaveno (Via Coazze 91 - Fermata GTT)",
     488
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  },
  {
   "codice": "4013",
   "dir": "ritorno",
   "freq": "scolg5",
+  "da": "20261209",
   "fermate": [
    [
     "Rivoli (Caserme)",
@@ -2155,14 +2093,13 @@
     "Giaveno (P.zza Rosaz)",
     485
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  },
  {
   "codice": "1035",
   "dir": "ritorno",
   "freq": "scolg5",
+  "da": "20261209",
   "fermate": [
    [
     "Ferriera (zona industriale)",
@@ -2192,14 +2129,13 @@
     "Giaveno (V.le Regina Elena)",
     905
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  },
  {
   "codice": "21000",
   "dir": "ritorno",
   "freq": "scolg5",
+  "da": "20261209",
   "fermate": [
    [
     "Rivoli (P.zza Martiri)",
@@ -2229,14 +2165,13 @@
     "Giaveno (V.le Regina Elena)",
     935
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  },
  {
   "codice": "21001",
   "dir": "ritorno",
   "freq": "scolg5",
+  "da": "20261209",
   "fermate": [
    [
     "Rivoli (P.zza Martiri)",
@@ -2266,14 +2201,13 @@
     "Giaveno (V.le Regina Elena)",
     975
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  },
  {
   "codice": "1041",
   "dir": "ritorno",
   "freq": "fer5-A4",
+  "da": "20261209",
   "fermate": [
    [
     "Ferriera (zona industriale)",
@@ -2299,8 +2233,6 @@
     "Giaveno (V.le Regina Elena)",
     1060
    ]
-  ],
-  "da": "20261209",
-  "tabella": "branch"
+  ]
  }
 ]
