@@ -20,6 +20,7 @@ const FILE = [
   "logo/logo-96.webp",
   "manifest.webmanifest",
   "orari.js",
+  "pdf-ufficiali.js",
   "pwa.js",
   "versione.js"
 ];
