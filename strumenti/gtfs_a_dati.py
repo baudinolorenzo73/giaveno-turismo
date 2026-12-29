@@ -116,7 +116,7 @@ FREQ_253 = {
 }
 
 
-def corse_253(percorso, nomi_fermate, id_loc):
+def corse_253(percorso, nomi_fermate, id_loc, linea="253", titolo="Coazze - Giaveno - Avigliana - Ferriera/Rivoli"):
     """Trasforma linea253.json (da pdf253_a_json.py) in corse dell'app."""
     with open(percorso, encoding="utf-8") as f:
         grezze = json.load(f)
@@ -124,7 +124,7 @@ def corse_253(percorso, nomi_fermate, id_loc):
     for c in grezze:
         sigla = next((s for s in c["freq"].split() if s in FREQ_253), None)
         if sigla is None:
-            raise SystemExit(f"Corsa 253/{c['codice']}: sigla di frequenza sconosciuta «{c['freq']}»")
+            raise SystemExit(f"Corsa {linea}/{c['codice']}: sigla di frequenza sconosciuta «{c['freq']}»")
         giorni, tipo, nota = FREQ_253[sigla]
         ferm = []
         for nome, ora in c["fermate"]:
@@ -133,9 +133,17 @@ def corse_253(percorso, nomi_fermate, id_loc):
             if nome.startswith("Giaveno"):
                 id_loc.add(sid)
             ferm.append([sid, ora])
-        corse.append({"l": "253", "n": "Coazze - Giaveno - Avigliana - Ferriera/Rivoli", "d": ferm and nomi_fermate[ferm[-1][0]],
+        corse.append({"l": linea, "n": titolo, "d": ferm and nomi_fermate[ferm[-1][0]],
                       "g": giorni, "t": tipo, "nota": f"{sigla}: {nota}", "vett": "Cavourese", "da": c["da"], "f": ferm})
     return corse
+
+
+def aggiungi_252(percorso, corse, extra, nomi_fermate, id_loc):
+    nuove = corse_253(percorso, nomi_fermate, id_loc, "252", "Coazze - Giaveno - Torino")
+    corse += nuove
+    dal = max(c["da"] for c in nuove)
+    extra["252"] = {"vettore": "Cavourese S.p.A.", "valido_da": f"{dal[:4]}-{dal[4:6]}-{dal[6:]}", "corse": len(nuove),
+                    "fonte": f"Orario ufficiale Cavourese linea 252 (PDF in vigore dal {dal[6:]}/{dal[4:6]}/{dal[:4]})"}
 
 
 def main():
@@ -208,6 +216,9 @@ def main():
         extra["253"] = {"vettore": "Cavourese S.p.A.", "valido_da": f"{dal[:4]}-{dal[4:6]}-{dal[6:]}", "corse": len(nuove),
                         "fonte": f"Orari ufficiali Cavourese linea 253 (PDF, ultimo in vigore dal {dal[6:]}/{dal[4:6]}/{dal[:4]})"}
         print(f"Linea 253 (Cavourese): {len(nuove)} corse aggiunte")
+        f252 = os.path.join(os.path.dirname(os.path.abspath(file_253)), "linea252.json")
+        if os.path.exists(f252):
+            aggiungi_252(f252, corse, extra, nomi_fermate, id_loc)
 
     # posizioni delle fermate (GTT: dal feed; 253: dal file fermate253.json accanto a linea253.json)
     coord = {sid: [round(float(fermate[sid]["stop_lat"]), 5), round(float(fermate[sid]["stop_lon"]), 5)]

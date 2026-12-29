@@ -69,6 +69,13 @@ def main():
             uscita.append({"linea": linea, "etichetta": etichetta, "grande": True,
                            "nome": nome.replace(".pdf", "-stampa-grande.pdf"),
                            "b64": base64.b64encode(grande.read_bytes()).decode()})
+    # gli stessi PDF come file veri in pdf/: sono quelli collegati nei messaggi ai clienti
+    pubblici = RADICE / "pdf"
+    pubblici.mkdir(exist_ok=True)
+    for vecchio in pubblici.glob("*.pdf"):
+        vecchio.unlink()
+    for v in uscita:
+        (pubblici / v["nome"]).write_bytes(base64.b64decode(v["b64"]))
     (RADICE / "pdf-ufficiali.js").write_text(
         "/* PDF ufficiali dei vettori, da allegare. Creato da strumenti/scarica_pdf_ufficiali.py. by Lollo ®2026 */\n"
         "window.PDF_UFFICIALI = " + json.dumps(uscita) + ";\n", encoding="utf-8")

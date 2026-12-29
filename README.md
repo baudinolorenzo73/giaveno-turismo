@@ -64,4 +64,8 @@ La cartella pulita contiene `index.html`, `dati.js`, `logo/`, `strumenti/`, `REA
 ## Licenza e dati
 Codice: licenza MIT (vedi `LICENSE`). Dati orari: © GTT S.p.A., usati secondo la [licenza GTT](https://www.gtt.to.it/gtt_gtfs_license.html): citare la fonte, niente uso commerciale senza autorizzazione.
 
-Nella finestra «Invia» la casella **Manda anche il PDF** (attiva di partenza) unisce il file al messaggio: con **Invia testo + PDF** dove il browser lo permette, altrimenti WhatsApp ed e-mail si aprono e il PDF finisce in Download da trascinare dentro.
+Il messaggio di «Invia» contiene il collegamento diretto al PDF leggibile (cartella `pdf/` del sito). WhatsApp non permette a una pagina web di allegare un file a un numero: con la casella spuntata il PDF viene anche salvato in Download, da trascinare nella chat.
+
+**Scrivi l'orario nel messaggio** mette nel testo le partenze del giorno scelto, per le linee che hanno le corse nell'app (1511, 1086, 252, 253).
+
+Linea 252: `python -E strumenti/pdf252_a_json.py` rilegge le corse dal PDF Cavourese in `dati-253/linea252.json` (poi vanno rigenerati i dati).

@@ -250,7 +250,7 @@ const ICONE={
 const ico=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICONE[n]+'</svg>';
 /* quale icona su quale pulsante (attributo data-act, data-d, data-f, data-i) */
 const ICONA_DI={
-  act:{meta:'luogo',verso:'luogo',vai:'orologio',adesso:'orologio',domani:'sole',stampa:'stampa',invia:'invia',inviaScelte:'invia',inviaLinea:'invia',allegaLinea:'invia',stampaGrande:'stampa',inviaEv:'invia',scambia:'scambia',viaggio:'stampa',orarioCompleto:'orologio',nuovoE:'piu',nuovoM:'piu',modE:'matita',modM:'matita',salvaE:null,delE:'cestino',delM:'cestino',esporta:'scarica',importa:'carica',agg:'aggiorna',temaBase:'aggiorna',
+  act:{meta:'luogo',verso:'luogo',vai:'orologio',adesso:'orologio',domani:'sole',stampa:'stampa',invia:'invia',inviaScelte:'invia',inviaLinea:'invia',stampaGrande:'stampa',inviaEv:'invia',scambia:'scambia',viaggio:'stampa',orarioCompleto:'orologio',nuovoE:'piu',nuovoM:'piu',modE:'matita',modM:'matita',salvaE:null,delE:'cestino',delM:'cestino',esporta:'scarica',importa:'carica',agg:'aggiorna',temaBase:'aggiorna',
     cassaNuovo:'piu',cassaBlocca:'lucchetto',cassaApri:'lucchetto',cassaCrea:'lucchetto',cassaPw:'chiave',cassaDom:'chiave',cassaDimenticata:'chiave',cassaDistruggi:'cestino',cassaElimina:'cestino',cassaMod:'matita',cassaMostra:'occhio',cassaVedi:'occhio',cassaCopiaU:'copia',cassaCopiaP:'copia',cassaGenera:'aggiorna',cassaSinc:'aggiorna',cassaNuovoFile:'piu',cassaApriFile:'carica'},
   d:{invia:'invia',scarica:'scarica',stampa:'stampa',x:'chiudi',segna:'luogo'},
   f:{stampa:'stampa',invia:'invia',file:'scarica',x:'chiudi'},
@@ -278,7 +278,7 @@ const D=window.DATI;
 if(!D){document.getElementById('vista').innerHTML='<div class="avviso err">File dati.js mancante: esegui lo script strumenti/gtfs_a_dati.py.</div>';throw new Error('dati.js mancante');}
 const LOC=new Set(D.fermate_loc);
 const nomeF=id=>D.fermate[id]||id;
-const CORSE=D.corse.map((c,ci)=>{let a=-1,b=-1;c.f.forEach((x,i)=>{if(LOC.has(x[0])){if(a<0)a=i;b=i;}});return Object.assign({},c,{a,b,ci});});
+const CORSE=D.corse.map((c,ci)=>{let a=-1,b=-1;c.f.forEach((x,i)=>{if(LOC.has(x[0])){if(a<0)a=i;b=i;}});if(c.l==='252'){const k=c.f.findIndex(x=>x[0]==='c:Giaveno (V.le Regina Elena)');if(k>=0)a=b=k;}return Object.assign({},c,{a,b,ci});});
 const FERMATE_GIAVENO=[...new Set([...LOC].map(nomeF))].sort();
 const LOCALITA=(()=>{const s=new Set();Object.values(D.fermate).forEach(n=>{const l=n.replace(/\s*[(·].*$/,'').trim();if(l&&!/^giaveno$/i.test(l)&&!/\bC\.\d+$/.test(l))s.add(l);});return [...s].sort((a,b)=>a.localeCompare(b,'it'));})();
 
@@ -308,6 +308,7 @@ function sospesa(c,d){
 function corsaAttiva(c,d){
   if(!c.g)return attivo(c.s,d);
   if(c.da&&ymd(d)<c.da)return false;
+  if(((ORARI.festivi_soppressi||{})[c.l]||[]).includes(iso(d).slice(5)))return false;
   const sigla=(c.nota||'').split(':')[0];
   if(/^scol/.test(sigla)&&scuoleChiuse(d))return false;
   if(/-s(a4)?$/i.test(sigla)&&!scuoleChiuse(d))return false;   /* solo quando le scuole sono chiuse */
@@ -471,13 +472,43 @@ function vai(tab){if(tab!=='cassa')bloccaCassa();chiudiFoglio();st.tab=tab;st.fo
 function vOrari(){
   const fuori='target="_blank" rel="noopener noreferrer"';
   return '<h2>Orario completo da stampare o inviare</h2><div class="card"><div class="riga2"><div><label for="oc_l">Linea</label><select id="oc_l"><option value="">Tutte le linee</option>'+[...new Set(CORSE.map(c=>c.l))].sort().map(l=>'<option'+(st.oc.l===l?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select></div><div><label for="oc_d">Giorno</label><input type="date" id="oc_d" value="'+esc(st.oc.data)+'"></div></div><div class="riga3"><button class="b arancio" data-act="orarioCompleto">Apri l\'orario completo</button></div><div class="sub">Tabella con tutte le fermate: la stampi (o salvi in PDF), la invii come testo o la scarichi come file da allegare.</div></div><h2>Orari ufficiali dei vettori</h2><div class="card"><div>«Scarica PDF» apre l\'orario ufficiale: dal browser lo salvi o lo stampi. «Invia» manda al cliente il collegamento e il PDF.</div><div class="sub">Per più linee insieme, spunta le caselle e premi «Invia le linee scelte». Collegamenti controllati il '+fmtYmd(String(ORARI.controllato||'').replace(/-/g,''))+' · <a href="'+esc(ORARI.elenco_cavourese)+'" '+fuori+'>cerca orari più nuovi sul sito Cavourese</a></div><div class="riga3"><button class="b arancio" data-act="inviaScelte">✉ Invia le linee scelte</button></div><div id="msgorari" class="sub" aria-live="polite"></div></div>'+
-   ORARI.linee.map((l,i)=>'<div class="ev lin"><h3><input type="checkbox" class="sc" data-i="'+i+'" aria-label="Scegli la linea '+esc(l.linea)+'"'+(st.scelte.has(i)?' checked':'')+'><span class="linea">'+esc(l.linea)+'</span>'+esc(l.titolo)+'</h3><div class="sub">'+esc(l.vettore)+' · '+esc(l.validita)+(l.inapp?(superata(l.linea)?' · <b style="color:var(--err)">ricerca nell\'app non aggiornata</b>':' · cercabile nella scheda Bus'):' · solo PDF, non nella ricerca Bus')+(l.nota?' · '+esc(l.nota):'')+'</div><div class="riga3">'+l.link.map(([t,u],n)=>'<a class="b '+(n?'sec ':'')+'pic" style="min-height:40px" href="'+esc(u)+'" '+fuori+'>'+(n?'':'⬇ ')+esc(t)+'</a>').join('')+'<button class="b sec pic" style="min-height:40px" data-act="inviaLinea" data-v="'+i+'">✉ Invia</button>'+(ufficialiDi([l.linea]).length?'<button class="b arancio pic" style="min-height:40px" data-act="allegaLinea" data-v="'+i+'">Allega PDF</button>':'')+(ufficialiDi([l.linea]).some(v=>v.grande)?'<button class="b pic" style="min-height:40px" data-act="stampaGrande" data-v="'+i+'">🖨 Stampa grande</button>':'')+'<span class="sub esito-pdf" aria-live="polite"></span></div></div>').join('')+
+   ORARI.linee.map((l,i)=>'<div class="ev lin"><h3><input type="checkbox" class="sc" data-i="'+i+'" aria-label="Scegli la linea '+esc(l.linea)+'"'+(st.scelte.has(i)?' checked':'')+'><span class="linea">'+esc(l.linea)+'</span>'+esc(l.titolo)+'</h3><div class="sub">'+esc(l.vettore)+' · '+esc(l.validita)+(l.inapp?(superata(l.linea)?' · <b style="color:var(--err)">ricerca nell\'app non aggiornata</b>':' · cercabile nella scheda Bus'):' · solo PDF, non nella ricerca Bus')+(l.nota?' · '+esc(l.nota):'')+'</div><div class="riga3">'+l.link.map(([t,u],n)=>'<a class="b '+(n?'sec ':'')+'pic" style="min-height:40px" href="'+esc(u)+'" '+fuori+'>'+(n?'':'⬇ ')+esc(t)+'</a>').join('')+'<button class="b sec pic" style="min-height:40px" data-act="inviaLinea" data-v="'+i+'">✉ Invia</button>'+(ufficialiDi([l.linea]).some(v=>v.grande)?'<button class="b pic" style="min-height:40px" data-act="stampaGrande" data-v="'+i+'">🖨 Stampa grande</button>':'')+'<span class="sub esito-pdf" aria-live="polite"></span></div></div>').join('')+
    Object.entries(ORARI.uffici).map(([n,t])=>'<div class="sub"><b>'+esc(n)+'</b>: '+esc(t)+'</div>').join('');
+}
+/* indirizzo pubblico del PDF: esiste solo quando l'app è aperta dal sito (https) */
+const indirizzoPdf=v=>location.protocol==='https:'?new URL('pdf/'+encodeURIComponent(v.nome),location.href).href:'';
+/* l'orario di un giorno scritto a parole, da leggere direttamente nel messaggio */
+function orarioScritto(linee,data){
+  const d=daIso(data),breve=n=>n.replace(' · capolinea',''),blocchi=[],senza=[];
+  linee.forEach(l=>{
+    const info=ORARI.linee.find(x=>x.linea===l);
+    if(!CORSE.some(c=>c.l===l)){senza.push(info);return;}
+    let b='🚌 *LINEA '+l+'*'+(superata(l)?' (orario da verificare)':'');
+    let trovate=0;
+    [['da',r=>'Da '+breve(r.fermata)+' a '+breve(r.dest)],['verso',r=>'Ritorno: da '+breve(r.dest)+' a '+breve(r.fermata)]].forEach(([dir,titolo])=>{
+      const gruppi=new Map();
+      cerca(d,0,'',dir,'').filter(r=>r.linea===l&&!r.sosp).forEach(r=>{const k=titolo(r);if(!gruppi.has(k))gruppi.set(k,[]);gruppi.get(k).push(r);});
+      gruppi.forEach((righe,k)=>{
+        trovate+=righe.length;
+        const durate=righe.map(r=>r.dur).sort((x,y)=>x-y);
+        b+='\n\n*'+k+'*\nPartenze: '+[...new Set(righe.map(r=>hhmm(r.ora)))].join(' · ')+'\nViaggio: circa '+durate[Math.floor(durate.length/2)]+' minuti';
+      });
+    });
+    blocchi.push(trovate?b:b+'\nIn questo giorno non ci sono corse.');
+  });
+  senza.forEach(x=>{
+    const link=daConsegnare(x.linea).map(indirizzoPdf).filter(Boolean);
+    blocchi.push('🚌 *LINEA '+x.linea+'* · '+x.titolo+'\nOrario da leggere qui: '+(link.length?link.join('\n'):x.link[0][1]));
+  });
+  const agosto=d.getMonth()===7?'\n\nIn agosto alcune corse sono sospese per 4 settimane: chiedere conferma al vettore.':'';
+  return 'Orario bus di *'+dataLunga(d)+'*\n\n'+blocchi.join('\n\n')+agosto+CODA;
 }
 function inviaLinee(indici){
   const l=indici.map(i=>ORARI.linee[i]).filter(Boolean);
-  const testo=l.map(x=>'Linea '+x.linea+' · '+x.titolo+' ('+x.vettore+', '+x.validita+')\n'+x.link[0][1]).join('\n\n');
-  apriInvia('Orari bus ufficiali','Orari bus ufficiali\n\n'+testo+'\n\nUfficio turistico di Giaveno',{ufficiali:(window.PDF_UFFICIALI||[]).filter(v=>l.some(x=>x.linea===v.linea))});
+  const testo=l.map(x=>{
+    const pdf=daConsegnare(x.linea).map(v=>{const u=indirizzoPdf(v);return u?'📄 PDF'+(v.etichetta&&v.etichetta!=='orario'?' '+v.etichetta:'')+': '+u:'';}).filter(Boolean);
+    return 'Linea '+x.linea+' · '+x.titolo+' ('+x.vettore+', '+x.validita+')\n'+(pdf.length?pdf.join('\n')+'\nSito del vettore: ':'')+x.link[0][1];}).join('\n\n');
+  apriInvia('Orari bus ufficiali','Orari bus ufficiali\n\n'+testo+'\n\nUfficio turistico di Giaveno',{linee:l.map(x=>x.linea),ufficiali:(window.PDF_UFFICIALI||[]).filter(v=>l.some(x=>x.linea===v.linea))});
 }
 function inviaEventi(){
   const oggi=iso(oggiD()),l=eventi().filter(e=>(e.fine||e.data)>=oggi).slice(0,8);
@@ -763,7 +794,7 @@ function apriInvia(oggetto,testo,extra){
   const el=document.createElement('div');el.className='modale noprint';el.id='invia';el.style.zIndex=60;
   const q=encodeURIComponent;
   const a=(u,t)=>'<a class="b sec" href="'+u+'" target="_blank" rel="noopener noreferrer">'+t+'</a>';
-  el.innerHTML='<div class="pagina" style="max-width:560px;margin-top:8vh" role="dialog" aria-modal="true" aria-label="Invia"><div class="pag-testa"><div class="tt"><h2>Invia al cliente</h2><div class="sub">Controlla il testo, poi scegli come mandarlo.</div></div><button type="button" class="b sec" data-i="x">✕ Chiudi</button></div><div style="padding:14px 18px 18px"><label for="numinvia">Numero del cliente (facoltativo, non viene salvato)</label><input id="numinvia" type="tel" inputmode="tel" autocomplete="off" placeholder="es. 333 1234567" style="margin-bottom:10px"><div class="sub" id="numesito" style="margin:-4px 0 8px"></div><textarea id="testoinvia" rows="7" style="width:100%;font:14px/1.45 ui-monospace,Consolas,monospace;padding:10px;border:1px solid var(--linea);border-radius:10px"></textarea><label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700"><input type="checkbox" id="conpdf" checked style="width:20px;height:20px;flex:none"> Manda anche il PDF</label><div class="sub" id="qualepdf"></div><div class="riga3" id="azioniinvia" style="margin-top:8px"></div><div class="sub" id="esitoinvia" role="status" style="font-weight:700"></div><div class="card" style="margin:6px 0"><div class="sub">Solo il file, senza messaggio:</div><div class="riga3" id="azionipdf"></div></div></div></div>';
+  el.innerHTML='<div class="pagina" style="max-width:560px;margin-top:8vh" role="dialog" aria-modal="true" aria-label="Invia"><div class="pag-testa"><div class="tt"><h2>Invia al cliente</h2><div class="sub">Controlla il testo, poi scegli come mandarlo.</div></div><button type="button" class="b sec" data-i="x">✕ Chiudi</button></div><div style="padding:14px 18px 18px"><label for="numinvia">Numero del cliente (facoltativo, non viene salvato)</label><input id="numinvia" type="tel" inputmode="tel" autocomplete="off" placeholder="es. 333 1234567" style="margin-bottom:10px"><div class="sub" id="numesito" style="margin:-4px 0 8px"></div><textarea id="testoinvia" rows="7" style="width:100%;font:14px/1.45 ui-monospace,Consolas,monospace;padding:10px;border:1px solid var(--linea);border-radius:10px"></textarea><label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700"><input type="checkbox" id="conpdf" checked style="width:20px;height:20px;flex:none"> Salva anche il file PDF, da trascinare nella chat</label><div class="sub" id="qualepdf"></div><div class="riga3" id="azioniinvia" style="margin-top:8px"></div><div class="sub" id="esitoinvia" role="status" style="font-weight:700"></div></div></div>';
   document.body.appendChild(el);
   const ta=el.querySelector('#testoinvia');ta.value=testo;
   const az=el.querySelector('#azioniinvia');
@@ -774,11 +805,14 @@ function apriInvia(oggetto,testo,extra){
     ne.textContent=n===''?'Senza numero, WhatsApp e SMS ti fanno scegliere il contatto.':n==='#'?'Numero non valido: controlla le cifre.':'Invio al +'+n+(n.startsWith('39')?' (Italia)':'');
     const nn=(n&&n!=='#')?n:'';
     az.innerHTML=
-    (puoCondividere?'<button type="button" class="b arancio" data-i="tutto">Invia testo + PDF</button>':'')+
-    a('https://wa.me/'+nn+'?text='+q(t),'WhatsApp')+a('mailto:?subject='+q(oggetto)+'&body='+q(t),'E-mail')+a(nn?'sms:+'+nn+'?&body='+q(t):'sms:?&body='+q(t),'SMS')+
-    '<button type="button" class="b arancio" data-i="copia">Copia testo</button>'+(navigator.share?'<button type="button" class="b sec" data-i="share">Altro…</button>':'');};
+    a('https://wa.me/'+nn+'?text='+q(t),'WhatsApp').replace('b sec','b arancio')+a('mailto:?subject='+q(oggetto)+'&body='+q(t),'E-mail')+a(nn?'sms:+'+nn+'?&body='+q(t):'sms:?&body='+q(t),'SMS')+
+    '<button type="button" class="b sec" data-i="copia">Copia testo</button><button type="button" class="b sec" data-i="pdfsalva">Scarica PDF</button>';};
   const ufficiali=extra.ufficiali||[];
-  el.querySelector('#azionipdf').innerHTML='<button type="button" class="b arancio" data-i="pdf">Allega PDF</button><button type="button" class="b sec" data-i="pdfsalva">Scarica PDF</button>'+ufficiali.map((v,n)=>'<button type="button" class="b sec" data-i="uff" data-n="'+n+'">'+esc(etichettaUff(v))+'</button>').join('');
+  if((extra.linee||[]).some(l=>CORSE.some(c=>c.l===l))){
+    const riga=document.createElement('div');riga.className='riga3';riga.style.margin='8px 0 0';
+    riga.innerHTML='<input type="date" id="giornotesto" aria-label="Giorno dell\'orario" style="width:auto" value="'+esc(st.oc.data)+'"><button type="button" class="b arancio" data-i="scritto">Scrivi l\'orario nel messaggio</button>';
+    ta.after(riga);
+  }
   /* il PDF si fa dal foglio (con le tabelle) oppure dal testo così com'è scritto nel riquadro */
   const mioPdf=()=>new File([creaPdf(oggetto,extra.html?blocchiDaHtml(extra.html):[{t:ta.value}])],nomePdf(oggetto),{type:'application/pdf'});
   /* il PDF che parte col messaggio: l'orario ufficiale delle linee scelte, altrimenti quello fatto dall'app */
@@ -786,7 +820,6 @@ function apriInvia(oggetto,testo,extra){
   const filesMessaggio=()=>daMandare?daMandare.map(pdfUfficiale):[mioPdf()];
   const conPdf=el.querySelector('#conpdf');
   el.querySelector('#qualepdf').textContent=daMandare?daMandare.map(v=>v.nome).join(' · '):nomePdf(oggetto);
-  const puoCondividere=!!(navigator.canShare&&navigator.canShare({files:[new File(['%PDF-'],'prova.pdf',{type:'application/pdf'})]}));
   agg();ta.addEventListener('input',agg);ni.addEventListener('input',agg);
   el.addEventListener('click',e=>{
     if(e.target===el||e.target.closest('[data-i="x"]')){chiudiInvia();return;}
@@ -801,17 +834,12 @@ function apriInvia(oggetto,testo,extra){
     const b=e.target.closest('[data-i]');if(!b)return;
     if(b.dataset.i==='copia'){(navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>{es.textContent='Testo copiato: incollalo dove vuoi.';},()=>{ta.select();document.execCommand('copy');es.textContent='Testo copiato.';});}
     const dire=m=>{es.textContent=m;};
-    if(b.dataset.i==='pdf')allegaFile([mioPdf()],dire);
-    if(b.dataset.i==='pdfsalva'){const f=mioPdf();scarica(f,f.name);dire('PDF salvato nella cartella Download.');}
-    if(b.dataset.i==='uff')allegaFile([pdfUfficiale(ufficiali[b.dataset.n])],dire);
-    if(b.dataset.i==='share')navigator.share({title:oggetto,text:ta.value}).catch(()=>{});
-    if(b.dataset.i==='tutto'){
-      const files=conPdf.checked?filesMessaggio():[];
-      if(navigator.clipboard)navigator.clipboard.writeText(ta.value).catch(()=>{});   /* se l'app scelta perde il testo, si incolla */
-      navigator.share(files.length?{files,title:oggetto,text:ta.value}:{title:oggetto,text:ta.value}).then(
-        ()=>dire('Condiviso. Se manca il testo, incollalo: è già copiato.'),
-        err=>{if(err&&err.name==='AbortError')dire('Invio annullato.');else{files.forEach(f=>scarica(f,f.name));dire('Condivisione non riuscita: PDF salvato in Download, usa WhatsApp o E-mail qui sopra.');}});
+    if(b.dataset.i==='scritto'){
+      ta.value=orarioScritto(extra.linee,el.querySelector('#giornotesto').value||st.oc.data);ta.scrollTop=0;agg();
+      conPdf.checked=false;   /* l'orario è già scritto: il file non serve */
+      dire('Orario scritto nel messaggio: controllalo e premi WhatsApp.');
     }
+    if(b.dataset.i==='pdfsalva'){filesMessaggio().forEach(f=>scarica(f,f.name));dire('PDF salvato nella cartella Download.');}
   });
   ta.focus();
 }
@@ -1330,7 +1358,6 @@ $v.addEventListener('click',e=>{
     case 'vai':vai(v);break;
     case 'meta':vai('bus');st.bus.da='Giaveno';st.bus.a=v;render();break;
     case 'verso':vai('bus');st.bus.da='';st.bus.a='Giaveno';render();break;
-    case 'allegaLinea':{const e=b.parentElement.querySelector('.esito-pdf');allegaFile(daConsegnare(ORARI.linee[Number(v)].linea).map(pdfUfficiale),m=>{e.textContent=m;});break;}
     case 'stampaGrande':{const e=b.parentElement.querySelector('.esito-pdf');apriPerStampa(daConsegnare(ORARI.linee[Number(v)].linea).map(pdfUfficiale),m=>{e.textContent=m;});break;}
     case 'inviaLinea':inviaLinee([Number(v)]);break;
     case 'inviaScelte':if(st.scelte.size)inviaLinee([...st.scelte].sort((x,y)=>x-y));else document.getElementById('msgorari').textContent='Spunta almeno una linea.';break;

@@ -8,6 +8,7 @@ window.ORARI = {
   "GTT": "Orari e avvisi su gtt.to.it"
  },
  "superato": {
+  "252": "2026-12-09",
   "253": "2026-12-09"
  },
  "avvisi": [
@@ -74,6 +75,9 @@ window.ORARI = {
    "da": "Giaveno"
   }
  ],
+ "festivi_soppressi": {
+  "252": ["12-25", "01-01"]
+ },
  "vacanze_scuola": [
   [
    "2026-12-07",
@@ -194,7 +198,7 @@ window.ORARI = {
    "titolo": "Coazze – Giaveno – Orbassano – Torino",
    "vettore": "Cavourese",
    "validita": "dal 09/12/2026",
-   "inapp": false,
+   "inapp": true,
    "nota": "",
    "link": [
     [

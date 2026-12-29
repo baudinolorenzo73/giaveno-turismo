@@ -1,0 +1,1914 @@
+[
+ {
+  "codice": "01A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    340
+   ],
+   [
+    "Fabbriche",
+    343
+   ],
+   [
+    "Ponte Pietra",
+    345
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    350
+   ]
+  ],
+  "freq": "fer6-A4"
+ },
+ {
+  "codice": "01B",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    350
+   ],
+   [
+    "Giaveno (Interscambio)",
+    352
+   ],
+   [
+    "Trana",
+    357
+   ],
+   [
+    "Sangano",
+    362
+   ],
+   [
+    "Bruino",
+    365
+   ],
+   [
+    "Orbassano",
+    374
+   ],
+   [
+    "Beinasco",
+    383
+   ],
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    410
+   ]
+  ],
+  "freq": "fer6-A4"
+ },
+ {
+  "codice": "02A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    375
+   ],
+   [
+    "Fabbriche",
+    378
+   ],
+   [
+    "Ponte Pietra",
+    380
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    385
+   ]
+  ],
+  "freq": "scol"
+ },
+ {
+  "codice": "03A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    390
+   ],
+   [
+    "Fabbriche",
+    393
+   ],
+   [
+    "Ponte Pietra",
+    395
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    400
+   ]
+  ],
+  "freq": "fer6-s"
+ },
+ {
+  "codice": "02B",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    390
+   ],
+   [
+    "Giaveno (Interscambio)",
+    392
+   ],
+   [
+    "Trana",
+    397
+   ],
+   [
+    "Sangano",
+    402
+   ],
+   [
+    "Bruino",
+    405
+   ],
+   [
+    "Orbassano",
+    414
+   ],
+   [
+    "Beinasco",
+    423
+   ],
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    460
+   ]
+  ],
+  "freq": "scol"
+ },
+ {
+  "codice": "04A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    450
+   ],
+   [
+    "Fabbriche",
+    453
+   ],
+   [
+    "Ponte Pietra",
+    455
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    460
+   ]
+  ],
+  "freq": "fer6-A4"
+ },
+ {
+  "codice": "05A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    495
+   ],
+   [
+    "Fabbriche",
+    498
+   ],
+   [
+    "Ponte Pietra",
+    500
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    505
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "05B",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    510
+   ],
+   [
+    "Giaveno (Interscambio)",
+    512
+   ],
+   [
+    "Trana",
+    518
+   ],
+   [
+    "Sangano",
+    522
+   ],
+   [
+    "Bruino",
+    527
+   ],
+   [
+    "Orbassano",
+    535
+   ],
+   [
+    "Beinasco",
+    548
+   ],
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    575
+   ]
+  ],
+  "freq": "fer5"
+ },
+ {
+  "codice": "06A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    570
+   ],
+   [
+    "Fabbriche",
+    573
+   ],
+   [
+    "Ponte Pietra",
+    575
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    580
+   ]
+  ],
+  "freq": "fer6-A4"
+ },
+ {
+  "codice": "06B",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    580
+   ],
+   [
+    "Giaveno (Interscambio)",
+    582
+   ],
+   [
+    "Trana",
+    588
+   ],
+   [
+    "Sangano",
+    592
+   ],
+   [
+    "Bruino",
+    597
+   ],
+   [
+    "Orbassano",
+    605
+   ],
+   [
+    "Beinasco",
+    618
+   ],
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    645
+   ]
+  ],
+  "freq": "fer5-A4"
+ },
+ {
+  "codice": "07A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    630
+   ],
+   [
+    "Fabbriche",
+    633
+   ],
+   [
+    "Ponte Pietra",
+    635
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    640
+   ]
+  ],
+  "freq": "scol"
+ },
+ {
+  "codice": "08A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    690
+   ],
+   [
+    "Fabbriche",
+    693
+   ],
+   [
+    "Ponte Pietra",
+    695
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    700
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "07B",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    740
+   ],
+   [
+    "Giaveno (Interscambio)",
+    742
+   ],
+   [
+    "Trana",
+    748
+   ],
+   [
+    "Sangano",
+    752
+   ],
+   [
+    "Bruino",
+    757
+   ],
+   [
+    "Orbassano",
+    765
+   ],
+   [
+    "Beinasco",
+    778
+   ],
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    805
+   ]
+  ],
+  "freq": "fer5-A4"
+ },
+ {
+  "codice": "08B",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    740
+   ],
+   [
+    "Giaveno (Interscambio)",
+    742
+   ],
+   [
+    "Trana",
+    748
+   ],
+   [
+    "Sangano",
+    752
+   ],
+   [
+    "Bruino",
+    757
+   ],
+   [
+    "Orbassano",
+    765
+   ],
+   [
+    "Beinasco",
+    778
+   ],
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    805
+   ]
+  ],
+  "freq": "scol6"
+ },
+ {
+  "codice": "09A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    750
+   ],
+   [
+    "Fabbriche",
+    753
+   ],
+   [
+    "Ponte Pietra",
+    755
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    760
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "09B",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    765
+   ],
+   [
+    "Giaveno (Interscambio)",
+    767
+   ],
+   [
+    "Trana",
+    773
+   ],
+   [
+    "Sangano",
+    777
+   ],
+   [
+    "Bruino",
+    782
+   ],
+   [
+    "Orbassano",
+    790
+   ],
+   [
+    "Beinasco",
+    803
+   ],
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    830
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "10A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    810
+   ],
+   [
+    "Fabbriche",
+    813
+   ],
+   [
+    "Ponte Pietra",
+    815
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    820
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "11A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    870
+   ],
+   [
+    "Fabbriche",
+    873
+   ],
+   [
+    "Ponte Pietra",
+    875
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    880
+   ]
+  ],
+  "freq": "fer6-A4"
+ },
+ {
+  "codice": "12A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    900
+   ],
+   [
+    "Fabbriche",
+    903
+   ],
+   [
+    "Ponte Pietra",
+    905
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    910
+   ]
+  ],
+  "freq": "scol"
+ },
+ {
+  "codice": "13A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    930
+   ],
+   [
+    "Fabbriche",
+    933
+   ],
+   [
+    "Ponte Pietra",
+    935
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    940
+   ]
+  ],
+  "freq": "fer5"
+ },
+ {
+  "codice": "14A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    960
+   ],
+   [
+    "Fabbriche",
+    963
+   ],
+   [
+    "Ponte Pietra",
+    965
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    970
+   ]
+  ],
+  "freq": "scolg5"
+ },
+ {
+  "codice": "15A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    990
+   ],
+   [
+    "Fabbriche",
+    993
+   ],
+   [
+    "Ponte Pietra",
+    995
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1000
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "15B",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1005
+   ],
+   [
+    "Giaveno (Interscambio)",
+    1007
+   ],
+   [
+    "Trana",
+    1013
+   ],
+   [
+    "Sangano",
+    1017
+   ],
+   [
+    "Bruino",
+    1022
+   ],
+   [
+    "Orbassano",
+    1030
+   ],
+   [
+    "Beinasco",
+    1043
+   ],
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    1070
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "16A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    1050
+   ],
+   [
+    "Fabbriche",
+    1053
+   ],
+   [
+    "Ponte Pietra",
+    1055
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1060
+   ]
+  ],
+  "freq": "fer6-A4"
+ },
+ {
+  "codice": "17A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    1050
+   ],
+   [
+    "Fabbriche",
+    1053
+   ],
+   [
+    "Ponte Pietra",
+    1055
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1060
+   ]
+  ],
+  "freq": "fer5A4"
+ },
+ {
+  "codice": "18A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    1120
+   ],
+   [
+    "Fabbriche",
+    1123
+   ],
+   [
+    "Ponte Pietra",
+    1125
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1130
+   ]
+  ],
+  "freq": "fer6-A4"
+ },
+ {
+  "codice": "19A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    1120
+   ],
+   [
+    "Fabbriche",
+    1123
+   ],
+   [
+    "Ponte Pietra",
+    1125
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1130
+   ]
+  ],
+  "freq": "fer5A4"
+ },
+ {
+  "codice": "20A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    1170
+   ],
+   [
+    "Fabbriche",
+    1173
+   ],
+   [
+    "Ponte Pietra",
+    1175
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1180
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "21A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    390
+   ],
+   [
+    "Fabbriche",
+    393
+   ],
+   [
+    "Ponte Pietra",
+    395
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    400
+   ]
+  ],
+  "freq": "fest"
+ },
+ {
+  "codice": "21B",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    400
+   ],
+   [
+    "Giaveno (Interscambio)",
+    402
+   ],
+   [
+    "Trana",
+    407
+   ],
+   [
+    "Sangano",
+    412
+   ],
+   [
+    "Bruino",
+    415
+   ],
+   [
+    "Orbassano",
+    424
+   ],
+   [
+    "Beinasco",
+    433
+   ],
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    460
+   ]
+  ],
+  "freq": "fest"
+ },
+ {
+  "codice": "22A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    570
+   ],
+   [
+    "Fabbriche",
+    573
+   ],
+   [
+    "Ponte Pietra",
+    575
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    580
+   ]
+  ],
+  "freq": "fest"
+ },
+ {
+  "codice": "23A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    990
+   ],
+   [
+    "Fabbriche",
+    993
+   ],
+   [
+    "Ponte Pietra",
+    995
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1000
+   ]
+  ],
+  "freq": "fest"
+ },
+ {
+  "codice": "23B",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1005
+   ],
+   [
+    "Giaveno (Interscambio)",
+    1007
+   ],
+   [
+    "Trana",
+    1012
+   ],
+   [
+    "Sangano",
+    1017
+   ],
+   [
+    "Bruino",
+    1020
+   ],
+   [
+    "Orbassano",
+    1029
+   ],
+   [
+    "Beinasco",
+    1038
+   ],
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    1065
+   ]
+  ],
+  "freq": "fest"
+ },
+ {
+  "codice": "24A",
+  "dir": "andata",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Coazze",
+    1170
+   ],
+   [
+    "Fabbriche",
+    1173
+   ],
+   [
+    "Ponte Pietra",
+    1175
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1180
+   ]
+  ],
+  "freq": "fest"
+ },
+ {
+  "codice": "51A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    325
+   ],
+   [
+    "Bergeretti",
+    332
+   ],
+   [
+    "Selvaggio",
+    335
+   ],
+   [
+    "Coazze",
+    340
+   ]
+  ],
+  "freq": "fer6-A4"
+ },
+ {
+  "codice": "52A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    360
+   ],
+   [
+    "Bergeretti",
+    367
+   ],
+   [
+    "Selvaggio",
+    370
+   ],
+   [
+    "Coazze",
+    375
+   ]
+  ],
+  "freq": "scol"
+ },
+ {
+  "codice": "53A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    375
+   ],
+   [
+    "Bergeretti",
+    382
+   ],
+   [
+    "Selvaggio",
+    385
+   ],
+   [
+    "Coazze",
+    390
+   ]
+  ],
+  "freq": "fer6-s"
+ },
+ {
+  "codice": "54A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    435
+   ],
+   [
+    "Bergeretti",
+    442
+   ],
+   [
+    "Selvaggio",
+    445
+   ],
+   [
+    "Coazze",
+    450
+   ]
+  ],
+  "freq": "fer6-A4"
+ },
+ {
+  "codice": "55A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    480
+   ],
+   [
+    "Bergeretti",
+    487
+   ],
+   [
+    "Selvaggio",
+    490
+   ],
+   [
+    "Coazze",
+    495
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "56B",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    485
+   ],
+   [
+    "Beinasco",
+    512
+   ],
+   [
+    "Orbassano",
+    520
+   ],
+   [
+    "Bruino",
+    528
+   ],
+   [
+    "Sangano",
+    531
+   ],
+   [
+    "Trana",
+    536
+   ],
+   [
+    "Giaveno (Interscambio)",
+    548
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    550
+   ]
+  ],
+  "freq": "fer6-A4"
+ },
+ {
+  "codice": "56A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    555
+   ],
+   [
+    "Bergeretti",
+    562
+   ],
+   [
+    "Selvaggio",
+    565
+   ],
+   [
+    "Coazze",
+    570
+   ]
+  ],
+  "freq": "fer6-A4"
+ },
+ {
+  "codice": "57A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    615
+   ],
+   [
+    "Bergeretti",
+    622
+   ],
+   [
+    "Selvaggio",
+    625
+   ],
+   [
+    "Coazze",
+    630
+   ]
+  ],
+  "freq": "scol"
+ },
+ {
+  "codice": "58B",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    605
+   ],
+   [
+    "Beinasco",
+    632
+   ],
+   [
+    "Orbassano",
+    640
+   ],
+   [
+    "Bruino",
+    648
+   ],
+   [
+    "Sangano",
+    651
+   ],
+   [
+    "Trana",
+    656
+   ],
+   [
+    "Giaveno (Interscambio)",
+    668
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    670
+   ]
+  ],
+  "freq": "fer5"
+ },
+ {
+  "codice": "58A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    675
+   ],
+   [
+    "Bergeretti",
+    682
+   ],
+   [
+    "Selvaggio",
+    685
+   ],
+   [
+    "Coazze",
+    690
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "59B",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    665
+   ],
+   [
+    "Beinasco",
+    692
+   ],
+   [
+    "Orbassano",
+    700
+   ],
+   [
+    "Bruino",
+    708
+   ],
+   [
+    "Sangano",
+    711
+   ],
+   [
+    "Trana",
+    716
+   ],
+   [
+    "Giaveno (Interscambio)",
+    728
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    730
+   ]
+  ],
+  "freq": "fer5-A4"
+ },
+ {
+  "codice": "59A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    735
+   ],
+   [
+    "Bergeretti",
+    742
+   ],
+   [
+    "Selvaggio",
+    745
+   ],
+   [
+    "Coazze",
+    750
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "60A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    795
+   ],
+   [
+    "Bergeretti",
+    802
+   ],
+   [
+    "Selvaggio",
+    805
+   ],
+   [
+    "Coazze",
+    810
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "61A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    855
+   ],
+   [
+    "Bergeretti",
+    862
+   ],
+   [
+    "Selvaggio",
+    865
+   ],
+   [
+    "Coazze",
+    870
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "62B",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    820
+   ],
+   [
+    "Beinasco",
+    847
+   ],
+   [
+    "Orbassano",
+    855
+   ],
+   [
+    "Bruino",
+    863
+   ],
+   [
+    "Sangano",
+    866
+   ],
+   [
+    "Trana",
+    871
+   ],
+   [
+    "Giaveno (Interscambio)",
+    883
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    885
+   ]
+  ],
+  "freq": "scol"
+ },
+ {
+  "codice": "62A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    885
+   ],
+   [
+    "Bergeretti",
+    892
+   ],
+   [
+    "Selvaggio",
+    895
+   ],
+   [
+    "Coazze",
+    900
+   ]
+  ],
+  "freq": "scol"
+ },
+ {
+  "codice": "63B",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    840
+   ],
+   [
+    "Beinasco",
+    868
+   ],
+   [
+    "Orbassano",
+    877
+   ],
+   [
+    "Bruino",
+    886
+   ],
+   [
+    "Sangano",
+    900
+   ],
+   [
+    "Trana",
+    905
+   ],
+   [
+    "Giaveno (Interscambio)",
+    908
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    910
+   ]
+  ],
+  "freq": "fer5-A4"
+ },
+ {
+  "codice": "63A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    915
+   ],
+   [
+    "Bergeretti",
+    922
+   ],
+   [
+    "Selvaggio",
+    925
+   ],
+   [
+    "Coazze",
+    930
+   ]
+  ],
+  "freq": "fer5"
+ },
+ {
+  "codice": "64B",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    880
+   ],
+   [
+    "Beinasco",
+    907
+   ],
+   [
+    "Orbassano",
+    915
+   ],
+   [
+    "Bruino",
+    923
+   ],
+   [
+    "Sangano",
+    926
+   ],
+   [
+    "Trana",
+    931
+   ],
+   [
+    "Giaveno (Interscambio)",
+    943
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    945
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "64A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    945
+   ],
+   [
+    "Bergeretti",
+    952
+   ],
+   [
+    "Selvaggio",
+    955
+   ],
+   [
+    "Coazze",
+    960
+   ]
+  ],
+  "freq": "scolg5"
+ },
+ {
+  "codice": "65A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    975
+   ],
+   [
+    "Bergeretti",
+    982
+   ],
+   [
+    "Selvaggio",
+    985
+   ],
+   [
+    "Coazze",
+    990
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "66A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1035
+   ],
+   [
+    "Bergeretti",
+    1042
+   ],
+   [
+    "Selvaggio",
+    1045
+   ],
+   [
+    "Coazze",
+    1050
+   ]
+  ],
+  "freq": "fer6-A4"
+ },
+ {
+  "codice": "67A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1035
+   ],
+   [
+    "Bergeretti",
+    1042
+   ],
+   [
+    "Selvaggio",
+    1045
+   ],
+   [
+    "Coazze",
+    1050
+   ]
+  ],
+  "freq": "fer5A4"
+ },
+ {
+  "codice": "68A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1105
+   ],
+   [
+    "Bergeretti",
+    1112
+   ],
+   [
+    "Selvaggio",
+    1115
+   ],
+   [
+    "Coazze",
+    1120
+   ]
+  ],
+  "freq": "fer6-A4"
+ },
+ {
+  "codice": "69A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1095
+   ],
+   [
+    "Bergeretti",
+    1102
+   ],
+   [
+    "Selvaggio",
+    1105
+   ],
+   [
+    "Coazze",
+    1110
+   ]
+  ],
+  "freq": "fer5A4"
+ },
+ {
+  "codice": "70B",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    1085
+   ],
+   [
+    "Beinasco",
+    1113
+   ],
+   [
+    "Orbassano",
+    1122
+   ],
+   [
+    "Bruino",
+    1131
+   ],
+   [
+    "Sangano",
+    1145
+   ],
+   [
+    "Trana",
+    1150
+   ],
+   [
+    "Giaveno (Interscambio)",
+    1153
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1155
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "70A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1155
+   ],
+   [
+    "Bergeretti",
+    1162
+   ],
+   [
+    "Selvaggio",
+    1165
+   ],
+   [
+    "Coazze",
+    1170
+   ]
+  ],
+  "freq": "fer6"
+ },
+ {
+  "codice": "71A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    375
+   ],
+   [
+    "Bergeretti",
+    382
+   ],
+   [
+    "Selvaggio",
+    385
+   ],
+   [
+    "Coazze",
+    390
+   ]
+  ],
+  "freq": "fest"
+ },
+ {
+  "codice": "72B",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    485
+   ],
+   [
+    "Beinasco",
+    513
+   ],
+   [
+    "Orbassano",
+    522
+   ],
+   [
+    "Bruino",
+    530
+   ],
+   [
+    "Sangano",
+    535
+   ],
+   [
+    "Trana",
+    539
+   ],
+   [
+    "Giaveno (Interscambio)",
+    548
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    550
+   ]
+  ],
+  "freq": "fest"
+ },
+ {
+  "codice": "72A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    555
+   ],
+   [
+    "Bergeretti",
+    562
+   ],
+   [
+    "Selvaggio",
+    565
+   ],
+   [
+    "Coazze",
+    570
+   ]
+  ],
+  "freq": "fest"
+ },
+ {
+  "codice": "73A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    975
+   ],
+   [
+    "Bergeretti",
+    982
+   ],
+   [
+    "Selvaggio",
+    985
+   ],
+   [
+    "Coazze",
+    990
+   ]
+  ],
+  "freq": "fest"
+ },
+ {
+  "codice": "73B",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Torino (C.so Stati Uniti / C.so Re Umberto)",
+    1085
+   ],
+   [
+    "Beinasco",
+    1113
+   ],
+   [
+    "Orbassano",
+    1122
+   ],
+   [
+    "Bruino",
+    1130
+   ],
+   [
+    "Sangano",
+    1135
+   ],
+   [
+    "Trana",
+    1139
+   ],
+   [
+    "Giaveno (Interscambio)",
+    1148
+   ],
+   [
+    "Giaveno (V.le Regina Elena)",
+    1150
+   ]
+  ],
+  "freq": "fest"
+ },
+ {
+  "codice": "74A",
+  "dir": "ritorno",
+  "da": "20261209",
+  "fermate": [
+   [
+    "Giaveno (V.le Regina Elena)",
+    1155
+   ],
+   [
+    "Bergeretti",
+    1162
+   ],
+   [
+    "Selvaggio",
+    1165
+   ],
+   [
+    "Coazze",
+    1170
+   ]
+  ],
+  "freq": "fest"
+ }
+]
